@@ -12,6 +12,8 @@ import { advanceTrafficVehicle, isOnTrafficRoad, isSpotFree, laneTileCount, star
 
 const VEHICLE_SCALE = 0.25;
 const ROAD_SURFACE_HEIGHT = 0.02;
+type BusLineStats = ReturnType<typeof transportStats>['lines'][number];
+
 const BUS_LENGTH = 0.72;
 const BUS_SPEED = 1.5;
 const MODEL_KEYS: readonly string[] = [...VEHICLE_MODELS, BUS_MODEL];
@@ -58,6 +60,7 @@ export class TrafficLayer {
   private carFit = new THREE.Matrix4().makeScale(VEHICLE_SCALE, VEHICLE_SCALE, VEHICLE_SCALE);
   private fitted = new THREE.Matrix4();
   private busSignature = '';
+  private waitingBuses: BusLineStats[] = [];
   private spawnWeights: number[] = [];
   private commuters = 0;
   private density = 1;
@@ -147,17 +150,24 @@ export class TrafficLayer {
   private syncBuses(state: GameState): void {
     const lines = transportStats(state).lines.filter((line) => line.mode === 'bus' && line.active && line.route !== null && line.route.length > 1);
     const signature = lines.map((line) => `${line.id}:${line.loop ? 'loop:' : ''}${line.route!.map(tileKey).join(';')}`).join('|');
-    if (signature === this.busSignature) return;
-    this.busSignature = signature;
-    this.vehicles = this.vehicles.filter((vehicle) => !vehicle.run);
-    for (const line of lines) {
-      const bus = startBusVehicle(line.route!, this.nextVehicleId, BUS_MODEL_INDEX, BUS_SPEED, this.lanesAt, line.id, line.loop);
-      if (!bus) continue;
-      bus.length = BUS_LENGTH;
-      if (!isSpotFree(bus, this.vehicles)) continue;
-      this.nextVehicleId++;
-      this.vehicles.push(bus);
+    if (signature !== this.busSignature) {
+      this.busSignature = signature;
+      this.vehicles = this.vehicles.filter((vehicle) => !vehicle.run);
+      this.waitingBuses = lines;
     }
+    // A bus whose first tile is taken by a car waits for the next sync instead of never running.
+    this.waitingBuses = this.waitingBuses.filter((line) => !this.startBus(line));
+  }
+
+  // True once the line has its bus, or cannot have one.
+  private startBus(line: BusLineStats): boolean {
+    const bus = startBusVehicle(line.route!, this.nextVehicleId, BUS_MODEL_INDEX, BUS_SPEED, this.lanesAt, line.id, line.loop);
+    if (!bus) return true;
+    bus.length = BUS_LENGTH;
+    if (!isSpotFree(bus, this.vehicles)) return false;
+    this.nextVehicleId++;
+    this.vehicles.push(bus);
+    return true;
   }
 
   private carCount(): number {
@@ -169,6 +179,7 @@ export class TrafficLayer {
     this.rngState = hashSeed(seed);
     this.vehicles = [];
     this.busSignature = '';
+    this.waitingBuses = [];
   }
 
   private rebuildGraph(state: GameState): void {

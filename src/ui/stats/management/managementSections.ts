@@ -18,7 +18,7 @@ export const MANAGEMENT_SECTIONS = {
   'eco-budget': { icon: 'money', label: 'eco.budgetSection', group: 'city' },
   'eco-services': { icon: 'services', label: 'stats.services', group: 'city' },
   'eco-jobs': { icon: 'jobs', label: 'eco.jobsSection', group: 'city' },
-  'eco-nature': { icon: 'nature', label: 'build.greenSpaces', group: 'city' },
+  'eco-nature': { icon: 'nature', label: 'build.greenSpaces', group: 'environment' },
   'eco-waste': { icon: 'trash', label: 'waste.section.title', group: 'environment' },
   'eco-emissions': { icon: 'cloud', label: 'eco.emissions', group: 'environment' },
   'eco-temperature': { icon: 'temperature', label: 'eco.temperatureSection', group: 'environment' },

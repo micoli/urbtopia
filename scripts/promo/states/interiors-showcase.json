@@ -1,0 +1,1884 @@
+[
+ {
+  "type": "arcade",
+  "tier": 3,
+  "rotation": 2,
+  "slotCount": 0,
+  "stacks": [],
+  "venue": {
+   "rng": 3964635246,
+   "staff": {
+    "manager": 1,
+    "employee": 3,
+    "security": 2,
+    "technician": 2
+   },
+   "earned": 89792.11522753617,
+   "takings": 0.6889126133333332,
+   "collected": 72755,
+   "nextFixtureId": 38,
+   "fixtures": [
+    {
+     "x": 3,
+     "y": 2,
+     "id": 1,
+     "type": "airHockey",
+     "rotation": 0,
+     "condition": 88.46
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "id": 2,
+     "type": "barrelClimber",
+     "rotation": 3,
+     "condition": 92.85
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "id": 3,
+     "type": "barrelClimber",
+     "rotation": 3,
+     "condition": 96.23
+    },
+    {
+     "x": 0,
+     "y": 7,
+     "id": 4,
+     "type": "barrelClimber",
+     "rotation": 3,
+     "condition": 89.46
+    },
+    {
+     "x": 0,
+     "y": 5,
+     "id": 5,
+     "type": "barrelClimber",
+     "rotation": 3,
+     "condition": 92.85
+    },
+    {
+     "x": 4,
+     "y": 9,
+     "id": 6,
+     "type": "spaceShooter",
+     "rotation": 0,
+     "condition": 92.72
+    },
+    {
+     "x": 7,
+     "y": 9,
+     "id": 7,
+     "type": "spaceShooter",
+     "rotation": 2,
+     "condition": 94.97
+    },
+    {
+     "x": 6,
+     "y": 0,
+     "id": 8,
+     "type": "pinball",
+     "rotation": 0,
+     "condition": 97.92
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "id": 9,
+     "type": "billiard",
+     "rotation": 0,
+     "condition": 94.73
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "id": 10,
+     "type": "pinball",
+     "rotation": 0,
+     "condition": 99.62
+    },
+    {
+     "x": 0,
+     "y": 9,
+     "id": 11,
+     "type": "clawMachine",
+     "rotation": 3,
+     "condition": 92.63
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "id": 12,
+     "type": "counter",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 9,
+     "id": 13,
+     "type": "vendingMachine",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "id": 14,
+     "type": "table",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "id": 15,
+     "type": "barStool",
+     "rotation": 0,
+     "condition": 97.05
+    },
+    {
+     "x": 6,
+     "y": 2,
+     "id": 16,
+     "type": "barStool",
+     "rotation": 0,
+     "condition": 98.18
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "id": 17,
+     "type": "chair",
+     "rotation": 3,
+     "condition": 88.55
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "id": 18,
+     "type": "chair",
+     "rotation": 1,
+     "condition": 99.87
+    },
+    {
+     "x": 2,
+     "y": 7,
+     "id": 19,
+     "type": "chair",
+     "rotation": 2,
+     "condition": 88.55
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "id": 20,
+     "type": "chair",
+     "rotation": 0,
+     "condition": 94.23
+    },
+    {
+     "x": 9,
+     "y": 9,
+     "id": 21,
+     "type": "danceMachine",
+     "rotation": 1,
+     "condition": 97.23
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "id": 22,
+     "type": "table",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "id": 23,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "id": 24,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "id": 25,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "id": 26,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "id": 27,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "id": 28,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "id": 29,
+     "type": "arcadeDoorway",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "id": 30,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 8,
+     "y": 4,
+     "id": 31,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 9,
+     "y": 4,
+     "id": 32,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "id": 33,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "id": 34,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 8,
+     "id": 35,
+     "type": "arcadeWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 9,
+     "id": 36,
+     "type": "arcadeWall",
+     "rotation": 1
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "id": 37,
+     "type": "arcadeDoorway",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ {
+  "type": "bakery",
+  "tier": 5,
+  "rotation": 2,
+  "slotCount": 5,
+  "stacks": [
+   {
+    "good": null,
+    "stock": 0,
+    "earned": 0,
+    "nextSaleAt": null
+   },
+   {
+    "good": null,
+    "stock": 0,
+    "earned": 0,
+    "nextSaleAt": null
+   },
+   {
+    "good": null,
+    "stock": 0,
+    "earned": 0,
+    "nextSaleAt": null
+   },
+   {
+    "good": null,
+    "stock": 0,
+    "earned": 0,
+    "nextSaleAt": null
+   },
+   {
+    "good": null,
+    "stock": 0,
+    "earned": 0,
+    "nextSaleAt": null
+   }
+  ],
+  "interior": {
+   "rng": 702255825,
+   "carry": 0.44,
+   "staff": {
+    "baker": 4,
+    "seller": 5
+   },
+   "technicians": 2,
+   "nextFixtureId": 170,
+   "fixtures": [
+    {
+     "x": 4,
+     "y": 6,
+     "id": 25,
+     "type": "bakeryCounter",
+     "rotation": 2,
+     "condition": 98.79,
+     "soldGood": "bread"
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "id": 28,
+     "type": "bakeryCounter",
+     "rotation": 2,
+     "condition": 99.33,
+     "soldGood": "bread"
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "id": 30,
+     "type": "bakeryOven",
+     "rotation": 0,
+     "condition": 99.99,
+     "recipe": "bread",
+     "assigned": true
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "id": 36,
+     "type": "bakeryCounter",
+     "rotation": 2,
+     "condition": 97.71,
+     "soldGood": "appleCake"
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "id": 54,
+     "type": "bakeryWall",
+     "rotation": 0
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "id": 59,
+     "type": "bakeryCounter",
+     "rotation": 2,
+     "condition": 99.99,
+     "soldGood": "appleCake"
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "id": 60,
+     "type": "bakeryMixer",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "id": 61,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 97.71
+    },
+    {
+     "x": 0,
+     "y": 6,
+     "id": 68,
+     "type": "bakeryCounter",
+     "rotation": 2,
+     "condition": 98.25,
+     "soldGood": "cherryClafoutis"
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "id": 70,
+     "type": "bakeryOvenRight",
+     "rotation": 0,
+     "condition": 99.99,
+     "recipe": "cherryClafoutis",
+     "assigned": true
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "id": 72,
+     "type": "bakeryMotor",
+     "rotation": 3,
+     "condition": 99.99
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "id": 73,
+     "type": "bakeryTank",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "id": 76,
+     "type": "bakeryBevel",
+     "rotation": 2,
+     "condition": 99.99
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "id": 77,
+     "type": "bakeryShaft",
+     "rotation": 2,
+     "condition": 94.79
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "id": 80,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 98.79
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "id": 84,
+     "type": "bakeryConveyorElbowLeft",
+     "rotation": 1,
+     "condition": 99.99
+    },
+    {
+     "x": 9,
+     "y": 5,
+     "id": 97,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "id": 101,
+     "type": "bakeryWall",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "id": 102,
+     "type": "bakeryWall",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "id": 103,
+     "type": "bakeryWall",
+     "rotation": 0
+    },
+    {
+     "x": 8,
+     "y": 6,
+     "id": 104,
+     "type": "bakeryWall",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 5,
+     "id": 105,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.87
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "id": 107,
+     "type": "bakeryPipeTee",
+     "rotation": 2,
+     "condition": 94.79
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "id": 109,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "id": 112,
+     "type": "bakeryPipe",
+     "rotation": 1,
+     "condition": 95.51
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "id": 115,
+     "type": "bakeryMixerLeft",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "id": 120,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.87
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "id": 128,
+     "type": "bakeryOvenRight",
+     "rotation": 0,
+     "condition": 99.99,
+     "recipe": "appleCake",
+     "assigned": true
+    },
+    {
+     "x": 7,
+     "y": 1,
+     "id": 129,
+     "type": "bakeryMotor",
+     "rotation": 3,
+     "condition": 99.99
+    },
+    {
+     "x": 7,
+     "y": 3,
+     "id": 130,
+     "type": "bakeryPump",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "id": 131,
+     "type": "bakeryTank",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 8,
+     "y": 4,
+     "id": 134,
+     "type": "bakeryPipe",
+     "rotation": 1,
+     "condition": 93.35
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "id": 139,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 9,
+     "y": 4,
+     "id": 140,
+     "type": "bakeryOven",
+     "rotation": 0,
+     "condition": 99.99,
+     "recipe": "appleCake",
+     "assigned": true
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "id": 141,
+     "type": "bakeryPipeTee",
+     "rotation": 2,
+     "condition": 94.07
+    },
+    {
+     "x": 9,
+     "y": 2,
+     "id": 142,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "id": 143,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 8,
+     "y": 3,
+     "id": 144,
+     "type": "bakeryBevel",
+     "rotation": 2,
+     "condition": 99.99
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "id": 145,
+     "type": "bakeryConveyorElbowLeft",
+     "rotation": 1,
+     "condition": 99.99
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "id": 146,
+     "type": "bakeryConveyorElbowRight",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "id": 147,
+     "type": "bakeryConveyorSplit",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "id": 148,
+     "type": "bakeryConveyorElbowRight",
+     "rotation": 3,
+     "condition": 99.99
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "id": 149,
+     "type": "bakeryPump",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "id": 150,
+     "type": "bakeryBevelTee",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "id": 151,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 9,
+     "y": 0,
+     "id": 154,
+     "type": "bakeryMixerLeft",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 8,
+     "y": 1,
+     "id": 156,
+     "type": "bakeryBevelTee",
+     "rotation": 1,
+     "condition": 99.99
+    },
+    {
+     "x": 6,
+     "y": 0,
+     "id": 157,
+     "type": "bakeryMixer",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 6,
+     "y": 3,
+     "id": 158,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 99.99
+    },
+    {
+     "x": 6,
+     "y": 2,
+     "id": 159,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 97.17
+    },
+    {
+     "x": 6,
+     "y": 1,
+     "id": 160,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 97.17
+    },
+    {
+     "x": 9,
+     "y": 3,
+     "id": 162,
+     "type": "bakeryConveyor",
+     "rotation": 0,
+     "condition": 98.25
+    },
+    {
+     "x": 8,
+     "y": 0,
+     "id": 163,
+     "type": "bakeryBevelTee",
+     "rotation": 0,
+     "condition": 90.79
+    },
+    {
+     "x": 7,
+     "y": 0,
+     "id": 164,
+     "type": "bakeryShaft",
+     "rotation": 1,
+     "condition": 93.35
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "id": 165,
+     "type": "bakeryShaft",
+     "rotation": 1,
+     "condition": 99.11
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "id": 166,
+     "type": "bakeryShaft",
+     "rotation": 1,
+     "condition": 94.07
+    },
+    {
+     "x": 8,
+     "y": 2,
+     "id": 167,
+     "type": "bakeryShaft",
+     "rotation": 0,
+     "condition": 95.51
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "id": 169,
+     "type": "bakeryBevelTee",
+     "rotation": 1,
+     "condition": 90.79
+    }
+   ]
+  }
+ },
+ {
+  "type": "hospital",
+  "tier": 8,
+  "rotation": 3,
+  "slotCount": 0,
+  "stacks": [],
+  "interior": {
+   "staff": {
+    "nurse": 3,
+    "doctor": 2,
+    "surgeon": 2
+   },
+   "nextFixtureId": 53,
+   "fixtures": [
+    {
+     "x": 2,
+     "y": 6,
+     "id": 1,
+     "type": "hospitalBed",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "id": 2,
+     "type": "hospitalMedicineCabinet",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "id": 3,
+     "type": "hospitalWaitingChair",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 7,
+     "id": 4,
+     "type": "hospitalVitalsMonitor",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 0,
+     "id": 5,
+     "type": "hospitalOperatingTable",
+     "rotation": 2
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "id": 6,
+     "type": "hospitalOperatingTable",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 7,
+     "id": 7,
+     "type": "hospitalVitalsMonitor",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 6,
+     "id": 8,
+     "type": "hospitalBed",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "id": 9,
+     "type": "hospitalBed",
+     "rotation": 0
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "id": 10,
+     "type": "hospitalBed",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "id": 11,
+     "type": "hospitalVitalsMonitor",
+     "rotation": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "id": 12,
+     "type": "hospitalVitalsMonitor",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 7,
+     "id": 16,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "id": 18,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "id": 22,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "id": 23,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "id": 24,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "id": 25,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "id": 28,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "id": 29,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "id": 31,
+     "type": "hospitalDoorway",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "id": 32,
+     "type": "hospitalDoorway",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "id": 33,
+     "type": "hospitalDoorway",
+     "rotation": 0
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "id": 34,
+     "type": "hospitalDoorway",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "id": 36,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "id": 40,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "id": 41,
+     "type": "hospitalDoorway",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "id": 42,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "id": 43,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 6,
+     "y": 2,
+     "id": 45,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "id": 46,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "id": 47,
+     "type": "hospitalWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "id": 48,
+     "type": "hospitalDoorway",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "id": 49,
+     "type": "hospitalWaitingChair",
+     "rotation": 3
+    },
+    {
+     "x": 7,
+     "y": 3,
+     "id": 50,
+     "type": "hospitalWaitingChair",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "id": 51,
+     "type": "hospitalBed",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "id": 52,
+     "type": "hospitalDoorway",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ {
+  "type": "recyclingPlant",
+  "tier": 4,
+  "rotation": 2,
+  "slotCount": 0,
+  "stacks": [],
+  "interior": {
+   "rng": 722801184,
+   "nextFixtureId": 59,
+   "fixtures": [
+    {
+     "x": 0,
+     "y": 0,
+     "id": 2,
+     "type": "recyclingPlantMotor",
+     "rotation": 3,
+     "condition": 93.26
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "id": 3,
+     "type": "recyclingPlantConveyor",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 2,
+     "y": 7,
+     "id": 5,
+     "type": "recyclingPlantExit",
+     "rotation": 2,
+     "condition": 97.47
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "id": 6,
+     "type": "recyclingPlantExit",
+     "rotation": 2,
+     "condition": 97.47
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "id": 9,
+     "type": "recyclingPlantConveyorSplitStraightRight",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "id": 11,
+     "type": "recyclingPlantConveyorSplitStraightLeft",
+     "rotation": 3,
+     "condition": 97.47
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "id": 12,
+     "type": "recyclingPlantExit",
+     "rotation": 2,
+     "condition": 97.47
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "id": 15,
+     "type": "recyclingPlantConveyorElbowRight",
+     "rotation": 3,
+     "condition": 97.47
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "id": 18,
+     "type": "recyclingPlantIntakeLeft",
+     "rotation": 0,
+     "condition": 91.58
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "id": 19,
+     "type": "recyclingPlantSorterLeft",
+     "rotation": 0,
+     "condition": 91.58
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "id": 21,
+     "type": "recyclingPlantFurnace",
+     "rotation": 0,
+     "condition": 91.58
+    },
+    {
+     "x": 7,
+     "y": 3,
+     "id": 22,
+     "type": "recyclingPlantCrusherLeft",
+     "rotation": 0,
+     "condition": 91.58
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "id": 23,
+     "type": "recyclingPlantConveyor",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "id": 24,
+     "type": "recyclingPlantConveyor",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "id": 25,
+     "type": "recyclingPlantConveyor",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 6,
+     "y": 3,
+     "id": 26,
+     "type": "recyclingPlantBevelTee",
+     "rotation": 0,
+     "condition": 95.79
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "id": 27,
+     "type": "recyclingPlantMotor",
+     "rotation": 2,
+     "condition": 93.26
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "id": 28,
+     "type": "recyclingPlantBevelTee",
+     "rotation": 0,
+     "condition": 95.79
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "id": 29,
+     "type": "recyclingPlantBevelTee",
+     "rotation": 3,
+     "condition": 95.79
+    },
+    {
+     "x": 0,
+     "y": 6,
+     "id": 30,
+     "type": "recyclingPlantBevel",
+     "rotation": 3,
+     "condition": 95.79
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "id": 33,
+     "type": "recyclingPlantConveyor",
+     "rotation": 3,
+     "condition": 97.47
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "id": 34,
+     "type": "recyclingPlantShredderLeft",
+     "rotation": 0,
+     "condition": 91.58
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "id": 35,
+     "type": "recyclingPlantConveyorSplitStraightLeft",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 1,
+     "y": 7,
+     "id": 38,
+     "type": "recyclingPlantExit",
+     "rotation": 2,
+     "condition": 97.47
+    },
+    {
+     "x": 1,
+     "y": 5,
+     "id": 39,
+     "type": "recyclingPlantConveyorElbowLeft",
+     "rotation": 1,
+     "condition": 97.47
+    },
+    {
+     "x": 6,
+     "y": 2,
+     "id": 40,
+     "type": "recyclingPlantConveyor",
+     "rotation": 3,
+     "condition": 97.47
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "id": 42,
+     "type": "recyclingPlantConveyor",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "id": 43,
+     "type": "recyclingPlantConveyor",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "id": 44,
+     "type": "recyclingPlantConveyorElbowRight",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "id": 45,
+     "type": "recyclingPlantConveyorSplitStraightLeft",
+     "rotation": 3,
+     "condition": 97.47
+    },
+    {
+     "x": 6,
+     "y": 5,
+     "id": 46,
+     "type": "recyclingPlantConveyorTee",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "id": 47,
+     "type": "recyclingPlantConveyor",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "id": 48,
+     "type": "recyclingPlantConveyorElbowLeft",
+     "rotation": 0,
+     "condition": 97.47
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "id": 49,
+     "type": "recyclingPlantCrusher",
+     "rotation": 0,
+     "condition": 91.58
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "id": 50,
+     "type": "recyclingPlantMotor",
+     "rotation": 0,
+     "condition": 93.26
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "id": 51,
+     "type": "recyclingPlantBevel",
+     "rotation": 2,
+     "condition": 95.79
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "id": 52,
+     "type": "recyclingPlantBevel",
+     "rotation": 0,
+     "condition": 95.79
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "id": 53,
+     "type": "recyclingPlantBevelTee",
+     "rotation": 2,
+     "condition": 95.79
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "id": 54,
+     "type": "recyclingPlantShredderLeft",
+     "rotation": 0,
+     "condition": 91.58
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "id": 55,
+     "type": "recyclingPlantShaft",
+     "rotation": 0,
+     "condition": 96.63
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "id": 56,
+     "type": "recyclingPlantShaft",
+     "rotation": 0,
+     "condition": 96.63
+    },
+    {
+     "x": 0,
+     "y": 5,
+     "id": 57,
+     "type": "recyclingPlantShaft",
+     "rotation": 0,
+     "condition": 96.63
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "id": 58,
+     "type": "recyclingPlantConveyor",
+     "rotation": 0,
+     "condition": 97.47
+    }
+   ]
+  }
+ },
+ {
+  "type": "hotel",
+  "tier": 3,
+  "rotation": 2,
+  "slotCount": 0,
+  "stacks": [],
+  "venue": {
+   "rng": 1398011806,
+   "price": 5,
+   "staff": {
+    "manager": 1,
+    "technician": 1,
+    "housekeeper": 2,
+    "receptionist": 2
+   },
+   "earned": 5198.31,
+   "takings": 97.48,
+   "collected": 3787,
+   "reputation": 76.67,
+   "nextFixtureId": 62,
+   "fixtures": [
+    {
+     "x": 5,
+     "y": 3,
+     "id": 1,
+     "type": "receptionDesk",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 8,
+     "id": 2,
+     "type": "hotelWall",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 9,
+     "id": 3,
+     "type": "hotelWall",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "id": 4,
+     "type": "hotelWindow",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 5,
+     "id": 5,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 5,
+     "id": 6,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "id": 7,
+     "type": "doubleBed",
+     "rotation": 3,
+     "condition": 99.81
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "id": 8,
+     "type": "shower",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "id": 9,
+     "type": "toilet",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "id": 10,
+     "type": "hotelWall",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "id": 11,
+     "type": "hotelWall",
+     "rotation": 3
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "id": 12,
+     "type": "sofa",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "id": 13,
+     "type": "floorLamp",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "id": 16,
+     "type": "pottedPlant",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 8,
+     "id": 17,
+     "type": "doubleBed",
+     "rotation": 3,
+     "condition": 99.51
+    },
+    {
+     "x": 0,
+     "y": 6,
+     "id": 18,
+     "type": "shower",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 7,
+     "id": 19,
+     "type": "toilet",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 7,
+     "id": 20,
+     "type": "hotelWall",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "id": 21,
+     "type": "hotelWall",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "id": 22,
+     "type": "hotelWall",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "id": 24,
+     "type": "doubleBed",
+     "rotation": 2,
+     "condition": 99.96
+    },
+    {
+     "x": 3,
+     "y": 9,
+     "id": 25,
+     "type": "shower",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 8,
+     "id": 26,
+     "type": "toilet",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "id": 27,
+     "type": "rug",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "id": 29,
+     "type": "hotelDoor",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "id": 30,
+     "type": "hotelDoor",
+     "rotation": 1
+    },
+    {
+     "x": 6,
+     "y": 9,
+     "id": 31,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 6,
+     "y": 8,
+     "id": 32,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "id": 33,
+     "type": "hotelWall",
+     "rotation": 2
+    },
+    {
+     "x": 9,
+     "y": 3,
+     "id": 34,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "id": 35,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 9,
+     "y": 7,
+     "id": 36,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "id": 37,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "id": 38,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 8,
+     "y": 3,
+     "id": 39,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 8,
+     "y": 6,
+     "id": 40,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 8,
+     "y": 7,
+     "id": 41,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 7,
+     "id": 42,
+     "type": "hotelDoor",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 7,
+     "id": 43,
+     "type": "hotelDoor",
+     "rotation": 0
+    },
+    {
+     "x": 8,
+     "y": 4,
+     "id": 44,
+     "type": "singleBed",
+     "rotation": 1,
+     "condition": 99.66
+    },
+    {
+     "x": 9,
+     "y": 9,
+     "id": 45,
+     "type": "shower",
+     "rotation": 1
+    },
+    {
+     "x": 9,
+     "y": 8,
+     "id": 46,
+     "type": "toilet",
+     "rotation": 1
+    },
+    {
+     "x": 7,
+     "y": 8,
+     "id": 47,
+     "type": "doubleBed",
+     "rotation": 2,
+     "condition": 99.8
+    },
+    {
+     "x": 7,
+     "y": 6,
+     "id": 48,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 3,
+     "id": 49,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "id": 50,
+     "type": "hotelDoor",
+     "rotation": 1
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "id": 51,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "id": 52,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "id": 53,
+     "type": "shower",
+     "rotation": 1
+    },
+    {
+     "x": 9,
+     "y": 5,
+     "id": 54,
+     "type": "toilet",
+     "rotation": 1
+    },
+    {
+     "x": 8,
+     "y": 1,
+     "id": 55,
+     "type": "doubleBed",
+     "rotation": 1
+    },
+    {
+     "x": 9,
+     "y": 0,
+     "id": 56,
+     "type": "toilet",
+     "rotation": 0
+    },
+    {
+     "x": 8,
+     "y": 0,
+     "id": 57,
+     "type": "shower",
+     "rotation": 3
+    },
+    {
+     "x": 7,
+     "y": 0,
+     "id": 58,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "id": 59,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "id": 60,
+     "type": "hotelWall",
+     "rotation": 0
+    },
+    {
+     "x": 7,
+     "y": 1,
+     "id": 61,
+     "type": "hotelDoor",
+     "rotation": 1
+    }
+   ]
+  }
+ }
+]

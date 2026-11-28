@@ -251,6 +251,10 @@ export class GameScene {
     return this.streetView.active;
   }
 
+  streetViewWalker(): ReturnType<StreetViewController['walker']> | null {
+    return this.streetView.active ? this.streetView.walker() : null;
+  }
+
   setStreetViewExit(onExit: () => void): void {
     this.streetView.onExit = onExit;
   }
@@ -787,6 +791,7 @@ export class GameScene {
     this.notifyCenterTile();
     this.ecologyLayer.update(delta);
     this.traffic.priorityTiles = this.ecologyLayer.transit.priorityTiles;
+    this.pedestrians.eye = this.streetView.active ? { x: this.streetView.camera.position.x, z: this.streetView.camera.position.z } : null;
     this.pedestrians.update(delta);
     if (this.level === -1) this.undergroundWalkers.update(delta);
     this.attractionCrowd.update(delta);

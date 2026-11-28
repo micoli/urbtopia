@@ -9,6 +9,8 @@ import { bridgeElevation, type ElevationAt } from './bridgeElevation';
 import { cumulativeSums, pickByWeight } from './trafficSpawn';
 import { MAX_CYCLISTS, loadWeights, tileOfNode, MAX_PEDESTRIANS, advancePedestrian, crossedTile, isOnGraph, pedestrianPose, startPedestrian, targetPedestrianCount, type NodeWeight, type Pedestrian } from './pedestrianWalk';
 
+// How close to the eye of the street view a figure may come before it leaves the picture, in tiles: closer, it would fill the screen.
+const EYE_CLEARANCE = 0.6;
 const SIDEWALK_HEIGHT = 0.03;
 const BASE_SPEED = 0.35;
 const CYCLING_SPEED_FACTOR = 2.5;
@@ -76,6 +78,8 @@ export class PedestrianLayer {
   private touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
   private avatars: AvatarActors | null = null;
+  // The eye of the street view: a figure that would walk through the camera is left out of the picture.
+  eye: { x: number; z: number } | null = null;
   private model: PedestrianModel = 'stickman';
   private avatarScale = 1;
 
@@ -205,7 +209,11 @@ export class PedestrianLayer {
       const y = SIDEWALK_HEIGHT + this.elevation(pose.x, pose.z, tileOfNode(figure.from), tileOfNode(figure.to));
       return { id: CYCLIST_ID_OFFSET + figure.id, x: pose.x, y, z: pose.z, yaw: pose.yaw, scale: this.avatarScale, walking: true, cyclist: true, pace: (0.7 * figure.speed) / (BASE_SPEED * CYCLING_SPEED_FACTOR) };
     });
-    this.avatars?.update([...actors, ...riders], deltaSeconds);
+    this.avatars?.update([...actors, ...riders].filter((actor) => !this.inFrontOfEye(actor.x, actor.z)), deltaSeconds);
+  }
+
+  private inFrontOfEye(x: number, z: number): boolean {
+    return this.eye !== null && Math.hypot(x - this.eye.x, z - this.eye.z) < EYE_CLEARANCE;
   }
 
   private draw(fleet: Fleet): void {
@@ -213,6 +221,7 @@ export class PedestrianLayer {
       const pose = pedestrianPose(figure);
       this.placement.position.set(pose.x, SIDEWALK_HEIGHT + this.elevation(pose.x, pose.z, tileOfNode(figure.from), tileOfNode(figure.to)), pose.z);
       this.placement.rotation.set(0, pose.yaw, 0);
+      this.placement.scale.setScalar(this.inFrontOfEye(pose.x, pose.z) ? 0 : 1);
       this.placement.updateMatrix();
       fleet.mesh.setMatrixAt(index, this.placement.matrix);
     });

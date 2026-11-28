@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ARCHITECT_TIER_COUNT, tierRequiredBy } from '../core/architect/architectTiers.ts';
 import { StudioTierContext } from './studioTier.ts';
 import { emptyPlan, exteriorEdges, newPlan, rectAt, roofRects, setBrick, toggleCell, toggleChimney, toggleDecor, toggleDormer, type Brick, type Decor, type Edge, type Plan, type Shape } from '../core/architect/housePlan.ts';
@@ -26,7 +26,7 @@ type ColorKey = 'wallColor' | 'roofColor';
 const NEIGHBOURS = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]] as const;
 
 // `standalone`: the prototype page, which keeps the JSON and GLB import and export the game does not offer.
-export function ArchitectStudio({ library, standalone = false, tier = ARCHITECT_TIER_COUNT, onClose }: { library: PlanLibrary; standalone?: boolean; tier?: number; onClose?: () => void }) {
+export function ArchitectStudio({ library, standalone = false, tier = ARCHITECT_TIER_COUNT, onClose, onPlanChange }: { library: PlanLibrary; standalone?: boolean; tier?: number; onClose?: () => void; onPlanChange?: (plan: Plan | null) => void }) {
   // An edit that needs a higher Tier is refused, unless it brings a plan above the Tier of the office nearer to it: such a plan stays read-only.
   const allow = useCallback((next: Plan, present: Plan) => tierRequiredBy(next) <= Math.max(1, tier) || tierRequiredBy(next) < tierRequiredBy(present), [tier]);
   const { plan, canUndo, canRedo, edit, reset, undo, redo } = usePlanHistory(emptyPlan, allow);
@@ -44,6 +44,11 @@ export function ArchitectStudio({ library, standalone = false, tier = ARCHITECT_
   const [roofTab, setRoofTab] = useState<RoofTab>('split');
   const [selectedChoice, setSelected] = useState<Edge>();
   const [hover, setHover] = useState<SlotRef>();
+
+  useEffect(() => {
+    onPlanChange?.(hasPlan ? plan : null);
+    return () => onPlanChange?.(null);
+  }, [plan, hasPlan, onPlanChange]);
 
   useUndoShortcuts(undo, redo);
 

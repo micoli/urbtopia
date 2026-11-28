@@ -17,6 +17,8 @@ export interface SceneOptions {
   flags?: string[];
   // Hides the tax bubbles over the buildings when they crowd the shot.
   hideTaxBadges?: boolean;
+  // How many pedestrians walk the streets (the `pedestrianDensity` preference): low keeps a street-level camera from walking through them.
+  pedestrianDensity?: 'low' | 'normal' | 'high';
   time?: string;
   viewport?: { width: number; height: number };
 }
