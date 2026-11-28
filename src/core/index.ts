@@ -234,6 +234,7 @@ export { isInteriorUnlocked } from './interiors/interiorUnlock';
 export { interiorEconomyRows, type InteriorEconomyKind, type InteriorEconomyRow } from './interiors/interiorEconomy';
 export { INTERIOR_EXAMPLES, interiorExampleOf, type ExampleFixture, type InteriorExample } from './interiors/interiorExamples';
 export { serviceFurnitureQuality, serviceGridSizeOf, serviceQualityCapOf, serviceQualityOf } from './interiors/serviceInterior';
+export { MAX_ATTENDEES, attendeesOf } from './interiors/attendees';
 export { avatarOfRole, interiorAvatarModels, avatarsOfBuilding, type InteriorAvatars, hiredInteriorOf, interiorUnlockCitizensOf, serviceLayoutOf, interiorDeclarationOf, interiorFillRateFrom, interiorLayoutOf, interiorPartPresence, interiorRoleShare, isProducerRole, isPlainRole, interiorFamilyOf, interiorPostsOf, interiorPostsOfBuilding, interiorRolesOf, interiorWagesPerHour, minTierOfInteriorRole, partOfRole, totalInteriorStaff } from './interiors/interiorStaff';
 export type { InteriorFamily, InteriorPart } from './interiors/interiorStaff';
 export { hasProductionInteriorType, interiorProfileOf, type InteriorProfile } from './interiors/interiorProfile';

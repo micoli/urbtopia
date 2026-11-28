@@ -13,5 +13,9 @@ export const VENUE_STAFF_MODELS = Object.fromEntries(VENUE_TYPES.map(type => [ty
 // The Restockers of a Factory or a Packhouse are plain workers, not the cook of the Restaurant.
 export const RESTOCKER_MODEL = VENUE_STAFF_MODELS.hotel[1]!;
 
-// A Factory interior and a Home interior have no crowd.
-export const venueCrowdModelsOf = (venue: FixtureVenue): readonly string[] => (venue === 'home' || isProductionInteriorKind(venue) || isServiceInteriorKind(venue) ? [] : [...new Set([...VENUE_CUSTOMER_MODELS, ...VENUE_STAFF_MODELS[venue]])]);
+// A Factory interior and a Home interior have no crowd; a Library and a Hospital show Readers and Patients, drawn with the models of the customers.
+export const venueCrowdModelsOf = (venue: FixtureVenue): readonly string[] => {
+  if (venue === 'library' || venue === 'hospital') return VENUE_CUSTOMER_MODELS;
+  if (venue === 'home' || isProductionInteriorKind(venue) || isServiceInteriorKind(venue)) return [];
+  return [...new Set([...VENUE_CUSTOMER_MODELS, ...VENUE_STAFF_MODELS[venue]])];
+};

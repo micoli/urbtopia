@@ -428,6 +428,10 @@ _Avoid_: Revenue, income, till
 A simulated customer of a Venue, modelled in aggregate. Arcade, Supermarket and Restaurant draw them from the surrounding Citizens; a Hotel draws them from outside the city, by the city's attractiveness and its Reputation. In a Supermarket they are called Shoppers, in a Hotel guests, in a Restaurant Diners. Only a visual silhouette is shown, never saved.
 _Avoid_: Customer, guest, Citizen
 
+**Attendee**:
+A visual figure shown in the Service interior of a Library (a Reader) or of a Hospital (a Patient), standing for the Citizens the facility serves. Its number follows the share of the facility's Citizen capacity that its Service coverage fills, and is zero when it serves no Home. It has no effect on Knowledge, Well-being or Takings, and is never saved. Unlike a Visitor it belongs to no Venue and earns nothing.
+_Avoid_: Visitor (a customer of a Venue), Citizen, Tourist, patient or reader as a role of Staff
+
 **Factory interior**:
 The Production interior of a Factory, opened from its side panel in the same Management view as a Venue: a 3D room whose grid grows with the Factory's Tier, where the player places Fixtures. It is not a Venue: it earns no Takings and has no Visitors, Rank or events. A Factory with an empty floor produces as it always did; the floor only adds a bonus to speed and yield, capped by the Factory's Tier.
 _Avoid_: Factory floor, Venue (earns Urbs from Visitors), workshop floor, plant
@@ -441,7 +445,7 @@ The interior of a Production building or a Storehouse, opened from its side pane
 _Avoid_: Venue, floor, workshop
 
 **Service interior**:
-The interior of a Public facility (a School, a Library, a Hospital), opened from its side panel in the same Management view as a Venue, where the player places Fixtures and hires Staff to raise the quality of the service (the Knowledge a School or a Library gives, the Well-being a Hospital gives), never its reach or capacity. It is not a Venue: it earns no Takings and has no Visitors, Rank or events.
+The interior of a Public facility (a School, a Library, a Hospital), opened from its side panel in the same Management view as a Venue, where the player places Fixtures and hires Staff to raise the quality of the service (the Knowledge a School or a Library gives, the Well-being a Hospital gives), never its reach or capacity. It is not a Venue: it earns no Takings and has no Visitors, Rank or events. A Library and a Hospital show Attendees in it, a picture only.
 _Avoid_: Venue, floor, Home interior (only a Comfort)
 
 **Interior family**:
