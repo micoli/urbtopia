@@ -25,7 +25,7 @@ export type AchievementTrigger =
   | { readonly type: 'signal'; readonly signal: AchievementSignal };
 
 // The features that ship switched off, named by the flags of the game, and the Cloud, which a build may not have.
-export type AchievementFlag = 'clubs' | 'architect' | 'advisor' | 'cloud';
+export type AchievementFlag = 'clubs' | 'advisor' | 'cloud';
 
 export interface LocalizedText {
   readonly en: string;

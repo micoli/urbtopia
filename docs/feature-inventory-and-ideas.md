@@ -139,7 +139,7 @@ The ideas leave out work already in progress, so none of them duplicates it. The
   - File export and import.
   - Several cities.
   - Cloud save with sign-in by emailed code, 10 versions, conflict handling.
-- **App**: offline PWA that updates itself, install prompt. Sentry and FPS monitoring. Feature flags: clubs, architect, advisor.
+- **App**: offline PWA that updates itself, install prompt. Sentry and FPS monitoring. Feature flags: clubs, advisor.
 - **HUD**
   - 3 layouts (A, B, C), configurable floating menu.
   - City management page with 7 tabs.
@@ -282,7 +282,7 @@ The principle stays the same as for the casino and the district plan: seeded dra
    - Prebuilt maps already exist: island and valley.
    - Add scripted objectives to them.
 7. **More languages [S each].** Spanish, German… The i18n catalogs are ready.
-8. **Beta flags to general availability.** For clubs, the architect and the Advisor, the missing demonstrations, Guide pages and Codex entries remain to be done.
+8. **Beta flags to general availability.** For clubs and the Advisor, the missing demonstrations, Guide pages and Codex entries remain to be done.
 
 ### 2.5 Recommended first picks
 - **City incidents (2.1-1) and emigration (2.1-2).** They turn mechanisms that are already measured into real stakes.

@@ -8,9 +8,6 @@ import { BuildMenuContent } from './BuildMenuContent';
 import { BUILD_SECTION_KEY, readBuildSection, writeBuildSection } from './buildMenuSections';
 
 const context = vi.hoisted(() => ({ state: null as GameState | null, flyout: 'build', level: 0 }));
-// A static render reads the initial state of the flag store, so the flag is stubbed.
-const flags = vi.hoisted(() => ({ architect: false }));
-vi.mock('../../featureFlags/useFeatureFlag', () => ({ useFeatureFlag: (id: 'architect') => flags[id] ?? false }));
 
 vi.mock('../common/hooks', () => ({
   useGame: (selector: (store: { state: GameState }) => unknown) => selector({ state: context.state! }),
@@ -22,7 +19,6 @@ const AUGUST_FIRST = new Date(2026, 7, 1, 12).getTime();
 const HALLOWEEN = new Date(2026, 9, 31, 12).getTime();
 
 beforeEach(() => {
-  flags.architect = true;
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(AUGUST_FIRST);
   const storage = new Map<string, string>();
@@ -32,7 +28,7 @@ beforeEach(() => {
   });
 });
 
-afterEach(() => { flags.architect = false; prefsStore.getState().setLanguage('en'); context.flyout = 'build'; context.level = 0; vi.unstubAllGlobals(); vi.useRealTimers(); });
+afterEach(() => { prefsStore.getState().setLanguage('en'); context.flyout = 'build'; context.level = 0; vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe('underground items by Level', () => {
   const rich = () => {
@@ -163,15 +159,6 @@ describe('build menu sections', () => {
       expect(html).toContain(`data-codex-id="${type}"`);
     }
     expect(html).toContain('data-codex-id="solarHome"');
-  });
-
-  it('hides the Architect office while its feature flag is off', () => {
-    const home = createBuilding(1, 'home', 55, 57, 0);
-    context.state = { ...newGame({ seed: 'build-menu', now: 0 }), buildings: Array.from({ length: 600 }, (_, id) => ({ ...home, id })) };
-    const label = `<span>${t('building.architectOffice')}</span>`;
-    expect(renderToStaticMarkup(<BuildMenuContent />)).toContain(label);
-    flags.architect = false;
-    expect(renderToStaticMarkup(<BuildMenuContent />)).not.toContain(label);
   });
 
   it.each(['en', 'fr'] as const)('adds the Annual events section between Agriculture and Decoration while a window is open in %s', language => {

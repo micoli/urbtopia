@@ -5,7 +5,7 @@ import { latchAchievements } from './latch';
 import { categoryProgress, visibleCategories } from './progress';
 
 const NOW = 1_700_000_000_000;
-const ALL_FLAGS = new Set(['clubs', 'architect', 'advisor', 'cloud']);
+const ALL_FLAGS = new Set(['clubs', 'advisor', 'cloud']);
 const city = () => newGame({ seed: 'amber-fox-4821', now: NOW });
 
 function applied(state: GameState, command: Command) {
@@ -108,7 +108,7 @@ describe('Politics category', () => {
 });
 
 describe('beta features', () => {
-  const noClubs = new Set(['architect', 'advisor']);
+  const noClubs = new Set(['advisor']);
 
   it('leaves an Achievement of a feature the player did not switch on out of its category', () => {
     const without = categoryProgress(city(), 'leisure', noClubs);
@@ -130,7 +130,7 @@ describe('beta features', () => {
 describe('the Cloud', () => {
   it('leaves the Achievements that need it out of a category when the build has none', () => {
     const online = categoryProgress(city(), 'social', ALL_FLAGS);
-    const offline = categoryProgress(city(), 'social', new Set(['clubs', 'architect', 'advisor']));
+    const offline = categoryProgress(city(), 'social', new Set(['clubs', 'advisor']));
     expect(offline.total).toBeLessThan(online.total);
     expect(offline.total).toBe(1);
   });

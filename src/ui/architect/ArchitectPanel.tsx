@@ -5,7 +5,6 @@ import { uiStore } from '../../store/uiStore';
 import { ActionButton } from '../common/ActionButton';
 import { DrawerPanel } from '../common/DrawerPanel';
 import { Icon } from '../common/Icon';
-import { useFeatureFlag } from '../../featureFlags/useFeatureFlag';
 import { Note } from '../common/Note';
 
 interface ArchitectPanelProps {
@@ -13,12 +12,10 @@ interface ArchitectPanelProps {
 }
 
 export function ArchitectPanel({ building }: ArchitectPanelProps) {
-  const enabled = useFeatureFlag('architect');
   const open = () => {
     architectStore.getState().open(building.id);
     uiStore.getState().select(null);
   };
-  if (!enabled) return null;
   return (
     <DrawerPanel>
       <Note>{t('architect.office.intro')}</Note>

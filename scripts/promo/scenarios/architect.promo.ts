@@ -323,4 +323,4 @@ const chapters = (text: (typeof TEXT)['en']): Chapter[] => [
 ];
 
 void idOf;
-export default shortScenario('architect', 'saves/ideal-city.json', TEXT, chapters, { flags: ['architect'], continuous: true });
+export default shortScenario('architect', 'saves/ideal-city.json', TEXT, chapters, { continuous: true });
