@@ -1,6 +1,6 @@
 import economy from '../../../assets/defs/balance/economy.json' with { type: 'json' };
 import { isAdapting } from '../environment/adaptation';
-import { economicPower } from '../environment/ecology';
+import { ECOLOGY, economicPower } from '../environment/ecology';
 import { isHomeType } from '../buildings/buildingDefinitions';
 import { energySavingOf, officeYieldMultiplierOf } from '../politics/ordinanceEffects';
 import type { Building, GameState } from '../engine/state';
@@ -12,6 +12,12 @@ const POWER_EPSILON = 1e-9;
 export const TAX_OFFICE = { baseShare: economy.taxOffice.baseShare };
 
 export const taxOfficeOf = (state: GameState): Building | undefined => state.buildings.find(building => building.type === 'taxOffice');
+
+// The time of the next hour of the game clock, when the next pass falls.
+export function nextTaxPassAt(state: GameState, now = state.lastSeen): number {
+  const offset = state.timeOffset ?? 0;
+  return (Math.floor((now + offset) / ECOLOGY.hourMs) + 1) * ECOLOGY.hourMs - offset;
+}
 
 export function isTaxOfficePowered(state: GameState, office: Building, supplied: ReadonlyMap<number, number>): boolean {
   if (isAdapting(state)) return true;

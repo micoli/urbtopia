@@ -121,7 +121,7 @@ export { ORCHARD_BUILDINGS, isOrchard } from './economy/orchards';
 export { ANIMAL_MODEL_FILES, animalModelOfItem, penAnimalsOf, type PenAnimal } from './economy/pens';
 export { BUDGET_HOURS, cityBudget } from './economy/cityBudget';
 export type { CityBudget } from './economy/cityBudget';
-export { TAX_OFFICE, taxOfficeOf, taxCollectionShare, isTaxOfficePowered } from './economy/taxOffice';
+export { TAX_OFFICE, taxOfficeOf, taxCollectionShare, isTaxOfficePowered, nextTaxPassAt } from './economy/taxOffice';
 export { OFFICE, OFFICE_TYPES, isOfficeType, officeFillRatio, officeTierOf, officeUrbsDue } from './economy/offices';
 export type { ShopTier } from './economy/shops';
 export { INDUSTRY_TYPES, PRODUCTION_TYPES, compartmentProducedBy, industryEmissionsOf, industryWeightOf, scalesRecipeWithYield, isIndustryType, isProductionType } from './economy/productionTypes';

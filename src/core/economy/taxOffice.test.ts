@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { advance, createBuilding, newGame, type GameState } from '../index';
-import { TAX_OFFICE } from './taxOffice';
+import { TAX_OFFICE, nextTaxPassAt } from './taxOffice';
 
 const HOUR = 3_600_000;
 const FAR = 10_000 * HOUR;
@@ -51,5 +51,20 @@ describe('the Tax office pass', () => {
   it('leaves a city with no Tax office as it was', () => {
     const state = advance(cityWith('home'), 3 * HOUR).state;
     expect(state.buildings.every(building => building.taxPass === undefined)).toBe(true);
+  });
+});
+
+describe('the time before the next pass', () => {
+  it('is the next hour of the game clock', () => {
+    const state = cityWith('taxOffice');
+    expect(nextTaxPassAt(state, 0)).toBe(HOUR);
+    expect(nextTaxPassAt(state, HOUR - 1)).toBe(HOUR);
+    expect(nextTaxPassAt(state, HOUR)).toBe(2 * HOUR);
+  });
+
+  it('follows the time offset of the game clock', () => {
+    const shifted = { ...cityWith('taxOffice'), timeOffset: HOUR / 4 };
+    expect(nextTaxPassAt(shifted, 0)).toBe(HOUR * 3 / 4);
+    expect(nextTaxPassAt(shifted, HOUR * 3 / 4)).toBe(HOUR * 7 / 4);
   });
 });
