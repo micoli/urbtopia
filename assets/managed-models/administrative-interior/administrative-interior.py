@@ -34,6 +34,13 @@ def lengthwise(ob, x=0.0, y=0.0, z=0.0):
     return ob
 
 
+def with_glass(parts, spinners=None):
+    """Split the pipes of a model off into a child named `glass`, which the game draws see-through so that the capsules inside show."""
+    glass = [part for part in parts if "_pipe" in part.name]
+    solid = [part for part in parts if "_pipe" not in part.name]
+    return solid, {**(spinners or {}), "glass": (glass, (0.0, 0.0, 0.0))}
+
+
 def tube_run(name, x0, x1, tube, ring, y=0.0):
     """A pneumatic tube along x from x0 to x1 at TUBE_Z: a glass pipe with two collars."""
     low, high = min(x0, x1), max(x0, x1)
@@ -74,7 +81,7 @@ def desk(rng):
               block("pulley_spoke", -0.09, 0.09, 0.46, 0.5, DRIVE_Z - 0.015, DRIVE_Z + 0.015, P["black"])]
     head = [block("press_rod", -0.03, 0.03, 0.22, 0.25, 0.7, 0.82, P["steel"]), block("press_head", -0.07, 0.07, 0.17, 0.29, 0.6, 0.7, P["steel_dark"]),
             block("press_stamp", -0.05, 0.05, 0.19, 0.27, 0.585, 0.6, P["red"]), block("press_knob", -0.03, 0.03, 0.22, 0.26, 0.82, 0.86, P["red"])]
-    return parts, {"spin-y": (pulley, (0.0, 0.48, DRIVE_Z)), "slide-up": (head, (0, 0, 0))}
+    return with_glass(parts, {"spin-y": (pulley, (0.0, 0.48, DRIVE_Z)), "slide-up": (head, (0, 0, 0))})
 
 
 def tube_run_y(name, y0, y1, tube, ring, x=0.0):
@@ -86,31 +93,26 @@ def tube_run_y(name, y0, y1, tube, ring, x=0.0):
 
 
 def intake_desk(rng):
-    """Intake desk standing against the back wall of the room, on the tile along it (its back on the back edge of the tile, y 0.5, its face toward -y): a launcher that takes
-    the Files from an in-tray and shoots them in capsules into the Arrival tube, with a rack of capsules beside it. The tube leaves the front of the launcher at TUBE_Z and runs
-    to the front edge of the tile, where the first Arrival tube begins. The shaft stub that brings the Drive in sticks out of the right side of the launcher, in plain sight."""
-    parts = [block("launcher_plinth", -0.2, 0.38, 0.06, 0.5, 0.0, 0.06, P["iron"]), block("launcher_body", -0.16, 0.34, 0.1, 0.46, 0.06, 0.92, P["steel"]),
-             block("launcher_band_low", -0.17, 0.35, 0.09, 0.47, 0.06, 0.12, P["steel_dark"]), block("launcher_band", -0.17, 0.35, 0.09, 0.47, 0.42, 0.46, P["steel_dark"]),
-             block("launcher_top", -0.17, 0.35, 0.09, 0.47, 0.92, 0.96, P["steel_dark"]), block("launcher_plate", -0.1, 0.28, 0.095, 0.1, 0.2, 0.36, P["brass"]),
-             block("launcher_dial", 0.0, 0.16, 0.09, 0.095, 0.74, 0.88, P["white"]), block("launcher_needle", 0.07, 0.09, 0.085, 0.09, 0.76, 0.86, P["red"]),
-             block("mouth", 0.05, 0.15, -0.0, 0.1, TUBE_Z - 0.07, TUBE_Z + 0.07, P["steel_dark"]),
-             block("tray_floor", -0.14, 0.04, 0.14, 0.4, 0.96, 0.98, P["steel_dark"]), block("tray_back", -0.14, 0.04, 0.4, 0.42, 0.96, 1.04, P["steel"]),
-             block("tray_l", -0.14, -0.12, 0.14, 0.4, 0.96, 1.04, P["steel"]), block("tray_r", 0.02, 0.04, 0.14, 0.4, 0.96, 1.04, P["steel"]),
-             block("tray_files", -0.11, 0.01, 0.18, 0.36, 0.98, 1.02, P["paper"]), block("tray_files_top", -0.1, 0.0, 0.19, 0.35, 1.02, 1.03, P["white"])]
-    parts += [block("rack_shelf", -0.4, -0.22, 0.28, 0.48, 0.44, 0.48, P["iron"])]
-    for k, (x, y) in enumerate(((-0.38, 0.3), (-0.24, 0.3), (-0.38, 0.46), (-0.24, 0.46))):
-        parts.append(block(f"rack_leg{k}", x - 0.015, x + 0.015, y - 0.015, y + 0.015, 0.0, 0.44, P["iron"]))
-    for k, y in enumerate((0.33, 0.43)):
-        parts += [block(f"capsule{k}", -0.37, -0.25, y - 0.035, y + 0.035, 0.48, 0.56, P["tube_blue_dark"]), block(f"capsule_cap{k}", -0.37, -0.25, y - 0.035, y + 0.035, 0.56, 0.58, P["brass"])]
-    parts += tube_run_y("out", -0.5, 0.0, "tube_blue", "tube_blue_dark", x=0.1)
-    parts += [block("gearbox", 0.34, 0.4, 0.14, 0.3, 0.26, 0.42, P["iron"]),
-              sideways(disc("stub", 0.04, 0.12, (0, 0, 0), P["steel"], 6), x=0.34, y=0.22, z=DRIVE_Z)]
-    pulley = [sideways(disc("pulley", 0.1, 0.04, (0, 0, 0), P["brass"], 10), x=0.4, y=0.22, z=DRIVE_Z),
-              sideways(disc("pulley_hub", 0.05, 0.08, (0, 0, 0), P["steel_dark"], 8), x=0.38, y=0.22, z=DRIVE_Z),
-              block("pulley_spoke", 0.4, 0.44, 0.13, 0.31, DRIVE_Z - 0.015, DRIVE_Z + 0.015, P["black"])]
-    plunger = [block("plunger_rod", 0.2, 0.26, 0.26, 0.32, 0.96, 1.08, P["steel_dark"]), block("plunger_plate", 0.15, 0.31, 0.2, 0.38, 1.08, 1.12, P["steel"]),
-               block("plunger_knob", 0.2, 0.26, 0.26, 0.32, 1.12, 1.18, P["red"])]
-    return parts, {"spin-x": (pulley, (0.4, 0.22, DRIVE_Z)), "slide-up": (plunger, (0, 0, 0))}
+    """Mail room standing against the back wall of the room, on the tile along it (its back on the back edge of the tile, y 0.5, its face toward -y): a launcher that takes
+    the Files from an in-tray and shoots them in capsules into the Arrival tube. The launcher is centred on the tile like the tube that leaves its front at TUBE_Z, on x 0, and
+    the shaft stub that brings the Drive in sticks out of its right side on the axis of the Shafts (y 0), in plain sight."""
+    parts = [block("launcher_plinth", -0.44, 0.44, -0.14, 0.5, 0.0, 0.06, P["iron"]), block("launcher_body", -0.4, 0.4, -0.1, 0.5, 0.06, 0.92, P["steel"]),
+             block("launcher_band_low", -0.41, 0.41, -0.11, 0.5, 0.06, 0.12, P["steel_dark"]), block("launcher_band", -0.41, 0.41, -0.11, 0.5, 0.42, 0.46, P["steel_dark"]),
+             block("launcher_top", -0.41, 0.41, -0.11, 0.5, 0.92, 0.96, P["steel_dark"]), block("launcher_plate", -0.3, 0.3, -0.105, -0.1, 0.16, 0.34, P["brass"]),
+             block("launcher_dial", -0.12, 0.12, -0.11, -0.105, 0.5, 0.66, P["white"]), block("launcher_needle", -0.015, 0.015, -0.115, -0.11, 0.52, 0.64, P["red"]),
+             block("mouth", -0.1, 0.1, -0.16, -0.1, TUBE_Z - 0.07, TUBE_Z + 0.07, P["steel_dark"]),
+             block("tray_floor", -0.34, -0.06, 0.04, 0.4, 0.96, 0.98, P["steel_dark"]), block("tray_back", -0.34, -0.06, 0.4, 0.42, 0.96, 1.04, P["steel"]),
+             block("tray_l", -0.34, -0.32, 0.04, 0.4, 0.96, 1.04, P["steel"]), block("tray_r", -0.08, -0.06, 0.04, 0.4, 0.96, 1.04, P["steel"]),
+             block("tray_files", -0.3, -0.1, 0.08, 0.36, 0.98, 1.02, P["paper"]), block("tray_files_top", -0.29, -0.11, 0.09, 0.35, 1.02, 1.03, P["white"])]
+    parts += tube_run_y("out", -0.5, -0.16, "tube_blue", "tube_blue_dark", x=0.0)
+    parts += [block("gearbox", 0.4, 0.46, -0.08, 0.08, 0.26, 0.42, P["iron"]),
+              sideways(disc("stub", 0.04, 0.12, (0, 0, 0), P["steel"], 6), x=0.4, y=0.0, z=DRIVE_Z)]
+    pulley = [sideways(disc("pulley", 0.1, 0.04, (0, 0, 0), P["brass"], 10), x=0.46, y=0.0, z=DRIVE_Z),
+              sideways(disc("pulley_hub", 0.05, 0.08, (0, 0, 0), P["steel_dark"], 8), x=0.44, y=0.0, z=DRIVE_Z),
+              block("pulley_spoke", 0.46, 0.5, -0.09, 0.09, DRIVE_Z - 0.015, DRIVE_Z + 0.015, P["black"])]
+    plunger = [block("plunger_rod", 0.16, 0.22, 0.2, 0.26, 0.96, 1.08, P["steel_dark"]), block("plunger_plate", 0.1, 0.28, 0.12, 0.34, 1.08, 1.12, P["steel"]),
+               block("plunger_knob", 0.16, 0.22, 0.2, 0.26, 1.12, 1.18, P["red"])]
+    return with_glass(parts, {"spin-x": (pulley, (0.46, 0.0, DRIVE_Z)), "slide-up": (plunger, (0, 0, 0))})
 
 
 def archive(rng):
@@ -133,7 +135,7 @@ def archive(rng):
     parts += [block("box_a", -0.36, -0.12, 0.2, 0.44, 0.99, 1.1, P["paper"]), block("box_a_lid", -0.37, -0.11, 0.19, 0.45, 1.1, 1.13, P["kraft"]),
               block("box_b", 0.1, 0.34, 0.24, 0.44, 0.99, 1.07, P["kraft"]), block("box_b_lid", 0.09, 0.35, 0.23, 0.45, 1.07, 1.1, P["paper"]),
               block("lamp_stem", 0.3, 0.34, 0.14, 0.18, 0.99, 1.03, P["steel_dark"]), block("lamp", 0.29, 0.35, 0.13, 0.19, 1.03, 1.1, P["green"])]
-    return parts
+    return with_glass(parts)
 
 
 def tube_arrow(name, x, y, turn=0):
@@ -167,9 +169,9 @@ def tube_joint(name, ring):
 def tube_model(shape, tube, ring):
     """A piece of pneumatic tube on its tile, at TUBE_Z. The Files travel from the back (+y) toward the front (-y) in a straight tube, turn to +x (left) or -x (right)
     in an elbow, join from both sides into the front in a tee, split from the back into both sides in a split, and go on to the front and to both sides in a cross."""
-    def build(rng):
+    def shape_parts(rng):
         if shape == "straight":
-            return tube_pipe("p", 0, -0.5, 0, 0.5, tube, ring) + [block("band", -TUBE_RADIUS - 0.008, TUBE_RADIUS + 0.008, -0.015, 0.015, TUBE_Z - TUBE_RADIUS - 0.008, TUBE_Z + TUBE_RADIUS + 0.008, P[ring])] + tube_arrow("arrow", 0.0, 0.0)
+            return tube_pipe("p", 0, -0.5, 0, 0.5, tube, ring) + [block("band", -TUBE_RADIUS - 0.008, TUBE_RADIUS + 0.008, -0.015, 0.015, TUBE_Z - TUBE_RADIUS - 0.008, TUBE_Z + TUBE_RADIUS + 0.008, P[ring])] + tube_arrow("arrow_back", 0.0, 0.25) + tube_arrow("arrow_front", 0.0, -0.25)
         if shape in ("elbow-left", "elbow-right"):
             side = 1 if shape == "elbow-left" else -1
             return (tube_pipe("in", 0, 0.0, 0, 0.5, tube, ring) + tube_pipe("out", 0.0, 0.0, 0.5 * side, 0.0, tube, ring) + tube_joint("j", ring)
@@ -184,6 +186,9 @@ def tube_model(shape, tube, ring):
         return (tube_pipe("l", -0.5, 0.0, 0.0, 0.0, tube, ring) + tube_pipe("r", 0.0, 0.0, 0.5, 0.0, tube, ring) + tube_pipe("in", 0, 0.0, 0, 0.5, tube, ring)
                 + tube_pipe("out", 0, -0.5, 0, 0.0, tube, ring) + tube_joint("j", ring)
                 + tube_arrow("arrow_l", -0.3, 0.0, -90) + tube_arrow("arrow_r", 0.3, 0.0, 90) + tube_arrow("arrow_front", 0.0, -0.3) + tube_arrow("arrow_in", 0.0, 0.3))
+
+    def build(rng):
+        return with_glass(shape_parts(rng))
     return build
 
 

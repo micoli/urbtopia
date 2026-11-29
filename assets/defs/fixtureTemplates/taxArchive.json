@@ -23,5 +23,8 @@
       "medium": "return",
       "direction": "in"
     }
-  ]
+  ],
+  "visual": {
+    "hatch": 0.15
+  }
 }

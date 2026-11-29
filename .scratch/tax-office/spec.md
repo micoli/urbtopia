@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 
-Decisions: [ADR 0098](../../docs/adr/0098-the-tax-office-collects-once-an-hour-through-a-double-network-of-tubes.md). Vocabulary: `CONTEXT.md` (Tax office, Administrative interior, Tax agent, Desk, Intake desk, Arrival tube, Return tube, Archive, Next collection).
+Decisions: [ADR 0098](../../docs/adr/0098-the-tax-office-collects-once-an-hour-through-a-double-network-of-tubes.md). Vocabulary: `CONTEXT.md` (Tax office, Administrative interior, Tax agent, Desk, Mail room, Arrival tube, Return tube, Archive, Next collection).
 
 ## Why
 
@@ -14,7 +14,7 @@ A player away for hours returns to an empty account although the 24 h budget is 
 - Once per game hour it takes a share of the stock of every Home and Office: 5 % with no Tax agent, +2.5 % per Tax agent whose Desk is Linked, 100 % at most. The rest stays under the 8 h cap and is collected by hand.
 - Replayed hour by hour during an absence, up to the offline cap; none during a Replan or in forfeited time.
 - No power, no pass. No Urbs, the Tax agents stop counting; the building never closes.
-- Administrative interior: Intake desk → Arrival tubes → Desk → Return tubes → Archive, Drive from Motor, Gear and Shaft, wear and Technician as in the Packhouse interior. Files are a picture.
+- Administrative interior: Mail room → Arrival tubes → Desk → Return tubes → Archive, Drive from Motor, Gear and Shaft, wear and Technician as in the Packhouse interior. Files are a picture.
 - Tax agents: 2 posts per Tier, Technician from Tier 3, hired like a Technician, assigned to a Desk.
 - The time before the next pass and the last amount show on the side panel and in the interior.
 - The budget counts the automatic income and drops the "collect regularly" warning when it covers the expenses.

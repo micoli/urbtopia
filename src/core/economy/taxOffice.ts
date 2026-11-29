@@ -29,7 +29,7 @@ export function isTaxOfficePowered(state: GameState, office: Building, supplied:
   return (supplied.get(office.id) ?? 0) >= economicPower(office, energySavingOf(state)) - POWER_EPSILON;
 }
 
-// The Tax agents of a Tax office that count: those whose Desk is linked (an Intake desk reaches it through Arrival tubes and it reaches an Archive through Return tubes),
+// The Tax agents of a Tax office that count: those whose Desk is linked (a Mail room reaches it through Arrival tubes and it reaches an Archive through Return tubes),
 // as long as the city can pay an hour of their wages. The Citizens that do not come to work leave their Jobs unfilled and lower what the others bring.
 export function workingTaxAgents(state: GameState, office: Building): number {
   if (!office.interior || state.urbs < interiorWagesPerHour(office)) return 0;

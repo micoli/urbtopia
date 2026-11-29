@@ -1790,6 +1790,7 @@ export const CATALOG = {
   "error.buildingLimitReached": ["Build limit reached: more Citizens unlock more copies.", "Limite atteinte : plus de citoyens débloquent des exemplaires supplémentaires."],
   "error.townHallExists": ["Only one Town hall can be built.", "Un seul hôtel de ville peut être construit."],
   "taxOffice.nextCollection": ["Next collection", "Prochaine collecte"],
+  "taxOffice.collection": ["Collection", "Collecte"],
   "taxOffice.share": ["Share collected", "Part collectée"],
   "taxOffice.lastPass": ["Last collection", "Dernière collecte"],
   "taxOffice.stopped": ["Stopped, no power", "Arrêtée, pas de courant"],

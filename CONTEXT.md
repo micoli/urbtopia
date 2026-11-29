@@ -544,7 +544,7 @@ A building with Tiers that collects the Tax of the Homes and the Urbs of the Off
 _Avoid_: Tax collector, Treasury, Revenue office
 
 **Administrative interior**:
-The interior of a Tax office, opened from its side panel in the same Management view as a Venue: a room of offices where the player places Fixtures and hires Tax agents. It is neither a Venue nor a Production interior or a Service interior: it earns no Takings and has no Visitors, Rank or events. It is an Interior family of its own, built on the Line and the Link of the Packhouse interior, where pneumatic tubes carry Files from an Intake desk to Desks, then from the Desks to an Archive.
+The interior of a Tax office, opened from its side panel in the same Management view as a Venue: a room of offices where the player places Fixtures and hires Tax agents. It is neither a Venue nor a Production interior or a Service interior: it earns no Takings and has no Visitors, Rank or events. It is an Interior family of its own, built on the Line and the Link of the Packhouse interior, where pneumatic tubes carry Files from a Mail room to Desks, then from the Desks to an Archive.
 _Avoid_: Tax floor, Venue, back office
 
 **Tax agent**:
@@ -552,15 +552,15 @@ A worker of an Administrative interior, hired like a Technician and assigned by 
 _Avoid_: Tax collector, inspector, clerk
 
 **Desk**:
-The Machine of an Administrative interior where a Tax agent works. It takes Files in from Arrival tubes and gives them out on Return tubes: it is the only bridge between the two networks, and it needs Drive. A Tax agent counts only while his Desk is Linked: reached by an Intake desk through Arrival tubes, and reaching an Archive through Return tubes. Several Desks work in parallel; a Desk never passes its Files to another Desk.
+The Machine of an Administrative interior where a Tax agent works. It takes Files in from Arrival tubes and gives them out on Return tubes: it is the only bridge between the two networks, and it needs Drive. A Tax agent counts only while his Desk is Linked: reached by a Mail room through Arrival tubes, and reaching an Archive through Return tubes. Several Desks work in parallel; a Desk never passes its Files to another Desk.
 _Avoid_: Office (a workplace building), counter
 
-**Intake desk**:
+**Mail room**:
 The Machine at the start of an Administrative interior's Arrival tubes, against the back wall, that needs Drive and puts Files on them. One serves every Desk of the room.
-_Avoid_: Reception, entry
+_Avoid_: Intake desk, reception, entry
 
 **Arrival tube**:
-A Fixture of an Administrative interior that carries Files to be handled one way, from an Intake desk to Desks: straight, in an elbow, in a T that merges or splits, or in a cross. It never joins a Return tube. Files shown in it are a picture, never counted.
+A Fixture of an Administrative interior that carries Files to be handled one way, from a Mail room to Desks: straight, in an elbow, in a T that merges or splits, or in a cross. It never joins a Return tube. Files shown in it are a picture, never counted.
 _Avoid_: Conveyor (Packhouse), pipe
 
 **Return tube**:

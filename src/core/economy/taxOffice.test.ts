@@ -74,7 +74,7 @@ let nextFixtureId = 1;
 const put = (type: string, x: number, y: number, rotation: Rotation = 0, extra: Partial<VenueFixture> = {}): VenueFixture => ({ id: nextFixtureId++, type: type as FixtureId, x, y, rotation, ...extra });
 const driven = (x: number, y: number): VenueFixture[] => [put('taxOfficeShaft', x + 1, y, 1), put('taxOfficeMotor', x + 2, y, 1)];
 
-// An Intake desk, a Desk turned to take the Files from above, and an Archive: the Desk is linked.
+// A Mail room, a Desk turned to take the Files from above, and an Archive: the Desk is linked.
 function linkedDesks(assigned: boolean): VenueFixture[] {
   return [
     put('taxOfficeIntakeDesk', 2, 0), ...driven(2, 0), put('taxOfficeArrivalTube', 2, 1),

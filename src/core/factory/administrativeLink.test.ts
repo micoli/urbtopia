@@ -9,7 +9,7 @@ const put = (type: FixtureId, x: number, y: number, rotation: Rotation = 0, brok
 // A Shaft and a Motor bring the Drive in from the right of a Fixture at (x, y).
 const driven = (x: number, y: number): VenueFixture[] => [put('taxOfficeShaft' as FixtureId, x + 1, y, 1), put('taxOfficeMotor' as FixtureId, x + 2, y, 1)];
 
-// An Intake desk on the back wall, its Arrival tube, a Desk turned so that it takes the Files in from above and gives them out below, its Return tube and an Archive.
+// A Mail room on the back wall, its Arrival tube, a Desk turned so that it takes the Files in from above and gives them out below, its Return tube and an Archive.
 const chain = (): VenueFixture[] => [
   put('taxOfficeIntakeDesk' as FixtureId, 2, 0), ...driven(2, 0), put('taxOfficeArrivalTube' as FixtureId, 2, 1),
   put('taxOfficeDesk' as FixtureId, 2, 2, 1), ...driven(2, 2), put('taxOfficeReturnTube' as FixtureId, 2, 3), put('taxOfficeArchive' as FixtureId, 2, 4, 2),
@@ -22,7 +22,7 @@ describe('the Link of an Administrative interior', () => {
     expect(lined(chain())).toEqual(['taxOfficeArchive', 'taxOfficeArrivalTube', 'taxOfficeDesk', 'taxOfficeIntakeDesk', 'taxOfficeReturnTube'].sort());
   });
 
-  it('draws the Files along the tubes, from the Intake desk to the Archive', () => {
+  it('draws the Files along the tubes, from the Mail room to the Archive', () => {
     expect(linePathsOf(chain())).toHaveLength(1);
   });
 

@@ -204,4 +204,4 @@
 ["return-tube-merging-tee",["taxOfficeReturnTubeTee"]]
 ["archive",["taxOfficeArchive"]]
 ["desk",["taxOfficeDesk"]]
-["intake-desk",["taxOfficeIntakeDesk"]]
+["mail-room",["taxOfficeIntakeDesk"]]

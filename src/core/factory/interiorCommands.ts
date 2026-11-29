@@ -44,7 +44,7 @@ export const hasLineInterior = (building: Building): boolean => interiorProfileO
 export const hasEngineRoom = (building: Building): boolean => interiorProfileOf(building.type)?.bonusModel === 'engineRoom';
 
 // A School, a Library or a Hospital: the interiors that raise the quality of a service.
-// A Tax office: the interior of the Administrative family, where tubes carry Files from an Intake desk to Desks and then to an Archive.
+// A Tax office: the interior of the Administrative family, where tubes carry Files from a Mail room to Desks and then to an Archive.
 export const hasAdministrativeInterior = (building: Building): boolean => interiorProfileOf(building.type)?.family === 'administrative';
 
 // The interiors whose floor runs on the engine of the Factory interior: Fixtures with ports, Links, wear and a Technician. A Production interior and an Administrative interior.

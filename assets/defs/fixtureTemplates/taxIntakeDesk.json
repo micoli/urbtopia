@@ -7,8 +7,8 @@
     "taxOffice": "taxOfficeIntakeDesk"
   },
   "name": {
-    "en": "Intake desk",
-    "fr": "Bureau d'accueil"
+    "en": "Mail room",
+    "fr": "Courrier"
   },
   "model": "administrative-interior-intake-desk",
   "footprint": [1, 1],
