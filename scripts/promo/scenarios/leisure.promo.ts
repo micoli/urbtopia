@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 import type { Stage } from '../stage.ts';
-import { burst, buyParcels, command, eastDistrict, gain, placeNear, prosper, road, shortScenario, swoop, urbsOf, type Chapter } from '../short.ts';
+import { burst, buyParcels, command, eastDistrict, gain, prosper, road, shortScenario, swoop, urbsOf, type Chapter } from '../short.ts';
 
 const TEXT = {
   en: {

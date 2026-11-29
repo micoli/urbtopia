@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { hasProductionInterior, hasServiceInterior, type Building } from '../../core';
 import { t } from '../../i18n/t';
 import { CodexLinkButton } from '../buildings/CodexLinkButton';
+import { CopyJsonButton } from '../common/CopyJsonButton';
 import { openCodexLazily } from '../codex/openCodexLazily';
 import { DemonstrationsButton } from '../demonstrations/DemonstrationsButton';
 import { InteriorExamples } from './InteriorExamples';
@@ -15,7 +16,7 @@ interface InteriorManagementProps {
   factory: Building;
 }
 
-// The Management panel of an interior: its indicators, the Repair everything button with what is worn, then the Recipes of a Bakery or what the interior does.
+// The Management panel of an interior: its indicators, the Repair everything button with what is worn, then the Recipes of a Bakery or what the interior does, and the debug button that copies the interior as JSON.
 export function InteriorManagement({ factory }: InteriorManagementProps) {
   const repairs = useMemo(() => wornOf(factory), [factory]);
   const page = hasProductionInterior(factory) ? 'productionInteriors' : hasServiceInterior(factory) ? 'serviceInteriors' : null;
@@ -28,6 +29,7 @@ export function InteriorManagement({ factory }: InteriorManagementProps) {
         <InteriorExamples building={factory} />
         <DemonstrationsButton type={factory.type} />
         <InteriorRepairs buildingId={factory.id} repairs={repairs} />
+        <CopyJsonButton node={factory.interior} />
         {page ? <CodexLinkButton title={t(`codex.${page}.title`)} onOpen={() => void openCodexLazily(page)} /> : null}
       </div>
     </section>

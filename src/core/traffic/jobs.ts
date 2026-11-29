@@ -7,7 +7,7 @@ import { SHOP_TYPES, isShopType, shopTierOf } from '../economy/shops';
 import { OFFICE_TYPES, isOfficeType, officeTierOf } from '../economy/offices';
 import { FACILITIES, FACILITY_TYPES, facilityCapacity, isFacilityType } from '../services/facilities';
 
-export const workplaceTypes: readonly BuildingType[] = [...INDUSTRY_TYPES, ...SHOP_TYPES, ...OFFICE_TYPES, 'casino', 'farm', 'packhouse', ...VENUE_TYPES, ...FACILITY_TYPES];
+export const workplaceTypes: readonly BuildingType[] = [...INDUSTRY_TYPES, ...SHOP_TYPES, ...OFFICE_TYPES, 'casino', 'farm', 'packhouse', 'taxOffice', ...VENUE_TYPES, ...FACILITY_TYPES];
 
 export const JOBS = {
   farmPerTier: 10,
