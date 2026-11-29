@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { advance, createBuilding, dispatch, newGame, footprintTiles, frontTiles, jobsOf, economicPower, saleIntervalOf, type Command, type GameState } from '../index';
 import { parseEnvelope, serializeEnvelope } from '../../persistence/envelope';
 import { modelOfBuilding } from '../../scene/renderItems';
+import '../clubs/sports';
+import { advanceChampionships, championshipBoundaries, CHAMPIONSHIP } from '../clubs/championship';
+import { foundClub } from '../clubs/clubCommands';
+import { sportVenuesReaching } from '../leisure/leisure';
+import { sellsTickets } from '../tourism/tourists';
 
 const now = 1_700_000_000_000;
 const placement = { type: 'PlaceBuilding', buildingType: 'marketHall', x: 56, y: 55, rotation: 0 } as const;
@@ -93,5 +98,61 @@ describe('Market hall construction', () => {
     expect(abandoned.urbs).toBe(state.urbs);
     expect(hall(abandoned)).toBeUndefined();
     expect(dispatch(abandoned, placement, now).ok).toBe(true);
+  });
+});
+
+describe('Football stadium construction', () => {
+  const stadiumPlacement = { ...placement, buildingType: 'footballStadium', x: 50, y: 50 } as const;
+  const stadium = hall;
+
+  function stadiumCity(): GameState {
+    return {
+      ...city(),
+      buildings: Array.from({ length: 4 }, (_, i) => ({ ...createBuilding(i + 1, 'home', 51 + 3 * i, 62, 0), tier: 8 })),
+      roads: frontTiles('footballStadium', stadiumPlacement.x, stadiumPlacement.y, stadiumPlacement.rotation).map(tile => ({ ...tile, kind: 'road' })),
+      storage: { materials: {}, goods: { cement: 180, bricks: 80, steel: 160, glass: 60 } },
+    };
+  }
+
+  it('opens the original stadium only after all three phases have been delivered', () => {
+    let state = succeed(stadiumCity(), stadiumPlacement);
+    expect(state.urbs).toBe(5000);
+    expect(footprintTiles(stadium(state))).toHaveLength(108);
+    expect(modelOfBuilding(stadium(state))).toBe('buildings/football-stadium-site');
+    expect(sellsTickets(stadium(state))).toBe(false);
+    expect(sportVenuesReaching(state, state.buildings[0]!)).toEqual([]);
+    expect(foundClub(state, siteId)).toEqual({ key: 'error.siteUnderConstruction' });
+    expect(championshipBoundaries(state, now)).toEqual([]);
+    expect(advanceChampionships(state, now + 86_400_000)).toBe(state);
+
+    state = saveAndReload(succeed(state, supply(0, 'cement', 30)));
+    expect(stadium(state).construction?.delivered).toEqual({ cement: 30 });
+    state = succeed(succeed(state, supply(0, 'cement', 70)), supply(0, 'bricks', 80));
+    expect(modelOfBuilding(stadium(state))).toBe('buildings/football-stadium-foundations');
+    state = succeed(succeed(state, supply(1, 'cement', 80)), supply(1, 'steel', 100));
+    expect(modelOfBuilding(stadium(state))).toBe('buildings/football-stadium-stands');
+    state = saveAndReload(succeed(succeed(state, supply(2, 'steel', 60)), supply(2, 'glass', 60)));
+    expect(stadium(state)).toEqual(createBuilding(siteId, 'footballStadium', stadiumPlacement.x, stadiumPlacement.y, stadiumPlacement.rotation));
+    expect(modelOfBuilding(stadium(state))).toBe('buildings/football-stadium-12x9-tone-a');
+    expect(sellsTickets(stadium(state))).toBe(true);
+    expect(sportVenuesReaching(state, state.buildings[0]!)).toEqual([stadium(state)]);
+  });
+
+  it('loads a previously completed stadium with its Club and scheduled Match', () => {
+    const initial = stadiumCity();
+    const built = {
+      ...createBuilding(siteId, 'footballStadium', stadiumPlacement.x, stadiumPlacement.y, stadiumPlacement.rotation),
+      attraction: { ticket: 2, takings: 123, cooldownUntil: 0 },
+    };
+    const withClub = succeed({ ...initial, nextId: siteId + 1, buildings: [...initial.buildings, built] }, { type: 'FoundClub', buildingId: siteId });
+    const fixture = stadium(withClub).club!.championship!.fixtures[0]!;
+    const withMatch = advanceChampionships(withClub, fixture.at - CHAMPIONSHIP.leadMs);
+    const loaded = saveAndReload(withMatch);
+
+    expect(stadium(loaded)).toEqual(stadium(withMatch));
+    expect(stadium(loaded).construction).toBeUndefined();
+    expect(stadium(loaded).attraction?.gathering).toMatchObject({ kind: 'match', startsAt: fixture.at });
+    expect(sellsTickets(stadium(loaded))).toBe(true);
+    expect(sportVenuesReaching(loaded, loaded.buildings[0]!)).toEqual([stadium(loaded)]);
   });
 });

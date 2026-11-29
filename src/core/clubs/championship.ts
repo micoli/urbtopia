@@ -170,7 +170,7 @@ function advanceClubMatches(state: GameState, building: Building, rules: SportRu
 export function advanceChampionships(state: GameState, to: number): GameState {
   let current = state;
   for (const original of state.buildings) {
-    if (!isStadiumType(original.type)) continue;
+    if (original.construction || !isStadiumType(original.type)) continue;
     const building = current.buildings.find(candidate => candidate.id === original.id)!;
     const rules = sportRulesOf(building.type);
     if (!building.club) current = advanceMeeting(current, building, to);
@@ -182,6 +182,7 @@ export function advanceChampionships(state: GameState, to: number): GameState {
 // Times after `after` at which a Match or Meeting is set, or a Match is settled.
 export function championshipBoundaries(state: GameState, after: number): number[] {
   return state.buildings.flatMap(building => {
+    if (building.construction) return [];
     const times: number[] = [];
     const fixture = building.club?.championship && nextFixture(building.club.championship);
     if (fixture) times.push(fixture.at - CHAMPIONSHIP.leadMs, fixture.at + GATHERING.matchDurationMs);

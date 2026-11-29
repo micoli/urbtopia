@@ -18,6 +18,7 @@ export function casinosReaching(state: GameState, home: Building, powered: Reado
 export function sportVenuesReaching(state: GameState, home: Building): Building[] {
   const to = centerOf(home);
   return SPORT_VENUE_TYPES.flatMap(type => buildingsOfType(state.buildings, type).filter(building => {
+    if (building.construction) return false;
     const from = centerOf(building);
     return isWithinReach(to.x - from.x, to.y - from.y, SPORT_VENUES[type].radius);
   })).sort((a, b) => a.id - b.id);

@@ -61,7 +61,7 @@ const constructionPhases = z.array(z.strictObject({
 const standardBuilding = z.strictObject({ kind: z.literal('standard'), ...placed, ...attractive, annualEvent: filled.optional(), shipModel: filled.optional(), constructionPhases });
 
 // A sport venue's only effect is a Well-being radius.
-const sportBuilding = z.strictObject({ kind: z.literal('sport'), ...placed, ...attractive, radius: z.int().min(1), wellbeingBonus: count });
+const sportBuilding = z.strictObject({ kind: z.literal('sport'), ...placed, ...attractive, radius: z.int().min(1), wellbeingBonus: count, constructionPhases });
 
 const greenTierShape = { radius: z.int().min(1), cooling: amount, biodiversity: amount, wellbeing: amount, scale: z.number().positive() };
 const greenTierRequired = ['radius', 'cooling', 'biodiversity', 'wellbeing'] as const;

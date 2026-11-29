@@ -20,6 +20,7 @@ const clubNameOf = (building: Building): string => {
 export function foundClub(state: GameState, buildingId: number): CommandOutcome {
   const building = state.buildings.find(candidate => candidate.id === buildingId);
   if (!building) return { key: 'error.unknownBuilding' };
+  if (building.construction) return { key: 'error.siteUnderConstruction' };
   const rules = sportRulesOf(building.type);
   if (!rules) return { key: 'error.unknownCommand' };
   if (building.club) return { key: 'error.clubExists' };

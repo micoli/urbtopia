@@ -28,7 +28,7 @@ export const isArenaType = (type: string): boolean => (ARENA_TYPES as readonly s
 
 export const sellsTicketsType = (type: string): boolean => isAttractionType(type) || isArenaType(type);
 
-export const sellsTickets = (building: Pick<Building, 'type'>): boolean => sellsTicketsType(building.type);
+export const sellsTickets = (building: Pick<Building, 'type' | 'construction'>): boolean => !building.construction && sellsTicketsType(building.type);
 
 // Tourists a day the city's Attractions draw, before any Ticket.
 export const touristDemand = (state: GameState): number => {

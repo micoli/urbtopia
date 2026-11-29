@@ -22530,6 +22530,36 @@
     ],
     "flush": true
   },
+  "football-stadium-foundations": {
+    "file": "buildings/football-stadium-foundations",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      12,
+      9
+    ],
+    "flush": true
+  },
+  "football-stadium-site": {
+    "file": "buildings/football-stadium-site",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      12,
+      9
+    ],
+    "flush": true
+  },
+  "football-stadium-stands": {
+    "file": "buildings/football-stadium-stands",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      12,
+      9
+    ],
+    "flush": true
+  },
   "furniture-bathtub": {
     "file": "furniture/bathtub",
     "source": "managed",
