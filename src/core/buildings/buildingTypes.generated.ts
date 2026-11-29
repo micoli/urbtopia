@@ -121,6 +121,7 @@ export type BuildingId =
   | 'library'
   | 'livestockFarm'
   | 'marina'
+  | 'marketHall'
   | 'masMuseum'
   | 'materialDepot'
   | 'metroStation'
@@ -620,6 +621,7 @@ export type VenueType =
   | 'supermarket';
 
 export type ShopType =
+  | 'marketHall'
   | 'shop'
   | 'shopConstruction'
   | 'shopEquipment'

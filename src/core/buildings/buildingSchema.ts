@@ -211,8 +211,14 @@ const shopBuilding = z.strictObject({
   ...sited,
   ...panelled,
   goodCategory: z.enum([...GOOD_CATEGORIES, 'all']),
+  constructionPhases: z.array(z.strictObject({
+    name: localizedText,
+    model: filled,
+    supplies: z.record(filled, z.int().positive()).refine(supplies => Object.keys(supplies).length > 0, "a construction phase needs supplies"),
+  })).min(1).optional(),
   // Multiplies the price of every extra Slot.
   slotPriceFactor: positive.optional(),
+  parallelSales: z.literal(true).optional(),
   tiers: tiersOf(
     { ...homeLook, maxSlots: z.int().min(1), sells: z.array(filled), saleIntervalFactor: positive, jobs: count },
     ['model', 'footprint', 'maxSlots', 'sells', 'saleIntervalFactor', 'jobs'],

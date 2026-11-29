@@ -71,6 +71,10 @@ export const COLLECTIONS = {
     references: (building: FlatBuilding) => [
       ...modelReference(building.model, 'model'),
       ...modelReference(building.detailModel, 'detailModel'),
+      ...(building.constructionPhases ?? []).flatMap((phase, index): Reference[] => [
+        ...modelReference(phase.model, `constructionPhases.${index}.model`),
+        ...Object.keys(phase.supplies).map(id => ({ target: ['materials', 'goods'], id, path: `constructionPhases.${index}.supplies.${id}` })),
+      ]),
       ...(building.annualEvent ? [{ target: ['annualEvents'], id: building.annualEvent, path: 'annualEvent' } as Reference] : []),
       ...(building.tiers ?? []).flatMap((tier, index) => [...modelReference((tier as FlatTier).model, `tiers.${index}.model`), ...goodReferences(tier.upgradeCost?.goods, `tiers.${index}.upgradeCost.goods`), ...((tier as FlatTier).sells ?? []).map((id, position) => ({ target: ['goods'], id, path: `tiers.${index}.sells.${position}` }))]),
       ...Object.entries(building.variants ?? {}).flatMap(([name, { tiers }]) => tiers.flatMap((tier, index) => modelReference(tier.model, `variants.${name}.tiers.${index}.model`))),

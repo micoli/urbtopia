@@ -8,6 +8,8 @@ import { PACK_IDS, GOODS, type GoodId, type ItemId } from './items';
 
 export const SHOP_TYPES: readonly ShopType[] = BUILDING_ENTRIES.filter(({ kind }) => kind === 'shop').map(({ id }) => id as ShopType);
 
+export const sellsInParallel = (type: Building['type']): boolean => definitionOf(type).parallelSales === true;
+
 export const isShopType = (type: string): type is ShopType => (SHOP_TYPES as readonly string[]).includes(type);
 
 const counterOf = (type: string) => BUILDING_ENTRIES.find(({ id }) => id === type)?.counter;

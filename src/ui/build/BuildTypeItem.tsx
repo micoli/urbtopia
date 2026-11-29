@@ -5,6 +5,8 @@ import { Icon } from '../common/Icon';
 import { FlyoutItem } from '../layout/FlyoutItem';
 import { useGame, useUi } from '../common/hooks';
 import { UrbsAmount } from '../common/UrbsAmount';
+import { constructionPhasesOf } from '../../core/buildings/construction';
+import { ConstructionRequirements } from './ConstructionRequirements';
 import { guideOf } from '../tutorial/tutorialGuide';
 
 interface BuildTypeItemProps {
@@ -14,7 +16,7 @@ interface BuildTypeItemProps {
 }
 
 function badgeOf(state: GameState, type: BuildingType): ReactNode {
-  if (isRepeatable(type)) return `${ownedCopies(state, type)}/${maxCopies(type)}`;
+  if (isRepeatable(type) || constructionPhasesOf(type)) return `${ownedCopies(state, type)}/${maxCopies(type)}`;
   if (isAttractionType(type)) return <span title={t('attraction.tourists')}><Icon name="ticket" /> +{Math.round(attractionPowerOf({ type, tier: 1 }) * cityAttractiveness(state))}</span>;
   if (isStandsType(type)) return <span title={t('attraction.seats')}><Icon name="ticket" /> {seatsOfStands(type)}</span>;
   if (isArenaType(type)) return <span title={t('attraction.seats')}><Icon name="ticket" /> {gatheringCapacityOf({ type, tier: 1 })}</span>;
@@ -26,7 +28,9 @@ export function BuildTypeItem({ type, homeColor, preview }: BuildTypeItemProps) 
   const chooseTool = useUi(store => store.chooseTool);
   const openCodex = useUi(store => store.openCodex);
   const guide = guideOf(state.tutorial);
+  const phases = constructionPhasesOf(type);
   return (
+    <>
     <FlyoutItem
       label={t(`building.${type}`)}
       badge={badgeOf(state, type)}
@@ -40,5 +44,7 @@ export function BuildTypeItem({ type, homeColor, preview }: BuildTypeItemProps) 
       preview={preview}
       onInfo={() => openCodex(type)}
     />
+    {phases && <ConstructionRequirements phases={phases} />}
+    </>
   );
 }

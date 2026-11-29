@@ -6,6 +6,7 @@ import { FlyoutItem } from '../layout/FlyoutItem';
 import { BuildSearch } from './BuildSearch';
 import { MoveModeItem } from './MoveModeItem';
 import { BuildTypeItem } from './BuildTypeItem';
+import { ActiveConstructionSites } from './ActiveConstructionSites';
 import { HousePlanItems } from './HousePlanItems';
 import { NextBuildingUnlock } from './NextBuildingUnlock';
 import { FirstUseHint } from '../common/FirstUseHint';
@@ -101,6 +102,7 @@ export function BuildMenuContent() {
             {results.map(type => <BuildTypeItem key={type} type={type} homeColor={homeColor} preview={previewOf(type)} />)}
           </div>
         )}
+        {!searching && <ActiveConstructionSites />}
         {!searching && visibleSections.map(section => {
           const expanded = activeSection === section.title;
           const sectionId = `${menuId}-${section.title}`;

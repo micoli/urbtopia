@@ -87,11 +87,11 @@ function withRestockers(produced: AdvanceResult, now: number): AdvanceResult {
 }
 
 export function isShopWithoutTransit(state: GameState, shop: Building, now: number): boolean {
-  return isShopType(shop.type) && hasBrtOnlyAccess(state, shop) && !transportStats(state, now).coveredActivities.has(shop.id);
+  return !shop.construction && isShopType(shop.type) && hasBrtOnlyAccess(state, shop) && !transportStats(state, now).coveredActivities.has(shop.id);
 }
 
 function idleShopIds(state: GameState, now: number): ReadonlySet<number> {
-  const brtOnlyShops = state.buildings.filter(b => isShopType(b.type) && hasBrtOnlyAccess(state, b));
+  const brtOnlyShops = state.buildings.filter(b => !b.construction && isShopType(b.type) && hasBrtOnlyAccess(state, b));
   if (brtOnlyShops.length === 0) return new Set();
   const { coveredActivities } = transportStats(state, now);
   return new Set(brtOnlyShops.filter(b => !coveredActivities.has(b.id)).map(b => b.id));

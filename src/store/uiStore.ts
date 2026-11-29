@@ -184,6 +184,9 @@ export const uiStore = createStore<UiStore>((set, get) => {
   };
   let grabOffset: Coord = { x: 0, y: 0 };
   const startMove = (tool: Extract<Tool, { kind: 'move' | 'moveBridge' | 'movePedestrianAccess' }>, tile: Coord) => {
+    if (tool.kind === 'move' && gameStore.getState().state.buildings.some(building => building.id === tool.buildingId && building.construction)) {
+      return toastStore.getState().show('error.siteUnderConstruction');
+    }
     grabOffset = { x: 0, y: 0 };
     set({ selectedBuildingId: null, selectedAccess: null });
     sceneHandle.current?.focusOnTile(tile);

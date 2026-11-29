@@ -1,5 +1,6 @@
 import { codexImageKey } from '../../codex/catalog';
 import type { Building } from '../../core';
+import { constructionPhasesOf } from '../../core/buildings/construction';
 import { t } from '../../i18n/t';
 import { useCodexManifest } from '../codex/useCodexManifest';
 
@@ -10,7 +11,9 @@ export function BuildingIcon({ building }: { building: Building }) {
   return (
     <span className="side-panel-header__icon-frame">
       {image ? <img className="side-panel-header__icon" src={`${import.meta.env.BASE_URL}codex/${image}`} alt="" draggable={false} /> : null}
-      <small className="side-panel-header__level" aria-label={`${t('home.tier')} ${building.tier}`}>{building.tier}</small>
+      {constructionPhasesOf(building.type) ? null : (
+        <small className="side-panel-header__level" aria-label={`${t('home.tier')} ${building.tier}`}>{building.tier}</small>
+      )}
     </span>
   );
 }

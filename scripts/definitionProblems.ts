@@ -83,7 +83,11 @@ export function collectionProblems(name: CollectionName, definitions: Record<str
   const references = context ? Object.entries(definitions).flatMap(([id, definition]) => spec.references(definition as never).flatMap(reference => referenceProblem(id, reference, context))) : [];
   const goods = context?.collections.goods;
   const categories = goods && name === 'buildings' ? Object.entries(definitions).flatMap(([id, definition]) => shopCategoryProblems(id, definition as FlatBuilding, goods)) : [];
-  return [...idProblems, ...shapeProblems, ...references, ...categories];
+  const majorProjects: Problem[] = name === 'buildings' ? Object.entries(definitions).flatMap(([id, definition]) => {
+    const { constructionPhases, tiers } = definition as FlatBuilding;
+    return constructionPhases && tiers?.length !== 1 ? [{ id, path: 'tiers', message: 'a Major project must have exactly one Tier' }] : [];
+  }) : [];
+  return [...idProblems, ...shapeProblems, ...references, ...categories, ...majorProjects];
 }
 
 // The order file of a collection lists every id of its directory exactly once, and nothing else.

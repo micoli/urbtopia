@@ -8,6 +8,7 @@ import { BuildingHelp } from './BuildingHelp';
 import { BuildingIcon } from './BuildingIcon';
 import { BuildingModifications } from './BuildingModifications';
 import { BuildingUsage } from './BuildingUsage';
+import { ConstructionSitePanel } from './ConstructionSitePanel';
 import { AccessPanel } from './AccessPanel';
 import { useSelectedAccess } from './useSelectedAccess';
 
@@ -23,8 +24,9 @@ export function SelectionContentPanel() {
     <>
       <PanelHeader icon={<BuildingIcon building={building} />} title={t(`building.${building.type}`)} onClose={() => select(null)} debugNode={building} />
       {debug ? <><p className="debug-position"><code>#{building.id} ({building.x},{building.y})</code></p></> : null}
-      <BuildingUsage building={building} />
-      <BuildingModifications building={building} />
+      {building.construction
+        ? <ConstructionSitePanel key={building.id} building={building} />
+        : <><BuildingUsage building={building} /><BuildingModifications building={building} /></>}
       <BuildingHelp building={building} />
     </>
   );

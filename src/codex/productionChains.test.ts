@@ -27,7 +27,7 @@ describe('production chains', () => {
 
   it('lists where a Good is sold: shops, the Bakery counter, the Market and the Supermarket', () => {
     const kinds = (item: string) => find(item).soldAt.map((channel) => ('building' in channel ? `${channel.kind}:${channel.building}` : channel.kind));
-    expect(kinds('bread')).toEqual(['counter:bakery', 'market', 'supermarket']);
+    expect(kinds('bread')).toEqual(['shop:marketHall', 'counter:bakery', 'market', 'supermarket']);
     expect(kinds('oliveOilCrate')).toEqual(expect.arrayContaining(['shop:shopFood', 'shop:shop', 'market', 'supermarket']));
     expect(find('planks').soldAt).toContainEqual({ kind: 'shop', building: 'shopConstruction', fromTier: 1 });
   });

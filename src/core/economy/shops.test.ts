@@ -120,24 +120,27 @@ describe('Shops in the build menu', () => {
   const entries = SHOP_TYPES.map((type) => definitionOf(type));
 
   it('offers every Shop in the Shops section', () => {
-    expect(SHOP_TYPES).toHaveLength(5);
+    expect(SHOP_TYPES).toContain('marketHall');
     expect(entries.every(({ section }) => section === 'build.shops')).toBe(true);
   });
 
   it('unlocks the specialised Shops with the city', () => {
     const unlocks = Object.fromEntries(entries.map(({ id, unlockCitizens }) => [id, unlockCitizens]));
-    expect(unlocks).toMatchObject({ shop: 0, shopConstruction: 0, shopFood: 50, shopEquipment: 150, shopLuxury: 400 });
+    expect(unlocks).toMatchObject({ shop: 0, shopConstruction: 0, shopFood: 50, shopEquipment: 150, shopLuxury: 400, marketHall: 800 });
   });
 
-  it('gives each specialised Shop its own Good category and four Tiers', () => {
-    const categories = entries.filter(({ id }) => id !== 'shop').map(({ goodCategory }) => goodCategory).sort();
+  it('gives each regular specialised Shop its own Good category and four Tiers', () => {
+    const regularShops = entries.filter(entry => !entry.constructionPhases);
+    const categories = regularShops.filter(({ id }) => id !== 'shop').map(({ goodCategory }) => goodCategory).sort();
     expect(categories).toEqual(['construction', 'equipment', 'food', 'luxury']);
-    for (const { id } of entries) expect(tiersOf(id)).toHaveLength(4);
+    for (const { id } of regularShops) expect(tiersOf(id)).toHaveLength(4);
   });
 
   it('only lists Goods of the Shop category in a specialised Shop', () => {
     for (const { id, goodCategory } of entries.filter(({ id }) => id !== 'shop')) {
-      for (const tier of [1, 2, 3, 4]) for (const good of shopTierOf({ type: id, tier }).sells) expect(GOODS[good].category).toBe(goodCategory);
+      for (const [index] of tiersOf(id).entries()) {
+        for (const good of shopTierOf({ type: id, tier: index + 1 }).sells) expect(GOODS[good].category).toBe(goodCategory);
+      }
     }
   });
 });

@@ -47,7 +47,7 @@ export function BuildingFloatingBar() {
     placeProjected(bar.current, { x: (left + right) / 2, y: Math.max(...corners.map(corner => corner.y)), visible: corners.every(corner => corner.visible) }, 'below');
   }, [building]);
 
-  if (!building || tool) return null;
+  if (!building || building.construction || tool) return null;
   const canCollect = floating.collect && (collectable || floating.showDisabled);
   const canOpenInterior = floating.interior && (interiorAccess !== 'none' || floating.showDisabled);
   if (!canCollect && !canOpenInterior && !floating.move && !floating.rotate && !floating.sellBuilding) return null;

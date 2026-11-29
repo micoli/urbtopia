@@ -1,0 +1,67 @@
+{
+  "$schema": "../schemas/building.schema.json",
+  "kind": "shop",
+  "section": "build.shops",
+  "cost": 1000,
+  "unlockCitizens": 800,
+  "requiresRoad": true,
+  "accessModes": ["road", "brt", "pedestrianWay"],
+  "initialSlots": 12,
+  "name": {
+    "en": "Market hall",
+    "fr": "Halle de marché"
+  },
+  "description": {
+    "en": "A major project that opens with twelve stalls selling food Goods.",
+    "fr": "Un grand projet qui ouvre avec douze étals de produits alimentaires."
+  },
+  "tiers": [
+    {
+      "footprint": [3, 2],
+      "model": "market-hall",
+      "maxSlots": 12,
+      "sells": ["cannedFish", "bread", "fougasse", "cream", "cheese", "goatCheese", "appleCake", "cherryClafoutis"],
+      "saleIntervalFactor": 0.55,
+      "jobs": 60
+    }
+  ],
+  "goodCategory": "food",
+  "constructionPhases": [
+    {
+      "name": {
+        "en": "Foundations",
+        "fr": "Fondations"
+      },
+      "model": "market-hall-site",
+      "supplies": {
+        "cement": 20,
+        "bricks": 24
+      }
+    },
+    {
+      "name": {
+        "en": "Frame",
+        "fr": "Charpente"
+      },
+      "model": "market-hall-foundations",
+      "supplies": {
+        "wood": 24,
+        "planks": 20,
+        "steel": 12
+      }
+    },
+    {
+      "name": {
+        "en": "Roofing and fit-out",
+        "fr": "Couverture et aménagement"
+      },
+      "model": "market-hall-frame",
+      "supplies": {
+        "textile": 12,
+        "tiles": 20,
+        "glass": 12
+      }
+    }
+  ],
+  "parallelSales": true
+}

@@ -169,7 +169,13 @@ export interface AttractionData {
   meetingAt?: number;
 }
 
+export interface ConstructionProgress {
+  phase: number;
+  delivered: Partial<Record<ItemId, number>>;
+}
+
 export interface Building extends Coord {
+  construction?: ConstructionProgress;
   id: number;
   type: BuildingType;
   rotation: Rotation;
