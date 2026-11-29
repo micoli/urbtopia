@@ -57,7 +57,8 @@ const constructionPhases = z.array(z.strictObject({
 })).min(1).optional();
 
 // An Annual event item names its event and is sold in the "Annual events" section; it can only be newly built while a window of that event is open.
-const standardBuilding = z.strictObject({ kind: z.literal('standard'), ...placed, ...attractive, annualEvent: filled.optional(), constructionPhases });
+// A ship model is moored on the water side of the building while a ship is available.
+const standardBuilding = z.strictObject({ kind: z.literal('standard'), ...placed, ...attractive, annualEvent: filled.optional(), shipModel: filled.optional(), constructionPhases });
 
 // A sport venue's only effect is a Well-being radius.
 const sportBuilding = z.strictObject({ kind: z.literal('sport'), ...placed, ...attractive, radius: z.int().min(1), wellbeingBonus: count });

@@ -132,6 +132,10 @@
           "type": "string",
           "pattern": "\\S"
         },
+        "shipModel": {
+          "type": "string",
+          "pattern": "\\S"
+        },
         "constructionPhases": {
           "minItems": 1,
           "type": "array",

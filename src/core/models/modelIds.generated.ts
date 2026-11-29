@@ -1664,6 +1664,7 @@ export type ModelId =
   | 'textile-interior-wall-window'
   | 'trade-port'
   | 'trade-port-quay'
+  | 'trade-port-ship'
   | 'trade-port-site'
   | 'trade-port-warehouses'
   | 'trains-railroad-corner-small'

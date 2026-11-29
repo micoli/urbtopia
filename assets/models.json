@@ -27718,6 +27718,12 @@
     ],
     "flush": true
   },
+  "trade-port-ship": {
+    "file": "buildings/trade-port-ship",
+    "source": "managed",
+    "license": "Own work",
+    "flush": true
+  },
   "trade-port-site": {
     "file": "buildings/trade-port-site",
     "source": "managed",
