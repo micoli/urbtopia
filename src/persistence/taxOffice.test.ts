@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { createBuilding, newGame, type Building, type FixtureId, type GameState, type VenueFixture } from '../core';
+import { readFileSync } from 'node:fs';
+import { advance, createBuilding, newGame, type Building, type FixtureId, type GameState, type VenueFixture } from '../core';
 import { parseEnvelope, serializeEnvelope } from './envelope';
+import { exportEnvelope } from './transfer';
 import { checkGameState } from './validate';
 
 const put = (id: number, type: string, x: number, y: number, rotation: 0 | 1 | 2 | 3 = 0, extra: Partial<VenueFixture> = {}): VenueFixture => ({ id, type: type as FixtureId, x, y, rotation, ...extra });
@@ -45,4 +47,26 @@ describe('the save of a Tax office', () => {
     const wrong = { ...office, interior: { ...office.interior!, fixtures: [put(1, 'packhousePacker', 2, 0)], nextFixtureId: 2, staff: undefined } };
     expect(checkGameState(cityWith(wrong)).ok).toBe(false);
   });
+
+  it('survives an export and an import of the city', () => {
+    const state = cityWith(officeWithAgent());
+    const imported = parseEnvelope(exportEnvelope(state, 1_000, 'Taxville', {}));
+    expect(imported.ok).toBe(true);
+    if (!imported.ok) return;
+    expect(imported.state.buildings[0]).toEqual(state.buildings[0]);
+  });
 });
+
+describe('a save written before the Tax office', () => {
+  const latest = readFileSync(new URL('./fixtures/save-v22.json', import.meta.url), 'utf8');
+
+  it('loads, has no Tax office and takes no pass while time goes by', () => {
+    const loaded = parseEnvelope(latest);
+    expect(loaded.ok).toBe(true);
+    if (!loaded.ok) return;
+    expect(loaded.state.buildings.some(building => building.type === 'taxOffice')).toBe(false);
+    const later = advance(loaded.state, loaded.state.lastSeen + 5 * 3_600_000).state;
+    expect(later.buildings.every(building => building.taxPass === undefined)).toBe(true);
+  });
+});
+

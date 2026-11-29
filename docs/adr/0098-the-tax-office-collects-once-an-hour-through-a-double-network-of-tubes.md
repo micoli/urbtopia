@@ -36,4 +36,10 @@ Collecting by hand is a rule that punishes absence: the stock is capped and the 
 - A new building definition with its Tiers, an Interior profile for the Administrative family, and the Fixture templates, in `assets/defs`.
 - `replay` runs a pass at each hour boundary; the Replan and the forfeit of offline time are unchanged.
 - The budget (`cityBudget`) and its warning take the share into account.
-- The saves need no migration: a new building type changes nothing in an old city. The validation of the new Staff role needs a test.
+- The saves need no migration and the version stays at 22: a new building type, an optional `taxPass` on a building and a new interior Staff role add to the format without changing any top-level key. The validation accepts them, refuses a second Tax office, and an older save loads and behaves as before.
+- The Administrative interior runs on the floor engine of the Production interiors (`hasFloorEngine`): Fixtures, ports, wear and Technician are the same code. Only the Line engine changed, so that it links ports of the same medium; the Arrival and Return media are the two it knows beyond Packets.
+- The Tax agent is a plain role, like the farmhand: assigned to a Desk by hand, counted by the share of Jobs Citizens fill. A city with no unemployed Citizen leaves his Job unfilled and he adds nothing.
+
+## What the share really does
+
+A pass takes a share of the stock and the stock keeps filling, so it settles at the hourly flow over the share, capped by what a Home or an Office holds (8 h). Over time the Tax office therefore collects `min(1, 8 × share)` of the flow: 100 % from a share of 12.5 %. With the figures chosen (20 % with no agent, +10 % per agent) the base share already collects everything once the stock has settled, and the agents only shorten the time the Urbs wait in the buildings. The budget counts it this way. If the agents are to matter for the yield, the base share has to fall under 12.5 % (5 % gives 40 % of the flow): the figures are data in `economy.json`.
