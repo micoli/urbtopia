@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 import type { Stage } from '../stage.ts';
-import { burst, buyParcels, command, eastDistrict, gain, prosper, road, shortScenario, swoop, urbsOf, type Chapter } from '../short.ts';
+import { burst, buyParcels, command, eastDistrict, finishConstruction, gain, prosper, road, shortScenario, swoop, urbsOf, type Chapter } from '../short.ts';
 
 const TEXT = {
   en: {
@@ -57,7 +57,8 @@ async function placeFirst(stage: Stage, type: string, spots: [number, number][],
 async function leisureDistrict(stage: Stage): Promise<void> {
   await prosper(stage);
   await eastDistrict(stage);
-  await burst(stage, [['bilbaoMuseum', 85, 58], ['ferris-wheel', 90, 60], ['concertHall', 86, 66], ['casino', 80, 66]], 5, 0);
+  await burst(stage, [['bilbaoMuseum', 85, 58], ['ferris-wheel', 90, 60], ['concertHallProject', 86, 66], ['casino', 80, 66]], 5, 0);
+  await finishConstruction(stage, 'concertHallProject');
   await buyParcels(stage, [[6, 3], [6, 4]]);
   await road(stage, [94, 56], [110, 56]);
   const water: { x: number; y: number }[] = [];
@@ -149,7 +150,7 @@ const chapters = (text: (typeof TEXT)['en']): Chapter[] => [
     line: text.showsLine,
     ui: ['panel'],
     play: async (stage) => {
-      await open(stage, 'concertHall', 60);
+      await open(stage, 'concertHallProject', 60);
       await showNow(stage);
       await stage.click(panel(stage).locator('.panel-close').first());
       await stage.timelapse({ hours: 1, seconds: 2.5 });

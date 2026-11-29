@@ -179,6 +179,7 @@ const facilityBuilding = z.strictObject({
   ...sited,
   ...attractive,
   ...panelled,
+  constructionPhases,
   category: z.enum(SERVICE_CATEGORIES),
   // The awning, overhang or parasol set over the entrance, for models that have none of their own.
   detailModel: filled.optional(),

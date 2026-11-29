@@ -143,6 +143,35 @@ export async function burst(stage: Stage, items: [type: string, x: number, y: nu
   return ids;
 }
 
+export async function finishConstruction(stage: Stage, buildingType: string): Promise<void> {
+  const completed = await stage.page.evaluate(async (type) => {
+    const constructionModule = '/src/core/buildings/construction.ts';
+    const { constructionPhasesOf, phaseSupplies, stockKindOf } = await import(/* @vite-ignore */ constructionModule) as typeof import('../../src/core/buildings/construction.ts');
+    const store = window.__gameStore!;
+    const state = store.getState().state;
+    const site = state.buildings.find(building => building.type === type && building.construction);
+    if (!site) return false;
+
+    const phases = constructionPhasesOf(site.type)!;
+    const storage = { materials: { ...state.storage.materials }, goods: { ...state.storage.goods } };
+    for (const phase of phases) {
+      for (const [item, quantity] of phaseSupplies(phase.supplies)) {
+        const stock = storage[stockKindOf(item)!] as Partial<Record<typeof item, number>>;
+        stock[item] = (stock[item] ?? 0) + quantity;
+      }
+    }
+    store.getState().replaceState({ ...state, storage });
+    for (const [phase, { supplies }] of phases.entries()) {
+      for (const [item, quantity] of phaseSupplies(supplies)) {
+        store.getState().send({ type: 'DeliverConstructionSupplies', buildingId: site.id, phase, item, quantity });
+        if (store.getState().lastError) return false;
+      }
+    }
+    return !store.getState().state.buildings.find(building => building.id === site.id)?.construction;
+  }, buildingType);
+  await stage.check(`${buildingType} construction completed`, async () => completed);
+}
+
 export const urbsOf = (stage: Stage) => stage.page.evaluate(() => window.__gameStore!.getState().state.urbs);
 
 export const stockOf = (stage: Stage, good: string) =>

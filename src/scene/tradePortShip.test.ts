@@ -29,6 +29,6 @@ describe('Trade port cargo ship', () => {
   });
 
   it('is absent while the port is under construction', () => {
-    expect(shipsOf({ ...port, construction: { phase: 0, supplies: {} } as Building['construction'] })).toHaveLength(0);
+    expect(shipsOf({ ...port, construction: { phase: 0, delivered: {} } })).toHaveLength(0);
   });
 });

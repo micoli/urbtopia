@@ -1,4 +1,5 @@
 import { MUSIC_CREDIT } from '../credits.ts';
+import { finishConstruction } from '../short.ts';
 import type { Stage } from '../stage.ts';
 import { scenario, scene, type Language } from '../types.ts';
 
@@ -27,7 +28,7 @@ const TEXT = {
     manageLine: 'Keep the citizens’ needs met, and watch over the planet: emissions, temperature, green spaces.',
     traffic: 'The first traffic jams appear',
     trafficLine: 'The first traffic jams are already here. Running the city well is up to you.',
-    shouts: { needs: 'Needs pyramid', ecology: 'Ecology matters', nature: 'Green spaces', rail: 'Train station', metro: 'Metro line', brt: 'Bus rapid transit', townHall: 'Town hall', highSchool: 'High school', university: 'University', hotel: 'Hotel', largeGeothermalPlant: 'Geothermal power', recyclingPlant: 'Recycling plant', supermarket: 'Supermarket', footballStadium: 'Football stadium', concertHall: 'Concert hall', waterTower: 'Water and power grid' },
+    shouts: { needs: 'Needs pyramid', ecology: 'Ecology matters', nature: 'Green spaces', rail: 'Train station', metro: 'Metro line', brt: 'Bus rapid transit', townHall: 'Town hall', highSchool: 'High school', university: 'University', hotel: 'Hotel', largeGeothermalPlant: 'Geothermal power', recyclingPlant: 'Recycling plant', supermarket: 'Supermarket', footballStadium: 'Football stadium', concertHallProject: 'Concert hall', waterTower: 'Water and power grid' },
     factory: 'Automate the factory',
     factoryLine: 'A factory fits out in seconds: pipes for the water, motors, gears and bevel gears for the drive, and every machine it can hold. Linked, it produces faster and yields more, with nobody to run it.',
     bonus: 'Production bonus',
@@ -75,7 +76,7 @@ const TEXT = {
     manageLine: 'Répondez aux besoins des habitants, et veillez à la planète : émissions, température, espaces verts.',
     traffic: 'Les premiers bouchons apparaissent',
     trafficLine: 'Les premiers bouchons sont déjà là. C’est au joueur de bien gérer sa ville.',
-    shouts: { needs: 'Pyramide des besoins', ecology: 'L’écologie compte', nature: 'Espaces verts', rail: 'Gare et trains', metro: 'Ligne de métro', brt: 'BHNS', townHall: 'Mairie', highSchool: 'Lycée', university: 'Université', hotel: 'Hôtel', largeGeothermalPlant: 'Géothermie', recyclingPlant: 'Recyclage', supermarket: 'Supermarché', footballStadium: 'Stade de foot', concertHall: 'Salle de concert', waterTower: 'Eau et électricité' },
+    shouts: { needs: 'Pyramide des besoins', ecology: 'L’écologie compte', nature: 'Espaces verts', rail: 'Gare et trains', metro: 'Ligne de métro', brt: 'BHNS', townHall: 'Mairie', highSchool: 'Lycée', university: 'Université', hotel: 'Hôtel', largeGeothermalPlant: 'Géothermie', recyclingPlant: 'Recyclage', supermarket: 'Supermarché', footballStadium: 'Stade de foot', concertHallProject: 'Salle de concert', waterTower: 'Eau et électricité' },
     factory: 'Automatiser l’usine',
     factoryLine: 'Une usine s’aménage en quelques secondes : des tuyaux pour l’eau, des moteurs, des engrenages et des renvois d’angle pour l’entraînement, et toutes les machines qu’elle peut accueillir. Reliée, elle produit plus vite et plus, sans personne pour la conduire.',
     bonus: 'Bonus de production',
@@ -572,14 +573,16 @@ class StartFilm {
     const { stage, text } = this;
     await this.chapter(text.live, text.liveLine);
     await this.frame({ x: 71, y: 72, zoom: 36 }, 3);
-    await this.run([['footballStadium', 64, 71, 0], ['concertHall', 72, 67, 2]], 2);
+    await this.run([['footballStadium', 64, 71, 0], ['concertHallProject', 72, 67, 2]], 2);
+    await finishConstruction(stage, 'footballStadium');
+    await finishConstruction(stage, 'concertHallProject');
     await stage.say(text.liveLineFounded, { wait: false });
     const booked = await stage.page.evaluate(async () => {
       const artistsModule = '/src/core/tourism/artists.ts';
       const { artistOffer } = await import(/* @vite-ignore */ artistsModule) as typeof import('../../../src/core/tourism/artists.ts');
       const game = window.__gameStore!.getState();
       const stadium = game.state.buildings.find((building) => building.type === 'footballStadium')!;
-      const hall = game.state.buildings.find((building) => building.type === 'concertHall')!;
+      const hall = game.state.buildings.find((building) => building.type === 'concertHallProject')!;
       game.send({ type: 'FoundClub', buildingId: stadium.id } as never);
       const clubError = window.__gameStore!.getState().lastError;
       const artist = artistOffer(window.__gameStore!.getState().state, hall)[0]!;
@@ -592,7 +595,7 @@ class StartFilm {
     await stage.timelapse({ hours: 8, seconds: 8 });
     await stage.check('the concert and the match were held', () => stage.page.evaluate(() => {
       const buildings = window.__gameStore!.getState().state.buildings;
-      const show = buildings.find((building) => building.type === 'concertHall')?.attraction?.lastGathering;
+      const show = buildings.find((building) => building.type === 'concertHallProject')?.attraction?.lastGathering;
       const match = buildings.find((building) => building.type === 'footballStadium')?.club?.championship?.fixtures[0]?.result;
       return show !== undefined && match !== undefined;
     }));

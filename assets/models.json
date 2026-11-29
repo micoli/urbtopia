@@ -20519,6 +20519,50 @@
       }
     }
   },
+  "concert-bowl": {
+    "file": "buildings/concert-bowl",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ],
+    "scale": 1,
+    "rotationOffset": 180
+  },
+  "concert-bowl-foundations": {
+    "file": "buildings/concert-bowl-foundations",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ],
+    "scale": 1,
+    "rotationOffset": 180
+  },
+  "concert-bowl-shell": {
+    "file": "buildings/concert-bowl-shell",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ],
+    "scale": 1,
+    "rotationOffset": 180
+  },
+  "concert-bowl-site": {
+    "file": "buildings/concert-bowl-site",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ],
+    "scale": 1,
+    "rotationOffset": 180
+  },
   "crops-apple-1": {
     "file": "crops/apple-1",
     "source": "managed",
