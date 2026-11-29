@@ -2,6 +2,7 @@ import {
   adoptedOrdinances, approvalOf, categoryCoverageRatio, cityBenefits, cityKnowledge, climateStats, congestionStats, difficultyOf, energyStats, isHomeType,
   needsPyramid, nextUnlock, totalCitizens, transportStats, utilityCapacity, utilityDemand, wasteSituation,
   PACK_FORMATS, isGood, recipeOf,
+  taxFillRatio, taxOfficeOf, taxCollectionShare, workingTaxAgents,
   type Cause, type GameState, type ItemId, type NeedLevelId,
 } from '../core';
 import { SERVICE_CATEGORIES, type ServiceCategory } from '../core/services/serviceCategories';
@@ -34,6 +35,7 @@ export interface AdvisorSummary {
   ordinances: readonly string[];
   productionChains: readonly ProductionLine[];
   causes: readonly CauseDigest[];
+  tax: { fullHomes: number; office: { tier: number; share: number; agents: number } | null };
 }
 
 const MAX_CAUSES = 3;
@@ -51,6 +53,14 @@ function homesByTierOf(state: GameState): Record<number, number> {
     tiers[building.tier] = (tiers[building.tier] ?? 0) + 1;
   }
   return tiers;
+}
+
+function taxOf(state: GameState): AdvisorSummary['tax'] {
+  const office = taxOfficeOf(state);
+  return {
+    fullHomes: state.buildings.filter(building => isHomeType(building.type) && taxFillRatio(building) >= 1).length,
+    office: office ? { tier: office.tier, share: round(taxCollectionShare(state, office) * 100), agents: round(workingTaxAgents(state, office), 1) } : null,
+  };
 }
 
 function otherBuildingsOf(state: GameState): Record<string, number> {
@@ -106,6 +116,7 @@ export function buildAdvisorSummary(state: GameState, causes: readonly Cause[]):
     nextUnlock: unlock ? { citizens: unlock.citizens, items: unlock.items.length } : null,
     ordinances: adoptedOrdinances(state),
     productionChains: unlockedProductionChains(state),
+    tax: taxOf(state),
     causes: [...causes].sort((a, b) => b.weight - a.weight || a.key.localeCompare(b.key)).slice(0, MAX_CAUSES).map(({ key, weight, params }) => ({ key, weight, params })),
   };
 }
@@ -148,6 +159,9 @@ export function summaryToText(summary: AdvisorSummary, language: Language, level
     [2, label('advisor.summary.water', water)],
     [2, waste ? label('advisor.summary.waste', { produced: waste.produced, processed: waste.processed, uncovered: waste.uncoveredHomes }) : null],
     [2, label('advisor.summary.traffic', traffic)],
+    [2, summary.tax.office === null && summary.tax.fullHomes > 0 ? label('advisor.summary.taxFull', { homes: summary.tax.fullHomes }) : null],
+    [2, summary.tax.office ? label('advisor.summary.taxOffice', { tier: summary.tax.office.tier, share: summary.tax.office.share, agents: summary.tax.office.agents }) : null],
+    [3, summary.tax.office && summary.tax.office.agents === 0 ? label('advisor.summary.taxOfficeAgents') : null],
     [3, `${label('advisor.summary.tiers')}: ${list(Object.entries(summary.homesByTier).map(([tier, count]) => `${tier}: ${count}`))}`],
     [3, `${label('advisor.summary.services')}: ${list(services)}`],
     [3, label('advisor.summary.climate', climate)],

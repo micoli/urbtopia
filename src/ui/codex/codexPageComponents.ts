@@ -10,6 +10,7 @@ import { EnergyProductionPage } from './EnergyProductionPage';
 import { ProductionInteriorsPage } from './ProductionInteriorsPage';
 import { FixturesPage } from './FixturesPage';
 import { ServiceInteriorsPage } from './ServiceInteriorsPage';
+import { TaxOfficePage } from './TaxOfficePage';
 import { KnowledgePage } from './KnowledgePage';
 import { MarketRulesPage } from './MarketRulesPage';
 import { PoliticsPage } from './PoliticsPage';
@@ -43,5 +44,6 @@ export const CODEX_PAGE_COMPONENTS: Record<CodexPage, ComponentType> = {
   staff: StaffPage,
   productionInteriors: ProductionInteriorsPage,
   serviceInteriors: ServiceInteriorsPage,
+  taxOffice: TaxOfficePage,
   fixtures: FixturesPage,
 };
