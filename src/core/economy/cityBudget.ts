@@ -19,6 +19,10 @@ export interface CityBudget {
   expenses: { energy: number; transport: number; water: number; waste: number; ordinances: number; total: number };
   revenues: { tax: number; offices: number; total: number };
   net: number;
+  // The most the Homes and Offices hold before the Urbs are collected; past it they earn nothing more.
+  holdableRevenue: number;
+  // Hours the Urbs in hand cover the expenses when nothing is collected; null when nothing is spent.
+  runwayHours: number | null;
 }
 
 interface BudgetContext {
@@ -50,5 +54,8 @@ export function cityBudget(state: GameState, { energy, congestion, transport }: 
   const totalExpenses = expenses.energy + expenses.transport + expenses.water + expenses.waste + expenses.ordinances;
   const tax = taxPerHour * BUDGET_HOURS;
   const offices = officesPerHour * BUDGET_HOURS;
-  return { expenses: { ...expenses, total: totalExpenses }, revenues: { tax, offices, total: tax + offices }, net: tax + offices - totalExpenses };
+  const holdableRevenue = taxPerHour * TAX.capHours + officesPerHour * OFFICE.capHours;
+  const expensesPerHour = totalExpenses / BUDGET_HOURS;
+  const runwayHours = expensesPerHour > 0 ? state.urbs / expensesPerHour : null;
+  return { expenses: { ...expenses, total: totalExpenses }, revenues: { tax, offices, total: tax + offices }, net: tax + offices - totalExpenses, holdableRevenue, runwayHours };
 }
