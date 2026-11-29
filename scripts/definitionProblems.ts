@@ -84,8 +84,9 @@ export function collectionProblems(name: CollectionName, definitions: Record<str
   const goods = context?.collections.goods;
   const categories = goods && name === 'buildings' ? Object.entries(definitions).flatMap(([id, definition]) => shopCategoryProblems(id, definition as FlatBuilding, goods)) : [];
   const majorProjects: Problem[] = name === 'buildings' ? Object.entries(definitions).flatMap(([id, definition]) => {
-    const { constructionPhases, tiers } = definition as FlatBuilding;
-    return constructionPhases && tiers?.length !== 1 ? [{ id, path: 'tiers', message: 'a Major project must have exactly one Tier' }] : [];
+    const { constructionPhases, kind, tiers } = definition as FlatBuilding;
+    const tierCount = kind === 'standard' ? 1 : tiers?.length;
+    return constructionPhases && tierCount !== 1 ? [{ id, path: 'tiers', message: 'a Major project must have exactly one Tier' }] : [];
   }) : [];
   return [...idProblems, ...shapeProblems, ...references, ...categories, ...majorProjects];
 }

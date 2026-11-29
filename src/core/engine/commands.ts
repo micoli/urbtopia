@@ -23,6 +23,7 @@ import { canSell, hasCounter, isShopType, saleIntervalOf, sellsGoods, sellsInPar
 import { newOrchardQueue } from '../economy/orchards';
 import { GOODS, isGood, isMaterial, type GoodId, type ItemId } from '../economy/items';
 import { marketQuote } from '../economy/market';
+import { handleTradePortCommand, type TradePortCommand } from '../economy/tradePortCommands';
 import { donationQuote } from '../economy/solidarity';
 import { harvestFields, layFields, plantFields, removeFields } from '../farming/fields';
 import { buySeeds, sellSeeds } from '../farming/seeds';
@@ -117,6 +118,7 @@ export type Command =
   | { readonly type: 'DemolishRoadPath'; readonly from: Coord; readonly to: Coord; readonly horizontalFirst?: boolean }
   | { readonly type: 'PlaceBuilding'; readonly buildingType: BuildingType; readonly x: number; readonly y: number; readonly rotation?: Rotation; readonly solar?: boolean; readonly colorVariant?: ColorVariant; readonly design?: HouseDesign }
   | { readonly type: 'DeliverConstructionSupplies'; readonly buildingId: number; readonly phase: number; readonly item: ItemId; readonly quantity: number }
+  | TradePortCommand
   | { readonly type: 'AbandonConstruction'; readonly buildingId: number }
   | { readonly type: 'RepaintBuilding'; readonly buildingId: number; readonly colorVariant: ColorVariant }
   | { readonly type: 'EquipHome'; readonly buildingId: number; readonly equipment: 'insulation' }
@@ -292,6 +294,12 @@ export type ErrorKey =
   | 'error.noFieldHere'
   | 'error.noWaterHere'
   | 'error.needsWater'
+  | 'error.needsWaterBehind'
+  | 'error.noTradePort'
+  | 'error.exportCargoFull'
+  | 'error.exportCargoEmpty'
+  | 'error.exportCargoStock'
+  | 'error.exportShipUnavailable'
   | 'error.bridgeNeedsWater'
   | 'error.bridgeNeedsRoad'
   | 'error.bridgeNeedsInfrastructure'
@@ -406,6 +414,10 @@ export function handleCommand(state: GameState, command: Command, now: number): 
   if (!tutorialAllows(state, command)) return fail('error.tutorialLocked');
   if (state.replan && !ALLOWED_IN_REPLAN.includes(command.type)) return fail('error.replanActive');
   switch (command.type) {
+    case 'SetExportCargoQuantity':
+    case 'ClearExportCargo':
+    case 'DepartExportCargo':
+      return handleTradePortCommand(state, command, now);
     case 'DeliverConstructionSupplies':
       return deliverConstructionSupplies(state, command);
     case 'AbandonConstruction':

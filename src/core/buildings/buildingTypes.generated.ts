@@ -360,6 +360,7 @@ export type BuildingId =
   | 'textileMill'
   | 'theater'
   | 'townHall'
+  | 'tradePort'
   | 'transitHub'
   | 'tree'
   | 'tubularRollerCoaster'

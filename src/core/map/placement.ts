@@ -10,7 +10,7 @@ import { seaSceneryIssue } from '../water/seaScenery';
 import { isSeaSceneryType, navigableWaterKeys } from '../water/waterTiles';
 import type { BuildingType, GameState, Rotation } from '../engine/state';
 
-export type PlacementIssue = 'error.outsideOwnedParcels' | 'error.tilesOccupied' | 'error.needsRoad' | 'error.needsRoadOrBrt' | 'error.needsAccess' | 'error.needsWater' | 'error.needsPirateCoveWater' | 'error.needsWaterTiles' | 'error.waterInUse' | 'error.buildingLimitReached' | 'error.noFarm' | 'error.townHallExists' | 'error.architectOfficeExists' | 'error.taxOfficeExists' | 'error.notEnoughUrbs';
+export type PlacementIssue = 'error.outsideOwnedParcels' | 'error.tilesOccupied' | 'error.needsRoad' | 'error.needsRoadOrBrt' | 'error.needsAccess' | 'error.needsWater' | 'error.needsWaterBehind' | 'error.needsPirateCoveWater' | 'error.needsWaterTiles' | 'error.waterInUse' | 'error.buildingLimitReached' | 'error.noFarm' | 'error.townHallExists' | 'error.architectOfficeExists' | 'error.taxOfficeExists' | 'error.notEnoughUrbs';
 
 const UNIQUE_BUILDING_ERRORS: Partial<Record<BuildingType, PlacementIssue>> = {
   townHall: 'error.townHallExists',
@@ -96,7 +96,14 @@ export function frontHasAccess(state: GameState, type: BuildingType, x: number, 
 
 export function validFronts(state: GameState, type: BuildingType, x: number, y: number, tier = 1): Rotation[] {
   if (!BUILDING_SPECS[type].requiresRoad) return [];
-  return ROTATIONS.filter((rotation) => frontHasAccess(state, type, x, y, rotation, tier));
+  return ROTATIONS.filter((rotation) => frontHasAccess(state, type, x, y, rotation, tier)
+    && (type !== 'tradePort' || hasWaterBehindPort(state, x, y, rotation, tier)));
+}
+
+function hasWaterBehindPort(state: GameState, x: number, y: number, rotation: Rotation, tier: number): boolean {
+  const water = navigableWaterKeys(state);
+  const rear = ROTATIONS[(rotation + 2) % ROTATIONS.length]!;
+  return frontTiles('tradePort', x, y, rear, tier).some((tile) => water.has(tileKey(tile)));
 }
 
 export interface Placement {
@@ -139,6 +146,10 @@ function standsFacingWater(state: GameState, type: BuildingType, x: number, y: n
 
 export function autoRotation(state: GameState, type: BuildingType, x: number, y: number, tier = 1): Rotation {
   if (isStandsType(type)) return standsFacingWater(state, type, x, y, tier);
+  if (type === 'tradePort') {
+    const coastFront = validFronts(state, type, x, y, tier)[0];
+    if (coastFront !== undefined) return coastFront;
+  }
   if (!BUILDING_SPECS[type].requiresRoad) return 0;
   const onRoad = ROTATIONS.find((rotation) => frontAccessModes(state, type, x, y, rotation, tier).includes('road'));
   const onBrt = ROTATIONS.find((rotation) => frontAccessModes(state, type, x, y, rotation, tier).includes('brt'));
@@ -173,6 +184,7 @@ export function placementIssue(
     return BUILDING_SPECS[type].accessModes.includes('brt') ? 'error.needsRoadOrBrt' : 'error.needsRoad';
   }
   if ((type === 'marina' || type === 'hydroPlant' || type === 'pirateCove') && !touchesWater(state, { type, x, y, rotation, tier })) return 'error.needsWater';
+  if (type === 'tradePort' && !hasWaterBehindPort(state, x, y, rotation, tier)) return 'error.needsWaterBehind';
   if (isStandsType(type) && !coveForStands(state, type, x, y, rotation)) return 'error.needsPirateCoveWater';
   if (isMove) return null;
   const existsError = UNIQUE_BUILDING_ERRORS[type];

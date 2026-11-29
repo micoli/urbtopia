@@ -50,8 +50,14 @@ const attractive = { attraction: z.number().positive().optional() };
 
 const placed = { ...common, ...sited, footprint: pairSchema };
 
+const constructionPhases = z.array(z.strictObject({
+  name: localizedText,
+  model: filled,
+  supplies: z.record(filled, z.int().positive()).refine(supplies => Object.keys(supplies).length > 0, 'a construction phase needs supplies'),
+})).min(1).optional();
+
 // An Annual event item names its event and is sold in the "Annual events" section; it can only be newly built while a window of that event is open.
-const standardBuilding = z.strictObject({ kind: z.literal('standard'), ...placed, ...attractive, annualEvent: filled.optional() });
+const standardBuilding = z.strictObject({ kind: z.literal('standard'), ...placed, ...attractive, annualEvent: filled.optional(), constructionPhases });
 
 // A sport venue's only effect is a Well-being radius.
 const sportBuilding = z.strictObject({ kind: z.literal('sport'), ...placed, ...attractive, radius: z.int().min(1), wellbeingBonus: count });
@@ -211,11 +217,7 @@ const shopBuilding = z.strictObject({
   ...sited,
   ...panelled,
   goodCategory: z.enum([...GOOD_CATEGORIES, 'all']),
-  constructionPhases: z.array(z.strictObject({
-    name: localizedText,
-    model: filled,
-    supplies: z.record(filled, z.int().positive()).refine(supplies => Object.keys(supplies).length > 0, "a construction phase needs supplies"),
-  })).min(1).optional(),
+  constructionPhases,
   // Multiplies the price of every extra Slot.
   slotPriceFactor: positive.optional(),
   parallelSales: z.literal(true).optional(),

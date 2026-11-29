@@ -8,6 +8,7 @@ import type { BuildingId } from '../buildings/buildingTypes.generated';
 import type { Direction } from '../map/geometry';
 import type { Coord } from '../map/coord';
 import type { GoodId, ItemId, MaterialId } from '../economy/items';
+import type { TradePortData } from '../economy/tradePort';
 import type { CropId } from '../farming/crops';
 import type { RoadKind } from '../map/roads';
 import type { TutorialStep } from '../progression/tutorial';
@@ -176,6 +177,7 @@ export interface ConstructionProgress {
 
 export interface Building extends Coord {
   construction?: ConstructionProgress;
+  tradePort?: TradePortData;
   id: number;
   type: BuildingType;
   rotation: Rotation;

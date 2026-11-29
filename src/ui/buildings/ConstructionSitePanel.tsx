@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { useStore } from 'zustand';
 import { constructionPhasesOf, constructionStockOf, phaseSupplies, sumSupplies } from '../../core/buildings/construction';
 import { placementCost } from '../../core/buildings/buildingSpecs';
@@ -8,10 +8,10 @@ import { itemName } from '../../i18n/itemName';
 import { prefsStore } from '../../i18n/prefsStore';
 import { t } from '../../i18n/t';
 import { gameStore } from '../../store/gameStore';
-import { ActionButton } from '../common/ActionButton';
 import { DrawerPanel } from '../common/DrawerPanel';
 import { useGame, useUi } from '../common/hooks';
 import { InlineConfirm } from '../common/InlineConfirm';
+import { ConstructionSupplyRow } from './ConstructionSupplyRow';
 import { PanelSection } from './PanelSection';
 
 export function ConstructionSitePanel({ building }: { building: Building }) {
@@ -27,9 +27,7 @@ export function ConstructionSitePanel({ building }: { building: Building }) {
 
   const phaseLabel = t('construction.phase').replace('{current}', String(site.phase + 1)).replace('{total}', String(phases.length));
   const deliveries = sumSupplies([...phases.slice(0, site.phase).map(phase => phase.supplies), site.delivered]);
-  const deliver = (event: FormEvent<HTMLFormElement>, item: ItemId) => {
-    event.preventDefault();
-    const quantity = Number(new FormData(event.currentTarget).get('quantity'));
+  const deliver = (item: ItemId, quantity: number) => {
     setConfirming(false);
     send({ type: 'DeliverConstructionSupplies', buildingId: building.id, phase: site.phase, item, quantity });
   };
@@ -37,23 +35,10 @@ export function ConstructionSitePanel({ building }: { building: Building }) {
     <PanelSection id="usage" title={phaseLabel}>
       <DrawerPanel>
         <strong>{active.name[language]}</strong>
-        {phaseSupplies(active.supplies).map(([item, required]) => {
-          const delivered = site.delivered[item] ?? 0;
-          const stock = constructionStockOf(storage, item);
-          const maximum = Math.min(required - delivered, stock);
-          return (
-            <form key={`${site.phase}-${item}`} className="flex flex-wrap items-center justify-between gap-2 py-1" onSubmit={event => deliver(event, item)}>
-              <div className="min-w-28 flex-1">
-                <strong>{itemName(item)} · {delivered}/{required}</strong>
-                <div className="text-sm">{t('construction.stock').replace('{quantity}', String(stock))}</div>
-              </div>
-              {maximum > 0 && <div className="ml-auto flex items-center gap-2">
-                <input className="w-14 rounded-ui-md border border-ui-edge bg-ui-muted px-2 py-2 text-ui-text" name="quantity" type="number" inputMode="numeric" min={1} max={maximum} step={1} defaultValue={1} required aria-label={t('construction.quantity').replace('{item}', itemName(item))} />
-                <ActionButton size="sm" type="submit">{t('construction.deliver')}</ActionButton>
-              </div>}
-            </form>
-          );
-        })}
+        {phaseSupplies(active.supplies).map(([item, required]) => (
+          <ConstructionSupplyRow key={`${site.phase}-${item}`} item={item} required={required} delivered={site.delivered[item] ?? 0}
+            stock={constructionStockOf(storage, item)} onDeliver={quantity => deliver(item, quantity)} />
+        ))}
         {confirming && deliveries.length > 0 && <div>
           <strong>{t('construction.abandonSupplies')}</strong>
           <p>{deliveries.map(([item, amount]) => `${itemName(item)} × ${amount}`).join(', ')}</p>

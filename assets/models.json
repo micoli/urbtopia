@@ -27698,6 +27698,46 @@
     ],
     "flush": true
   },
+  "trade-port": {
+    "file": "buildings/trade-port",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      4,
+      3
+    ],
+    "flush": true
+  },
+  "trade-port-quay": {
+    "file": "buildings/trade-port-quay",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      4,
+      3
+    ],
+    "flush": true
+  },
+  "trade-port-site": {
+    "file": "buildings/trade-port-site",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      4,
+      3
+    ],
+    "flush": true
+  },
+  "trade-port-warehouses": {
+    "file": "buildings/trade-port-warehouses",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      4,
+      3
+    ],
+    "flush": true
+  },
   "trains-railroad-corner-small": {
     "file": "trains/railroad-corner-small",
     "source": "managed",
