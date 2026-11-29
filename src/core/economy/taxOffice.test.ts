@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { advance, createBuilding, newGame, type GameState } from '../index';
-import { TAX_OFFICE, nextTaxPassAt } from './taxOffice';
+import { advance, createBuilding, newGame, type Building, type FixtureId, type GameState, type Rotation, type VenueFixture } from '../index';
+import { TAX_OFFICE, nextTaxPassAt, taxCollectionShare, workingTaxAgents } from './taxOffice';
 
 const HOUR = 3_600_000;
 const FAR = 10_000 * HOUR;
@@ -66,5 +66,61 @@ describe('the time before the next pass', () => {
     const shifted = { ...cityWith('taxOffice'), timeOffset: HOUR / 4 };
     expect(nextTaxPassAt(shifted, 0)).toBe(HOUR * 3 / 4);
     expect(nextTaxPassAt(shifted, HOUR * 3 / 4)).toBe(HOUR * 7 / 4);
+  });
+});
+
+let nextFixtureId = 1;
+const put = (type: string, x: number, y: number, rotation: Rotation = 0, extra: Partial<VenueFixture> = {}): VenueFixture => ({ id: nextFixtureId++, type: type as FixtureId, x, y, rotation, ...extra });
+const driven = (x: number, y: number): VenueFixture[] => [put('taxOfficeShaft', x + 1, y, 1), put('taxOfficeMotor', x + 2, y, 1)];
+
+// An Intake desk, a Desk turned to take the Files from above, and an Archive: the Desk is linked.
+function linkedDesks(assigned: boolean): VenueFixture[] {
+  return [
+    put('taxOfficeIntakeDesk', 2, 0), ...driven(2, 0), put('taxOfficeArrivalTube', 2, 1),
+    put('taxOfficeDesk', 2, 2, 1, assigned ? { assigned: true } : {}), ...driven(2, 2), put('taxOfficeReturnTube', 2, 3), put('taxOfficeReturnTube', 2, 4), put('taxOfficeArchive', 2, 5, 2),
+  ];
+}
+
+function officeWith(fixtures: VenueFixture[], agents: number, urbs = 100_000): { state: GameState; office: Building } {
+  const office: Building = { ...createBuilding(1, 'taxOffice', 55, 57, 0), tier: 5, interior: { fixtures, nextFixtureId: 100, staff: { taxAgent: agents } } };
+  return { office, state: { ...newGame({ seed: 'tax-agents', now: 0 }), urbs, buildings: [office], adaptationUntil: FAR } };
+}
+
+describe('the Tax agents of a Tax office', () => {
+  it('add their share to the base share when their Desk is linked', () => {
+    const { state, office } = officeWith(linkedDesks(true), 1);
+    expect(workingTaxAgents(state, office)).toBe(1);
+    expect(taxCollectionShare(state, office)).toBeCloseTo(TAX_OFFICE.baseShare + TAX_OFFICE.agentShare);
+  });
+
+  it('add nothing while they are not assigned to a Desk', () => {
+    const { state, office } = officeWith(linkedDesks(false), 1);
+    expect(taxCollectionShare(state, office)).toBe(TAX_OFFICE.baseShare);
+  });
+
+  it('add nothing when their Desk is not linked to an Archive', () => {
+    const withoutArchive = linkedDesks(true).filter(fixture => fixture.type !== 'taxOfficeArchive');
+    const { state, office } = officeWith(withoutArchive, 1);
+    expect(taxCollectionShare(state, office)).toBe(TAX_OFFICE.baseShare);
+  });
+
+  it('stop counting when the city cannot pay an hour of their wages, without closing the building', () => {
+    const { state, office } = officeWith(linkedDesks(true), 1, 0);
+    expect(workingTaxAgents(state, office)).toBe(0);
+    expect(taxCollectionShare(state, office)).toBe(TAX_OFFICE.baseShare);
+  });
+
+  it('never take more than everything', () => {
+    const desks = Array.from({ length: 12 }, (_, index) => put('taxOfficeDesk', index, 6, 1, { assigned: true }));
+    const { state, office } = officeWith([...linkedDesks(true), ...desks], 12);
+    expect(taxCollectionShare(state, office)).toBeLessThanOrEqual(1);
+  });
+
+  it('make the pass take a larger part of what the Homes hold', () => {
+    const home = { ...createBuilding(2, 'home', 59, 57, 0), tier: 8 };
+    const withAgent = officeWith(linkedDesks(true), 1);
+    const without = officeWith(linkedDesks(false), 1);
+    const run = (city: { state: GameState }) => advance({ ...city.state, buildings: [...city.state.buildings, home], lastSeen: 0 }, HOUR).state;
+    expect(run(withAgent).urbs - withAgent.state.urbs).toBeGreaterThan(run(without).urbs - without.state.urbs);
   });
 });

@@ -33,5 +33,11 @@
       "medium": "return",
       "direction": "out"
     }
+  ],
+  "traits": [
+    {
+      "trait": "assigns",
+      "value": "taxAgent"
+    }
   ]
 }

@@ -79,7 +79,7 @@ export interface FixtureSpec {
   // A Shaft that turns the Drive the other way for everything it hands on.
   reverses?: true;
   power?: number;
-  assigns?: 'baker' | 'seller' | 'cheesemaker' | 'creamMaker' | 'miller' | 'spinner' | 'knitter' | 'herder' | 'farmhand' | 'irrigator' | 'restocker';
+  assigns?: 'baker' | 'seller' | 'cheesemaker' | 'creamMaker' | 'miller' | 'spinner' | 'knitter' | 'herder' | 'farmhand' | 'irrigator' | 'taxAgent' | 'restocker';
   // A Machine on which the player picks the item that the Line carries (the Extractor of a Workshop).
   picks?: true;
   hatch?: number;

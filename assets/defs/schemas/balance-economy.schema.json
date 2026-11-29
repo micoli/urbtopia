@@ -48,10 +48,16 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        },
+        "agentShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       },
       "required": [
-        "baseShare"
+        "baseShare",
+        "agentShare"
       ],
       "additionalProperties": false
     },

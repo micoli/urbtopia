@@ -98,8 +98,8 @@ export const interiorFixtureKindOf = (type: BuildingType): BuildingType => DECLA
 // Every assigned role but the seller works a Machine: a baker an Oven, a cheesemaker a Cheese cellar, a cream maker a Pasteuriser.
 export const isProducerRole = (role: InteriorRole | undefined): boolean => role !== undefined && role !== 'seller' && !isPlainRole(role);
 
-// The Staff of a Farm interior that stand at a Fixture with no Good to work on: the farmhand of a Harvest bin and the irrigator of a Sprinkler.
-export const isPlainRole = (role: InteriorRole | undefined): boolean => role === 'farmhand' || role === 'irrigator';
+// The Staff that stand at a Fixture with no Good to work on: the farmhand of a Harvest bin and the irrigator of a Sprinkler in a Farm interior, the Tax agent of a Desk in an Administrative interior.
+export const isPlainRole = (role: InteriorRole | undefined): boolean => role === 'farmhand' || role === 'irrigator' || role === 'taxAgent';
 
 export const yieldGroupOf = (type: BuildingType, item: string): string | undefined => Object.entries(DECLARATIONS[type]?.layout?.yieldGroups ?? {}).find(([, items]) => items.includes(item))?.[0];
 

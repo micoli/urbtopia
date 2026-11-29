@@ -9,7 +9,8 @@
     "capHours": 8
   },
   "taxOffice": {
-    "baseShare": 0.2
+    "baseShare": 0.2,
+    "agentShare": 0.1
   },
   "market": {
     "fullPoints": 60,

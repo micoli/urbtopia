@@ -44,4 +44,23 @@ describe('the Administrative interior of a Tax office', () => {
     const third = dispatch(state, { type: 'HireInteriorStaff', buildingId: 1, role: 'taxAgent' }, 0);
     expect(third.ok).toBe(false);
   });
+
+  it('assigns a hired Tax agent to a Desk and frees him again', () => {
+    const homes = Array.from({ length: 40 }, (_, index) => ({ ...createBuilding(10 + index, 'home', 10 + (index % 20), 20 + 3 * Math.floor(index / 20), 0), tier: 8 }));
+    let state: GameState = { ...cityWith(), buildings: [office(), ...homes] };
+    const play = (command: Parameters<typeof dispatch>[1]) => {
+      const outcome = dispatch(state, command, 0);
+      expect(outcome.ok ? 'ok' : outcome.error.key, command.type).toBe('ok');
+      if (outcome.ok) state = outcome.state;
+    };
+    play({ type: 'PlaceInteriorFixture', buildingId: 1, fixture: 'taxOfficeDesk', x: 2, y: 2, rotation: 1 });
+    play({ type: 'HireInteriorStaff', buildingId: 1, role: 'taxAgent' });
+    const desk = state.buildings[0]!.interior!.fixtures[0]!;
+    play({ type: 'AssignInteriorStaff', buildingId: 1, fixtureId: desk.id });
+    expect(state.buildings[0]!.interior!.fixtures[0]!.assigned).toBe(true);
+    const second = dispatch(state, { type: 'AssignInteriorStaff', buildingId: 1, fixtureId: desk.id }, 0);
+    expect(second.ok).toBe(false);
+    play({ type: 'ReleaseInteriorStaff', buildingId: 1, role: 'taxAgent' });
+    expect(state.buildings[0]!.interior!.fixtures[0]!.assigned).toBeUndefined();
+  });
 });
