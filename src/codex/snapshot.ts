@@ -9,7 +9,7 @@ function facingCameraRotation(building: Building): Rotation {
   return definitionOf(modelOfBuilding(building))?.source === 'managed' ? FACING_CAMERA : 0;
 }
 
-export function codexSnapshot(id: CodexId, tier: number, colorVariant: ColorVariant = 'default'): GameState {
+export function codexSnapshot(id: CodexId, tier: number, colorVariant: ColorVariant = 'default', constructionPhase?: number): GameState {
   const state: GameState = { ...newGame({ seed: 'codex', now: 0 }), buildings: [], roads: [], roundabouts: [], brtRoads: [], rails: [], busLines: [], transitLines: [], transitFleet: [] };
   const solarBase = solarBaseOf(id);
   if (solarBase || id in BUILDING_SPECS) {
@@ -18,6 +18,7 @@ export function codexSnapshot(id: CodexId, tier: number, colorVariant: ColorVari
     const building: Building = {
       ...createBuilding(1, type, 0, 0, facility ? 2 : 0),
       tier,
+      ...(constructionPhase === undefined ? {} : { construction: { phase: constructionPhase, delivered: {} }, slotCount: 0, stacks: [] }),
       ...(solarBase ? { solar: true } : {}),
       ...(isHomeCodexId(id) ? { colorVariant } : {}),
     };

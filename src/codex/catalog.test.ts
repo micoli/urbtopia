@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BUILDING_SPECS, CROPS, CROP_IDS, FACILITIES, FACILITY_TYPES, ECOLOGY, ECOLOGY_UNLOCKS, TRANSIT, WATER, BRIDGES, WASTE_FACILITIES, wasteKindOf, isHomeType, maxTierOf, type BuildingType } from '../core';
-import { CODEX_ENTRIES, codexImageKey, isHomeCodexId, solarBaseOf, solarCodexIdOf, HOME_COLOR_VARIANTS, validateCodex, validateCodexImages, validateCodexManifest } from './catalog';
+import { CODEX_ENTRIES, codexConstructionImageKey, codexConstructionPhasesOf, codexImageKey, isHomeCodexId, solarBaseOf, solarCodexIdOf, HOME_COLOR_VARIANTS, validateCodex, validateCodexImages, validateCodexManifest } from './catalog';
 import { ROAD_CONSTRUCTIONS } from './construction';
 import { WATER_CONSTRUCTIONS } from './waterConstructions';
 import { codexSnapshot } from './snapshot';
@@ -99,8 +99,11 @@ describe('codex coverage gate', () => {
 // One test per image, so that the whole manifest is checked without one long test: each case removes one image from a complete manifest.
 describe('blocks a manifest when any level image is missing', () => {
   const colorsOf = (id: string) => (isHomeCodexId(id) ? HOME_COLOR_VARIANTS : [undefined]);
-  const images = Object.fromEntries(CODEX_ENTRIES.flatMap(entry => entry.levels.flatMap(level => colorsOf(entry.id).map(color => [codexImageKey(entry.id, level, color), 'preview.png']))));
-  const cases = CODEX_ENTRIES.flatMap(entry => entry.levels.flatMap(level => colorsOf(entry.id).map(color => ({ label: `${entry.id}, level ${level}, color ${color ?? 'default'}`, key: codexImageKey(entry.id, level, color) }))));
+  const cases = CODEX_ENTRIES.flatMap(({ id, levels }) => [
+    ...levels.flatMap(level => colorsOf(id).map(color => ({ label: `${id}, level ${level}, color ${color ?? 'default'}`, key: codexImageKey(id, level, color) }))),
+    ...(codexConstructionPhasesOf(id) ?? []).map((_, phase) => ({ label: `${id}, construction phase ${phase + 1}`, key: codexConstructionImageKey(id, phase) })),
+  ]);
+  const images = Object.fromEntries(cases.map(({ key }) => [key, 'preview.png']));
 
   it('accepts a complete manifest', () => {
     expect(() => validateCodexManifest({ fingerprint: 'test', images })).not.toThrow();
@@ -114,6 +117,11 @@ describe('blocks a manifest when any level image is missing', () => {
 });
 
 describe('codex snapshots', () => {
+  it('uses the construction models before showing the finished Market hall', () => {
+    const models = [0, 1, 2].map(phase => renderItemsOf(codexSnapshot('marketHall', 1, undefined, phase))[0]?.model);
+    expect(models).toEqual(['buildings/market-hall-site', 'buildings/market-hall-foundations', 'buildings/market-hall-frame']);
+    expect(renderItemsOf(codexSnapshot('marketHall', 1))[0]?.model).toBe('buildings/market-hall');
+  });
   it('uses real models for all building tiers and keeps all solar Home panels', () => {
     for (const entry of CODEX_ENTRIES.filter(entry => entry.id in BUILDING_SPECS || solarBaseOf(entry.id))) {
       for (const level of entry.levels) {

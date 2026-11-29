@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { PEDESTRIAN_ACCESS_MODEL } from '../src/core/infrastructure/infrastructure';
 import { SURFACE } from '../src/core';
-import { CODEX_ENTRIES, codexImageKey, HOME_COLOR_VARIANTS, isHomeCodexId, validateCodex } from '../src/codex/catalog';
+import { CODEX_ENTRIES, codexConstructionImageKey, codexConstructionPhasesOf, codexImageKey, HOME_COLOR_VARIANTS, isHomeCodexId, validateCodex } from '../src/codex/catalog';
 import { codexSnapshot } from '../src/codex/snapshot';
 import { BridgeLayer } from '../src/scene/BridgeLayer';
 import { ChunkedWorld } from '../src/scene/ChunkedWorld';
@@ -30,22 +30,26 @@ objects.add(world.root, ecology.root, bridges.root, underground.accessesRoot);
 scene.add(objects, sun, new THREE.AmbientLight(0xffffff, 1.2));
 const camera = new THREE.OrthographicCamera(-3, 3, 3, -3, 0.01, 1000);
 
-const variants = CODEX_ENTRIES.flatMap(entry => entry.levels.flatMap(level => {
-  const colors = isHomeCodexId(entry.id) ? HOME_COLOR_VARIANTS : [undefined];
-  return colors.map(colorVariant => {
-  const state = codexSnapshot(entry.id, level, colorVariant);
+const variants = CODEX_ENTRIES.flatMap(({ id, levels }) => {
+  const colors = isHomeCodexId(id) ? HOME_COLOR_VARIANTS : [undefined];
+  const tiers = levels.flatMap(level => colors.map(colorVariant => ({ id, level, colorVariant, constructionPhase: undefined, key: codexImageKey(id, level, colorVariant) })));
+  const phases = (codexConstructionPhasesOf(id) ?? []).map((_, constructionPhase) => ({
+    id, level: 1, colorVariant: undefined, constructionPhase, key: codexConstructionImageKey(id, constructionPhase),
+  }));
+  return [...tiers, ...phases];
+}).map(variant => {
+  const state = codexSnapshot(variant.id, variant.level, variant.colorVariant, variant.constructionPhase);
   const signature = JSON.stringify([
     renderItemsOf(state), state.brtRoads, state.bridges, state.pedestrianAccesses,
     state.buildings.map(b => ({ type: b.type, x: b.x, y: b.y, rotation: b.rotation })),
   ]);
-  return { id: entry.id, level, colorVariant, key: codexImageKey(entry.id, level, colorVariant), signature };
-  });
-}));
+  return { ...variant, signature };
+});
 
 async function render(key: string): Promise<string> {
   const variant = variants.find(variant => variant.key === key);
   if (!variant) throw new Error(`Unknown codex variant: ${key}`);
-  const state = codexSnapshot(variant.id, variant.level, variant.colorVariant);
+  const state = codexSnapshot(variant.id, variant.level, variant.colorVariant, variant.constructionPhase);
   const items = renderItemsOf(state);
   await library.ensure([...new Set([...items.map(item => item.model), ...(state.pedestrianAccesses?.length ? [PEDESTRIAN_ACCESS_MODEL] : [])])]);
   await library.ensureTextureVariants(items.flatMap(item => item.textureVariant ? [item.textureVariant] : []));
