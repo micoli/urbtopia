@@ -41,6 +41,20 @@
       ],
       "additionalProperties": false
     },
+    "taxOffice": {
+      "type": "object",
+      "properties": {
+        "baseShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "baseShare"
+      ],
+      "additionalProperties": false
+    },
     "market": {
       "type": "object",
       "properties": {
@@ -147,6 +161,7 @@
   "required": [
     "tax",
     "office",
+    "taxOffice",
     "market",
     "slotPrices",
     "rush",

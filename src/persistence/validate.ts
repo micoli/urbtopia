@@ -249,6 +249,7 @@ function isBuilding(value: unknown): boolean {
     (value.coveId === undefined || (typeof value.type === 'string' && isStandsType(value.type) && isInt(value.coveId, 0))) &&
     (value.breakerOff === undefined || (typeof value.type === 'string' && (hasProductionInteriorType(value.type) || isVenueType(value.type)) && typeof value.breakerOff === 'boolean')) &&
     (value.coalEnabled === undefined || (value.type === 'coalPlant' && typeof value.coalEnabled === 'boolean')) &&
+    (value.taxPass === undefined || (value.type === 'taxOffice' && isRecord(value.taxPass) && isNumber(value.taxPass.at) && isNonNegative(value.taxPass.amount))) &&
     (value.storedEnergy === undefined || (value.type === 'battery' && isNonNegative(value.storedEnergy) && value.storedEnergy <= 24))
   );
 }

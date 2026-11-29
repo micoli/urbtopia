@@ -8,6 +8,9 @@
     "urbsPerJobPerHour": 1,
     "capHours": 8
   },
+  "taxOffice": {
+    "baseShare": 0.2
+  },
   "market": {
     "fullPoints": 60,
     "floorPoints": 30,
