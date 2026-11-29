@@ -5,7 +5,7 @@ import type { Building, GameState, GatheringData } from '../engine/state';
 import { congestionStats } from '../traffic/congestion';
 import { HOTEL, attractivePlaces, cityAttractiveness } from '../venues/hotel';
 import { gatheringPhase, type GatheringPhase } from './gatheringWindow';
-import { inGatheringCooldown, isShowType, previewGathering } from './gatherings';
+import { inGatheringCooldown, isConcertHallType, isShowType, previewGathering } from './gatherings';
 import { artistOffer } from './artists';
 import { attractionTakingsCapOf, earningsPerHour, takingsOf, touristsPerDay } from './takings';
 import type { TouristMode } from './touristFlows';
@@ -89,7 +89,7 @@ export const attractionRowOf = (state: GameState, building: Building): Attractio
 
 // The best a Show could earn now at this Attraction, net of what it costs.
 function bestShowNet(state: GameState, building: Building): number {
-  if (building.type !== 'concertHall') {
+  if (!isConcertHallType(building.type)) {
     const preview = previewGathering(state, building);
     return preview.revenue - preview.cost;
   }

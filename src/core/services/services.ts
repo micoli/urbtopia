@@ -111,7 +111,7 @@ function computeCoverage(state: GameState): Coverage {
   for (const type of FACILITY_TYPES) {
     if (FACILITIES[type].category === 'waste') continue;
     // The highest Tier serves first, so a Home reached by several keeps the best.
-    const facilities = [...buildingsOfType(state.buildings, type)].sort((a, b) => b.tier - a.tier || a.id - b.id);
+    const facilities = buildingsOfType(state.buildings, type).filter(building => !building.construction).sort((a, b) => b.tier - a.tier || a.id - b.id);
     if (!facilities.length) continue;
     const { covered, links, tiers, servers } = coveredHomes(type, facilities, homes, transit);
     for (const id of covered) result.get(id)?.add(type);
@@ -145,7 +145,7 @@ export type UncoveredReason = 'none' | 'outOfReach' | 'capacityFull' | WasteCaus
 
 export function uncoveredReason(state: GameState, home: Building, type: ServiceKey): UncoveredReason {
   if (type === 'waste') return wasteCauseOf(wasteReport(state), home.id) ?? 'none';
-  const facilities = state.buildings.filter(building => building.type === type);
+  const facilities = state.buildings.filter(building => building.type === type && !building.construction);
   if (!facilities.length) return 'none';
   if (FACILITIES[type].radius !== null && !facilities.some(facility => isHomeInReach(facility, home, facilityRadius(type, facility.tier)!))) return 'outOfReach';
   return 'capacityFull';

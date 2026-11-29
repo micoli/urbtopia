@@ -22,13 +22,13 @@ export const isAttractionType = (type: string): boolean => (definitionOf(type as
 
 export const isAttraction = (building: Pick<Building, 'type'>): boolean => (definitionOf(building.type).attraction ?? 0) > 0;
 
-export const ARENA_TYPES = ['theater', 'concertHall', 'colosseum', 'stadium', 'footballStadium', 'baseballField', 'basketballArena', 'pirateCove'] as const;
+export const ARENA_TYPES = ['theater', 'concertHall', 'concertHallProject', 'colosseum', 'stadium', 'footballStadium', 'baseballField', 'basketballArena', 'pirateCove'] as const;
 
 export const isArenaType = (type: string): boolean => (ARENA_TYPES as readonly string[]).includes(type);
 
 export const sellsTicketsType = (type: string): boolean => isAttractionType(type) || isArenaType(type);
 
-export const sellsTickets = (building: Pick<Building, 'type'>): boolean => sellsTicketsType(building.type);
+export const sellsTickets = (building: Pick<Building, 'type' | 'construction'>): boolean => !building.construction && sellsTicketsType(building.type);
 
 // Tourists a day the city's Attractions draw, before any Ticket.
 export const touristDemand = (state: GameState): number => {

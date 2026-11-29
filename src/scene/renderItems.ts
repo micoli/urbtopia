@@ -162,6 +162,7 @@ export const MODEL_KEYS: readonly string[] = [
     ...[...TIER_MODELS.values()].flat(),
     ...[...SOLAR_HOME_MODELS.values()].flat(),
     ...Object.values(FACILITY_DETAILS),
+    ...BUILDING_ENTRIES.flatMap(({ shipModel }) => shipModel ? [modelFileOf(shipModel)] : []),
     ROOF_PANEL_MODEL,
     GROUND_PANEL_MODEL,
     ...SOLAR_PANEL_FILES,
@@ -413,6 +414,18 @@ function penAnimalItems(building: Building, rotation: number, x: number, z: numb
   });
 }
 
+// Beside the first loading crane, on the water tile behind the quay.
+const TRADE_PORT_SHIP_OFFSET = { x: -1.38, z: 1.8 };
+const SHIP_WATERLINE = 0.04;
+
+function tradePortShipItems(building: Building, rotation: number, x: number, z: number, now: number): RenderItem[] {
+  const { shipModel } = definitionOf(building.type);
+  if (!shipModel || building.construction) return [];
+  if ((building.tradePort?.nextShipAt ?? 0) > now) return [];
+  const offset = turnedOffset(TRADE_PORT_SHIP_OFFSET.x, TRADE_PORT_SHIP_OFFSET.z, rotation);
+  return [{ model: modelFileOf(shipModel), x: x + offset.x, z: z + offset.z, rotation, elevation: SHIP_WATERLINE, object: true }];
+}
+
 function buildingItems(state: GameState): RenderItem[] {
   const hedgeKeys = new Set(state.buildings.filter(({ type }) => type === 'hedge').map(tileKey));
   return state.buildings.flatMap((building) => {
@@ -438,6 +451,7 @@ function buildingItems(state: GameState): RenderItem[] {
     }
     items.push(...solarPanelItems(building, model, rotation, x, z).map(item => ({ ...item, object: true })));
     items.push(...penAnimalItems(building, rotation, x, z).map(item => ({ ...item, object: true })));
+    items.push(...tradePortShipItems(building, rotation, x, z, state.lastSeen));
     const scenery = kindOf(building.type) === 'nature' || kindOf(building.type) === 'green';
     return items.map(item => ({ ...item, buildingId: building.id, ...(scenery ? { object: true } : {}) }));
   });

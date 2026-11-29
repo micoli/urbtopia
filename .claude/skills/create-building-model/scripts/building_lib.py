@@ -4273,6 +4273,11 @@ def build_football_stadium(spec, out_dir):
     lpm.reset()
     palette = lpm.Palette([(name, hex_, 0.0, 0.7) for name, hex_ in entries])
     parts = []
+    phase = spec.get("phase")
+
+    def finish():
+        ob = lpm.finish(spec["id"], parts, palette, budget=12000, center=False)
+        return export_model(ob, spec, out_dir)
     count = 40
     angles = [2 * math.pi * i / count for i in range(count)]
 
@@ -4284,6 +4289,20 @@ def build_football_stadium(spec, out_dir):
 
     def roof_height(t):
         return 1.5 + 0.32 * math.cos(2 * t) + 0.12 * math.sin(4 * t) + 0.06 * math.cos(t - 0.6)
+
+    if phase == "site":
+        soil, marker = index("uwood"), index("sun")
+        parts.append(lpm.box("graded_ground", (12, 9, 0.04), (0, 0, 0), soil))
+        for number, (x, y) in enumerate(oval_points(5.4, 4.15, 28)):
+            parts.append(lpm.box(f"stake_{number}", (0.085, 0.085, 0.22), (x, y, 0.04), marker))
+        for side in (-1, 1):
+            parts.append(lpm.box(f"pitch_side_{side}", (4.6, 0.04, 0.01), (0, side * 1.5, 0.04), white))
+            parts.append(lpm.box(f"pitch_end_{side}", (0.04, 2.96, 0.01), (side * 2.3, 0, 0.04), white))
+        return finish()
+
+    if phase:
+        parts.append(loop_solid("footings", oval(5.44, 4.19), oval(3.54, 2.54),
+                                (0.0, 0.12), (0.0, 0.12), slab))
 
     parts.append(lpm.sweep("bowl_floor", oval(3.55, 2.55), 0.006, at=(0, 0, 0.02), color=grass, axis="z"))
 
@@ -4310,6 +4329,9 @@ def build_football_stadium(spec, out_dir):
     parts.append(loop_solid("centre_circle", circle, [(0.288 * math.cos(a), 0.288 * math.sin(a)) for a in angles], (top, top + 0.004), (top, top + 0.004), white))
     line("centre_spot", (0.04, 0.04), (0, 0))
 
+    if phase == "foundations":
+        return finish()
+
     for side in (-1, 1):
         goal_x = side * (half_x + 0.04)
         for post in (-1, 1):
@@ -4321,16 +4343,17 @@ def build_football_stadium(spec, out_dir):
             parts.append(lpm.prism(f"flag_{side}_{end}", 4, 0.005, 0.07, at=(side * half_x, end * half_y, 0.02), color=white))
             parts.append(lpm.box(f"flag_cloth_{side}_{end}", (0.025, 0.004, 0.02), at=(side * half_x - side * 0.014, end * half_y, 0.07), color=red))
 
-    bench_y = half_y + 0.3
-    for number, x in enumerate((-0.75, 0.75)):
-        line(f"technical_area_{number}", (0.7, mark), (x, half_y + 0.14))
-        parts.append(lpm.box(f"dugout_floor_{number}", (0.6, 0.2, 0.01), at=(x, bench_y, 0.02), color=slab))
-        parts.append(lpm.box(f"dugout_back_{number}", (0.6, 0.02, 0.12), at=(x, bench_y + 0.09, 0.03), color=glass))
-        parts.append(lpm.box(f"dugout_bench_{number}", (0.5, 0.06, 0.035), at=(x, bench_y + 0.04, 0.03), color=seat))
-        parts.append(lpm.box(f"dugout_backrest_{number}", (0.5, 0.012, 0.04), at=(x, bench_y + 0.075, 0.065), color=grey))
-        parts.append(lpm.box(f"dugout_roof_{number}", (0.64, 0.24, 0.015), at=(x, bench_y, 0.15), color=white))
-        for end in (-1, 1):
-            parts.append(lpm.box(f"dugout_side_{number}_{end}", (0.015, 0.2, 0.12), at=(x + end * 0.3, bench_y, 0.03), color=grey))
+    if not phase:
+        bench_y = half_y + 0.3
+        for number, x in enumerate((-0.75, 0.75)):
+            line(f"technical_area_{number}", (0.7, mark), (x, half_y + 0.14))
+            parts.append(lpm.box(f"dugout_floor_{number}", (0.6, 0.2, 0.01), at=(x, bench_y, 0.02), color=slab))
+            parts.append(lpm.box(f"dugout_back_{number}", (0.6, 0.02, 0.12), at=(x, bench_y + 0.09, 0.03), color=glass))
+            parts.append(lpm.box(f"dugout_bench_{number}", (0.5, 0.06, 0.035), at=(x, bench_y + 0.04, 0.03), color=seat))
+            parts.append(lpm.box(f"dugout_backrest_{number}", (0.5, 0.012, 0.04), at=(x, bench_y + 0.075, 0.065), color=grey))
+            parts.append(lpm.box(f"dugout_roof_{number}", (0.64, 0.24, 0.015), at=(x, bench_y, 0.15), color=white))
+            for end in (-1, 1):
+                parts.append(lpm.box(f"dugout_side_{number}_{end}", (0.015, 0.2, 0.12), at=(x + end * 0.3, bench_y, 0.03), color=grey))
 
     tiers = [((3.55, 2.55), (4.05, 3.05), 0.28), ((4.05, 3.05), (4.25, 3.25), 0.3), ((4.25, 3.25), (4.75, 3.7), 0.52), ((4.75, 3.7), (5.2, 4.05), 0.74)]
     for number, (inner, outer, height) in enumerate(tiers):
@@ -4344,6 +4367,12 @@ def build_football_stadium(spec, out_dir):
         lpm.rotate(aisle, math.degrees(math.atan2(y * 0.67, x * 0.67)) + 90)
         lpm.move(aisle, x, y, 0.52)
         parts.append(aisle)
+    if phase == "stands":
+        for number, (x, y) in enumerate(oval_points(5.85, 4.4, 20)):
+            parts.append(lpm.prism(f"column_{number}", 6, 0.04, roof_height(2 * math.pi * number / 20) - 0.17 - 0.02, at=(x, y, 0.02), color=wall))
+
+        return finish()
+
     parts.append(loop_solid("facade", oval(5.4, 4.15), oval(5.2, 3.95), (0.02, 0.8), (0.02, 0.8), wall))
     parts.append(loop_solid("facade_glass", oval(5.42, 4.17), oval(5.4, 4.15), (0.22, 0.6), (0.22, 0.6), glass))
     parts.append(loop_solid("facade_plinth", oval(5.44, 4.19), oval(5.4, 4.15), (0.02, 0.1), (0.02, 0.1), grey))
@@ -4364,8 +4393,7 @@ def build_football_stadium(spec, out_dir):
         parts.append(lpm.box(f"planter_{number}", (0.3, 0.3, 0.04), at=(x, y, 0.02), color=grey))
         parts.append(lpm.prism(f"trunk_{number}", 5, 0.02, 0.1, at=(x, y, 0.06), color=slab))
         parts.append(lpm.lathe(f"crown_{number}", [(0.0, 0.14), (0.12, 0.18), (0.14, 0.28), (0.08, 0.38), (0.0, 0.42)], segments=6, at=(x, y, 0.06), color=grass))
-    ob = lpm.finish(spec["id"], parts, palette, budget=12000, center=False)
-    return export_model(ob, spec, out_dir)
+    return finish()
 
 
 def build_padel(spec, out_dir):

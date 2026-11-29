@@ -37,7 +37,7 @@ function cached(fingerprint: string): boolean {
 async function generate(): Promise<void> {
   const fingerprint = fingerprintOf();
   if (cached(fingerprint)) return console.log('✓ Codex previews already generated');
-  const server = await createServer({ configFile: false, server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+  const server = await createServer({ configFile: false, server: { host: '127.0.0.1', port: 0, watch: null }, logLevel: 'error' });
   let browser;
   try {
     await server.listen();

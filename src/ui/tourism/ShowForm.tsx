@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { artistOffer, pirateShipsOfCove, pirateShowIssue, pirateShowTitleOf, previewGathering, showCapacityOf, type Building } from '../../core';
+import { isConcertHallType } from '../../core/tourism/gatherings';
 import { t } from '../../i18n/t';
 import { gameStore } from '../../store/gameStore';
 import { showDialogStore } from '../../store/showDialogStore';
@@ -22,7 +23,7 @@ export function ShowForm({ building }: { building: Building }) {
   const forecastState = useForecastState();
   const [startsInHours, setStartsInHours] = useState<number>(0);
   const [chosen, setChosen] = useState<string | null>(null);
-  const offer = building.type === 'concertHall' ? artistOffer(forecastState, building) : [];
+  const offer = isConcertHallType(building.type) ? artistOffer(forecastState, building) : [];
   const artist = offer.find(candidate => candidate.id === chosen) ?? offer[0];
   const preview = previewGathering(forecastState, building, artist);
   const startOptions = START_DELAYS.map(hours => ({ value: hours, label: hours === 0 ? t('show.startNow') : t('show.startIn').replace('{hours}', `${hours}`) }));

@@ -1,0 +1,81 @@
+{
+  "$schema": "../schemas/building.schema.json",
+  "kind": "facility",
+  "section": "build.leisure",
+  "cost": 2000,
+  "unlockCitizens": 600,
+  "requiresRoad": true,
+  "accessModes": ["road", "brt"],
+  "name": {
+    "en": "Concert hall",
+    "fr": "Salle de concert"
+  },
+  "description": {
+    "en": "An open-air Culture facility built as a Major project. It raises Well-being and hosts concerts once completed.",
+    "fr": "Un équipement culturel à ciel ouvert construit en Grand projet. Une fois terminé, il augmente le bien-être et accueille des concerts."
+  },
+  "radius": 14,
+  "constructionPhases": [
+    {
+      "name": {
+        "en": "Foundations",
+        "fr": "Fondations"
+      },
+      "model": "concert-bowl-site",
+      "supplies": {
+        "cement": 20,
+        "bricks": 24
+      }
+    },
+    {
+      "name": {
+        "en": "Acoustic shell",
+        "fr": "Coque acoustique"
+      },
+      "model": "concert-bowl-foundations",
+      "supplies": {
+        "steel": 20,
+        "cement": 24
+      }
+    },
+    {
+      "name": {
+        "en": "Seating and stage",
+        "fr": "Gradins et scène"
+      },
+      "model": "concert-bowl-shell",
+      "supplies": {
+        "planks": 24,
+        "textile": 12
+      }
+    }
+  ],
+  "tiers": [
+    {
+      "model": "concert-bowl",
+      "footprint": [3, 3],
+      "capacity": 2400
+    }
+  ],
+  "solarPanels": {
+    "cost": 400,
+    "unlockCitizens": 600,
+    "output": 1,
+    "panels": [
+      {
+        "model": "industrial-solar-panel-landscape",
+        "rotationY": 180,
+        "x": 1.24,
+        "y": -0.92,
+        "z": 0.72,
+        "scale": 0.45,
+        "rotationX": 0,
+        "rotationZ": 0
+      }
+    ]
+  },
+  "category": "culture",
+  "drawnToScale": true,
+  "power": 2,
+  "water": 0
+}

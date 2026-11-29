@@ -36,10 +36,10 @@ let lastLayout: { buildings: readonly Building[]; token: object } | null = null;
 const sameLayout = (a: readonly Building[], b: readonly Building[]): boolean =>
   a.length === b.length && a.every((building, index) => {
     const other = b[index]!;
-    return building.id === other.id && building.type === other.type && building.x === other.x && building.y === other.y && building.rotation === other.rotation && building.tier === other.tier;
+    return building.id === other.id && building.type === other.type && building.x === other.x && building.y === other.y && building.rotation === other.rotation && building.tier === other.tier && Boolean(building.construction) === Boolean(other.construction);
   });
 
-// A token that stays the same while no building is added, removed, moved, turned or upgraded, to key caches that only depend on where buildings stand.
+// A token that stays the same while no building is added, removed, moved, turned, upgraded or opened, to key caches that only depend on where buildings stand.
 export function layoutOf(buildings: readonly Building[]): object {
   const cached = layoutCache.get(buildings);
   if (cached) return cached;

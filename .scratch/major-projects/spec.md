@@ -40,3 +40,15 @@ The Market hall unlocks at 800 Citizens. Each City can have one Market hall, cou
 The site uses the usual Shop placement rules. It needs no additional Council vote.
 
 The player makes deliveries from the selected site's panel. Each resource row shows the delivered quantity, the required quantity and the stock currently available. The Build menu lists active sites and lets the player jump to a site's location on the map.
+
+## Football stadium
+
+The Football stadium occupies 12 × 9 tiles. Its site costs 5,000 Urbs and unlocks at 1,500 Citizens. The road and BRT access rules continue to apply.
+
+| Phase | Goods | Visible result |
+| --- | --- | --- |
+| Pitch and foundations | 100 Cement and 80 Bricks | Marked grass pitch and oval concrete footings |
+| Stands | 80 Cement and 100 Steel | Open stands, access aisles and roof columns |
+| Roofing and fit-out | 60 Steel and 60 Glass | Covered stadium with its glazed facade and dugouts |
+
+Placing the site shows graded soil, survey stakes and the future pitch outline. Opening the stadium activates its Well-being contribution, Gatherings and Club support. Existing stadiums load as completed, with their current Club and Gathering data.

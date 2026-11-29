@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { advance, createBuilding, dispatch, newGame, footprintTiles, frontTiles, jobsOf, economicPower, saleIntervalOf, type Command, type GameState } from '../index';
 import { parseEnvelope, serializeEnvelope } from '../../persistence/envelope';
 import { modelOfBuilding } from '../../scene/renderItems';
+import '../clubs/sports';
+import { advanceChampionships, championshipBoundaries, CHAMPIONSHIP } from '../clubs/championship';
+import { foundClub } from '../clubs/clubCommands';
+import { sportVenuesReaching } from '../leisure/leisure';
+import { artistOffer } from '../tourism/artists';
+import { gatheringCapacityOf } from '../tourism/gatherings';
+import { serviceCoverage } from '../services/services';
+import { sellsTickets } from '../tourism/tourists';
 
 const now = 1_700_000_000_000;
 const placement = { type: 'PlaceBuilding', buildingType: 'marketHall', x: 56, y: 55, rotation: 0 } as const;
@@ -93,5 +101,118 @@ describe('Market hall construction', () => {
     expect(abandoned.urbs).toBe(state.urbs);
     expect(hall(abandoned)).toBeUndefined();
     expect(dispatch(abandoned, placement, now).ok).toBe(true);
+  });
+});
+
+describe('Football stadium construction', () => {
+  const stadiumPlacement = { ...placement, buildingType: 'footballStadium', x: 50, y: 50 } as const;
+  const stadium = hall;
+
+  function stadiumCity(): GameState {
+    return {
+      ...city(),
+      buildings: Array.from({ length: 4 }, (_, i) => ({ ...createBuilding(i + 1, 'home', 51 + 3 * i, 62, 0), tier: 8 })),
+      roads: frontTiles('footballStadium', stadiumPlacement.x, stadiumPlacement.y, stadiumPlacement.rotation).map(tile => ({ ...tile, kind: 'road' })),
+      storage: { materials: {}, goods: { cement: 180, bricks: 80, steel: 160, glass: 60 } },
+    };
+  }
+
+  it('opens the original stadium only after all three phases have been delivered', () => {
+    let state = succeed(stadiumCity(), stadiumPlacement);
+    expect(state.urbs).toBe(5000);
+    expect(footprintTiles(stadium(state))).toHaveLength(108);
+    expect(modelOfBuilding(stadium(state))).toBe('buildings/football-stadium-site');
+    expect(sellsTickets(stadium(state))).toBe(false);
+    expect(sportVenuesReaching(state, state.buildings[0]!)).toEqual([]);
+    expect(foundClub(state, siteId)).toEqual({ key: 'error.siteUnderConstruction' });
+    expect(championshipBoundaries(state, now)).toEqual([]);
+    expect(advanceChampionships(state, now + 86_400_000)).toBe(state);
+
+    state = saveAndReload(succeed(state, supply(0, 'cement', 30)));
+    expect(stadium(state).construction?.delivered).toEqual({ cement: 30 });
+    state = succeed(succeed(state, supply(0, 'cement', 70)), supply(0, 'bricks', 80));
+    expect(modelOfBuilding(stadium(state))).toBe('buildings/football-stadium-foundations');
+    state = succeed(succeed(state, supply(1, 'cement', 80)), supply(1, 'steel', 100));
+    expect(modelOfBuilding(stadium(state))).toBe('buildings/football-stadium-stands');
+    state = saveAndReload(succeed(succeed(state, supply(2, 'steel', 60)), supply(2, 'glass', 60)));
+    expect(stadium(state)).toEqual(createBuilding(siteId, 'footballStadium', stadiumPlacement.x, stadiumPlacement.y, stadiumPlacement.rotation));
+    expect(modelOfBuilding(stadium(state))).toBe('buildings/football-stadium-12x9-tone-a');
+    expect(sellsTickets(stadium(state))).toBe(true);
+    expect(sportVenuesReaching(state, state.buildings[0]!)).toEqual([stadium(state)]);
+  });
+
+  it('loads a previously completed stadium with its Club and scheduled Match', () => {
+    const initial = stadiumCity();
+    const built = {
+      ...createBuilding(siteId, 'footballStadium', stadiumPlacement.x, stadiumPlacement.y, stadiumPlacement.rotation),
+      attraction: { ticket: 2, takings: 123, cooldownUntil: 0 },
+    };
+    const withClub = succeed({ ...initial, nextId: siteId + 1, buildings: [...initial.buildings, built] }, { type: 'FoundClub', buildingId: siteId });
+    const fixture = stadium(withClub).club!.championship!.fixtures[0]!;
+    const withMatch = advanceChampionships(withClub, fixture.at - CHAMPIONSHIP.leadMs);
+    const loaded = saveAndReload(withMatch);
+
+    expect(stadium(loaded)).toEqual(stadium(withMatch));
+    expect(stadium(loaded).construction).toBeUndefined();
+    expect(stadium(loaded).attraction?.gathering).toMatchObject({ kind: 'match', startsAt: fixture.at });
+    expect(sellsTickets(stadium(loaded))).toBe(true);
+    expect(sportVenuesReaching(loaded, loaded.buildings[0]!)).toEqual([stadium(loaded)]);
+  });
+});
+
+describe('Concert hall construction', () => {
+  const concertPlacement = { ...placement, buildingType: 'concertHallProject' } as const;
+
+  function concertCity(): GameState {
+    return {
+      ...city(),
+      buildings: [
+        ...Array.from({ length: 4 }, (_, i) => ({ ...createBuilding(i + 1, 'home', 51 + 3 * i, 62, 0), tier: 8 })),
+        ...Array.from({ length: 4 }, (_, i) => ({ ...createBuilding(i + 5, 'waterTower', 51 + i, 65, 0), tier: 3 })),
+      ],
+      roads: frontTiles('concertHallProject', placement.x, placement.y, placement.rotation).map(tile => ({ ...tile, kind: 'road' })),
+      storage: { materials: { textile: 12 }, goods: { cement: 44, bricks: 24, steel: 20, planks: 24 } },
+    };
+  }
+
+  it('holds no concerts and serves no citizens until the final delivery', () => {
+    let state = succeed(concertCity(), concertPlacement);
+    expect(state.urbs).toBe(8000);
+    expect(footprintTiles(hall(state))).toHaveLength(9);
+    expect(modelOfBuilding(hall(state))).toBe('buildings/concert-bowl-site');
+    expect(serviceCoverage(state).get(1)?.has('concertHallProject')).toBe(false);
+    expect(sellsTickets(hall(state))).toBe(false);
+    expect(dispatch(state, { type: 'ScheduleShow', buildingId: siteId, startsInHours: 0 }, now)).toMatchObject({ ok: false, error: { key: 'error.siteUnderConstruction' } });
+
+    state = saveAndReload(succeed(succeed(state, supply(0, 'cement', 20)), supply(0, 'bricks', 24)));
+    expect(modelOfBuilding(hall(state))).toBe('buildings/concert-bowl-foundations');
+    state = succeed(succeed(state, supply(1, 'steel', 20)), supply(1, 'cement', 24));
+    expect(modelOfBuilding(hall(state))).toBe('buildings/concert-bowl-shell');
+    state = succeed(state, supply(2, 'planks', 24));
+    expect(serviceCoverage(state).get(1)?.has('concertHallProject')).toBe(false);
+    state = succeed(state, supply(2, 'textile', 12));
+    expect(serviceCoverage(state).get(1)?.has('concertHallProject')).toBe(true);
+    state = saveAndReload(state);
+    expect(hall(state).construction).toBeUndefined();
+    expect(modelOfBuilding(hall(state))).toBe('buildings/concert-bowl');
+    expect(gatheringCapacityOf(hall(state))).toBe(2400);
+    expect(dispatch(state, { type: 'UpgradeBuilding', buildingId: siteId }, now).ok).toBe(false);
+    const [artist] = artistOffer(state, hall(state));
+    state = succeed(state, { type: 'ScheduleShow', buildingId: siteId, startsInHours: 0, artistId: artist!.id });
+    expect(hall(state).attraction?.gathering?.artist).toBe(artist!.id);
+  });
+
+  it('keeps the tier, show and upgrades of a hall saved before the change', () => {
+    const initial = concertCity();
+    const legacy = { ...createBuilding(siteId, 'concertHall', placement.x, placement.y, placement.rotation), tier: 4 };
+    let state = { ...initial, buildings: [...initial.buildings, legacy], nextId: siteId + 1 };
+    const [artist] = artistOffer(state, legacy);
+    state = saveAndReload(succeed(state, { type: 'ScheduleShow', buildingId: siteId, startsInHours: 1, artistId: artist!.id }));
+    expect(hall(state)).toMatchObject({ type: 'concertHall', tier: 4, attraction: { gathering: { artist: artist!.id } } });
+    expect(modelOfBuilding(hall(state))).toBe('buildings/concert-bowl');
+    expect(dispatch(state, { ...concertPlacement, buildingType: 'concertHall' }, now)).toMatchObject({ ok: false, error: { key: 'error.itemLocked' } });
+    state = succeed({ ...state, urbs: 20_000 }, { type: 'UpgradeBuilding', buildingId: siteId });
+    expect(hall(state).tier).toBe(5);
+    expect(hall(state).attraction?.gathering?.artist).toBe(artist!.id);
   });
 });

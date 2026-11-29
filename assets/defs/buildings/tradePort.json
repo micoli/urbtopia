@@ -15,6 +15,7 @@
     "en": "Build a cargo quay, warehouses and loading cranes on the waterfront. The port needs a road in front and water behind it.",
     "fr": "Construisez un quai de fret, des hangars et des grues de chargement. Le port doit avoir une route devant lui et de l’eau derrière."
   },
+  "shipModel": "trade-port-ship",
   "constructionPhases": [
     {
       "name": {

@@ -18,7 +18,7 @@ import { pirateShipsOfCove, pirateShowIssue, seatCapOf, seatsOfCove } from '../w
 import { pirateShowTitleOf } from './pirateShows';
 import { homeLevelOf } from '../architect/homeLevel';
 
-export const SHOW_TYPES = ['theater', 'concertHall', 'colosseum', 'pirateCove'] as const;
+export const SHOW_TYPES = ['theater', 'concertHall', 'concertHallProject', 'colosseum', 'pirateCove'] as const;
 
 export const GATHERING = {
   durationMs: 3 * TAKINGS.hourMs,
@@ -36,13 +36,15 @@ export const GATHERING = {
   citizenShare: 0.5,
   reach: GATHERING_REACH,
   defaultQuality: 0.5,
-  capacity: { theater: 150, concertHall: 400, colosseum: 1200, stadium: 600, footballStadium: 3000, baseballField: 1200, basketballArena: 2000 } as Readonly<Record<string, number>>,
+  capacity: { theater: 150, concertHall: 400, concertHallProject: 2400, colosseum: 1200, stadium: 600, footballStadium: 3000, baseballField: 1200, basketballArena: 2000 } as Readonly<Record<string, number>>,
   meetingCapacity: 600,
   meetingQuality: 0.5,
 };
 
 const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
 
+
+export const isConcertHallType = (type: string): boolean => type === 'concertHall' || type === 'concertHallProject';
 
 export const isShowType = (type: string): boolean => (SHOW_TYPES as readonly string[]).includes(type);
 
@@ -113,11 +115,12 @@ export const inGatheringCooldown = (building: Pick<Building, 'attraction'>, now:
 export function scheduleShow(state: GameState, buildingId: number, startsInHours: number, artistId?: string): CommandOutcome {
   const building = state.buildings.find(candidate => candidate.id === buildingId);
   if (!building) return { key: 'error.unknownBuilding' };
+  if (building.construction) return { key: 'error.siteUnderConstruction' };
   if (!isShowType(building.type)) return { key: 'error.unknownCommand' };
   if (!Number.isInteger(startsInHours) || startsInHours < 0 || startsInHours > GATHERING.maxDelayHours) return { key: 'error.invalidEventStart' };
   if (building.attraction?.gathering) return { key: 'error.eventBusy' };
   if (inGatheringCooldown(building, state.lastSeen)) return { key: 'error.eventCooldown' };
-  const needsArtist = building.type === 'concertHall';
+  const needsArtist = isConcertHallType(building.type);
   const artist = artistId === undefined ? undefined : artistOffer(state, building).find(offered => offered.id === artistId);
   if (needsArtist ? artist === undefined : artistId !== undefined) return { key: 'error.invalidArtist' };
   const pirateIssue = building.type === 'pirateCove' ? pirateShowIssue(state, building) : null;

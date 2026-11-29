@@ -1409,6 +1409,7 @@ function equipHome(state: GameState, id: number): CommandOutcome {
 function equipSolarPanels(state: GameState, id: number): CommandOutcome {
   const building = state.buildings.find(b => b.id === id);
   if (!building || !canHaveSolarPanels(building.type)) return fail('error.unknownBuilding');
+  if (building.construction) return fail('error.siteUnderConstruction');
   if (building.solar) return fail('error.alreadyEquipped');
   if (citizenCount(state) < solarPanelsUnlockCitizens(building.type)) return fail('error.itemLocked');
   const cost = solarPanelsCost(building);
