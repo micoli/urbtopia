@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/fixture-template.schema.json",
   "kind": "fixtureTemplate",
-  "venues": ["arcade", "hotel", "restaurant", "bakery", "dairy", "factory", "home", "hospital", "farm", "library", "mill", "packhouse", "recyclingPlant", "school", "storehouse", "workshop", "coalPlant", "geothermalPlant", "hydroPlant"],
+  "venues": ["arcade", "hotel", "restaurant", "bakery", "dairy", "factory", "home", "hospital", "farm", "library", "mill", "packhouse", "recyclingPlant", "school", "storehouse", "workshop", "coalPlant", "geothermalPlant", "hydroPlant", "taxOffice"],
   "category": "walls",
   "overrides": {
     "arcade": {

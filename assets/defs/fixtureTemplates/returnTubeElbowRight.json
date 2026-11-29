@@ -1,0 +1,31 @@
+{
+  "$schema": "../schemas/fixture-template.schema.json",
+  "kind": "fixtureTemplate",
+  "venues": ["taxOffice"],
+  "category": "line",
+  "ids": {
+    "taxOffice": "taxOfficeReturnTubeElbowRight"
+  },
+  "name": {
+    "en": "Return tube, right elbow",
+    "fr": "Tube de retour coudé à droite"
+  },
+  "model": "administrative-interior-return-tube-elbow-right",
+  "footprint": [1, 1],
+  "price": 40,
+  "minTier": 1,
+  "wear": 0.03,
+  "role": "conveyor",
+  "ports": [
+    {
+      "side": "back",
+      "medium": "return",
+      "direction": "in"
+    },
+    {
+      "side": "left",
+      "medium": "return",
+      "direction": "out"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 import interiorBalance from '../../../assets/defs/balance/factoryInterior.json' with { type: 'json' };
 import packhouseBalance from '../../../assets/defs/balance/packhouseInterior.json' with { type: 'json' };
 import { FIXTURES } from '../venues/fixtures';
-import { driveSidesOf, flowSidesOf, lineInSidesOf, lineOutSidesOf, rimSidesOf } from '../venues/fixturePorts';
-import { PRODUCTION_INTERIOR_KINDS, type FixtureSide } from '../venues/venueVocabulary';
+import { driveSidesOf, flowSidesOf, lineInSidesOf, lineMediumAt, lineOutSidesOf, rimSidesOf } from '../venues/fixturePorts';
+import { ADMINISTRATIVE_INTERIOR_KINDS, PRODUCTION_INTERIOR_KINDS, type FixtureSide } from '../venues/venueVocabulary';
 import { tilesOf } from '../venues/layout';
 import type { Building, BuildingType, VenueFixture } from '../engine/state';
 import { interiorLayoutOf } from '../interiors/interiorStaff';
@@ -38,7 +38,7 @@ export const keyOf = (x: number, y: number): string => `${x},${y}`;
 
 const flip = (turn: Turn): Turn => (turn === 'cw' ? 'ccw' : 'cw');
 
-export const isFactoryFixture = (fixture: VenueFixture): boolean => (PRODUCTION_INTERIOR_KINDS as readonly string[]).includes(FIXTURES[fixture.type].venue) && FIXTURES[fixture.type].role !== undefined;
+export const isFactoryFixture = (fixture: VenueFixture): boolean => ([...PRODUCTION_INTERIOR_KINDS, ...ADMINISTRATIVE_INTERIOR_KINDS] as readonly string[]).includes(FIXTURES[fixture.type].venue) && FIXTURES[fixture.type].role !== undefined;
 
 export const roleOf = (fixture: VenueFixture) => FIXTURES[fixture.type].role;
 
@@ -264,6 +264,7 @@ function unlimitedLineReach(fixtures: readonly VenueFixture[], at: ReadonlyMap<s
       const neighbour = at.get(keyOf(current.x + offset.x, current.y + offset.y));
       const facing = neighbour && sideToward(neighbour, current);
       if (!neighbour || !facing || !sides(neighbour, 'lineIn').includes(facing)) continue;
+      if (lineMediumAt(FIXTURES[current.type], side, 'out') !== lineMediumAt(FIXTURES[neighbour.type], facing, 'in')) continue;
       next.set(current.id, [...(next.get(current.id) ?? []), neighbour.id]);
       if (reached.has(neighbour.id)) continue;
       reached.add(neighbour.id);

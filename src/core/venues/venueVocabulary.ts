@@ -18,8 +18,9 @@ export type FixtureCategory = (typeof FIXTURE_CATEGORIES_ALL)[number];
 export const PRODUCTION_INTERIOR_KINDS = ['factory', 'packhouse', 'mill', 'bakery', 'dairy', 'storehouse', 'workshop', 'recyclingPlant', 'textileMill', 'knitwearFactory', 'livestockFarm', 'farm', 'coalPlant', 'geothermalPlant', 'hydroPlant'] as const;
 
 // What passes through a port. Drive turns the Machines of a Factory interior and a Gear passes it on through its axle ends or meshes with another Gear's rim (gear);
-// Flow is what its Pumps push through Pipes; Packets travel a Line; the others are carried by the links of the Circuits of an Engine room.
-export const FIXTURE_MEDIA = ['coal', 'water', 'steam', 'electricity', 'smoke', 'drive', 'gear', 'flow', 'line'] as const;
+// Flow is what its Pumps push through Pipes; Packets travel a Line; the Files of an Administrative interior travel the Arrival tubes and then the Return tubes, two Lines of their own that never join;
+// the others are carried by the links of the Circuits of an Engine room.
+export const FIXTURE_MEDIA = ['coal', 'water', 'steam', 'electricity', 'smoke', 'drive', 'gear', 'flow', 'line', 'arrival', 'return'] as const;
 
 export type FixtureMedium = (typeof FIXTURE_MEDIA)[number];
 

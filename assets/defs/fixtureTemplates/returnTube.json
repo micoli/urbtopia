@@ -1,0 +1,31 @@
+{
+  "$schema": "../schemas/fixture-template.schema.json",
+  "kind": "fixtureTemplate",
+  "venues": ["taxOffice"],
+  "category": "line",
+  "ids": {
+    "taxOffice": "taxOfficeReturnTube"
+  },
+  "name": {
+    "en": "Return tube",
+    "fr": "Tube de retour"
+  },
+  "model": "administrative-interior-return-tube-straight",
+  "footprint": [1, 1],
+  "price": 30,
+  "minTier": 1,
+  "wear": 0.03,
+  "role": "conveyor",
+  "ports": [
+    {
+      "side": "back",
+      "medium": "return",
+      "direction": "in"
+    },
+    {
+      "side": "front",
+      "medium": "return",
+      "direction": "out"
+    }
+  ]
+}

@@ -75,7 +75,7 @@ const startsALine = (type: FixtureId): boolean => FIXTURES[type].role === 'machi
 // An Exit of the Packhouse or of the Recycling plant stands against a wall; the Exit of the other Line interiors, a Counter, stands anywhere.
 export const fixtureWallOf = (type: FixtureId): 'back' | 'exterior' | 'wall' | undefined => {
   if (startsALine(type) || FIXTURES[type].wallPort === true) return 'back';
-  if (FIXTURES[type].role === 'exit' && (FIXTURES[type].venue === 'packhouse' || FIXTURES[type].venue === 'recyclingPlant')) return 'exterior';
+  if (FIXTURES[type].role === 'exit' && (FIXTURES[type].venue === 'packhouse' || FIXTURES[type].venue === 'recyclingPlant' || FIXTURES[type].venue === 'taxOffice')) return 'exterior';
   return hangsOnWall(type) ? 'wall' : undefined;
 };
 

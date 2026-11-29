@@ -1,0 +1,36 @@
+{
+  "$schema": "../schemas/fixture-template.schema.json",
+  "kind": "fixtureTemplate",
+  "venues": ["taxOffice"],
+  "category": "line",
+  "ids": {
+    "taxOffice": "taxOfficeArrivalTubeSplit"
+  },
+  "name": {
+    "en": "Arrival tube, splitting tee",
+    "fr": "Tube d'arrivée en T (séparation)"
+  },
+  "model": "administrative-interior-arrival-tube-split",
+  "footprint": [1, 1],
+  "price": 60,
+  "minTier": 1,
+  "wear": 0.03,
+  "role": "conveyor",
+  "ports": [
+    {
+      "side": "back",
+      "medium": "arrival",
+      "direction": "in"
+    },
+    {
+      "side": "left",
+      "medium": "arrival",
+      "direction": "out"
+    },
+    {
+      "side": "right",
+      "medium": "arrival",
+      "direction": "out"
+    }
+  ]
+}

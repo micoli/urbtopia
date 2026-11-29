@@ -1,5 +1,155 @@
 {
   "$schema": "defs/schemas/models.schema.json",
+  "administrative-interior-archive": {
+    "file": "administrative-interior/archive",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-arrival-tube-cross": {
+    "file": "administrative-interior/arrival-tube-cross",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-arrival-tube-elbow-left": {
+    "file": "administrative-interior/arrival-tube-elbow-left",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-arrival-tube-elbow-right": {
+    "file": "administrative-interior/arrival-tube-elbow-right",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-arrival-tube-split": {
+    "file": "administrative-interior/arrival-tube-split",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-arrival-tube-straight": {
+    "file": "administrative-interior/arrival-tube-straight",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-arrival-tube-tee": {
+    "file": "administrative-interior/arrival-tube-tee",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-desk": {
+    "file": "administrative-interior/desk",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-intake-desk": {
+    "file": "administrative-interior/intake-desk",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-return-tube-cross": {
+    "file": "administrative-interior/return-tube-cross",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-return-tube-elbow-left": {
+    "file": "administrative-interior/return-tube-elbow-left",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-return-tube-elbow-right": {
+    "file": "administrative-interior/return-tube-elbow-right",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-return-tube-split": {
+    "file": "administrative-interior/return-tube-split",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-return-tube-straight": {
+    "file": "administrative-interior/return-tube-straight",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
+  "administrative-interior-return-tube-tee": {
+    "file": "administrative-interior/return-tube-tee",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      1,
+      1
+    ],
+    "flush": true
+  },
   "animals-alpaca": {
     "file": "animals/alpaca",
     "source": "managed",

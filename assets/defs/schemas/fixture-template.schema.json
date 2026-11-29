@@ -245,7 +245,9 @@
                     "drive",
                     "gear",
                     "flow",
-                    "line"
+                    "line",
+                    "arrival",
+                    "return"
                   ]
                 },
                 "direction": {
@@ -569,7 +571,9 @@
               "drive",
               "gear",
               "flow",
-              "line"
+              "line",
+              "arrival",
+              "return"
             ]
           },
           "direction": {

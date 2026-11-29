@@ -1,0 +1,31 @@
+{
+  "$schema": "../schemas/fixture-template.schema.json",
+  "kind": "fixtureTemplate",
+  "venues": ["taxOffice"],
+  "category": "line",
+  "ids": {
+    "taxOffice": "taxOfficeArrivalTubeElbowRight"
+  },
+  "name": {
+    "en": "Arrival tube, right elbow",
+    "fr": "Tube d'arrivée coudé à droite"
+  },
+  "model": "administrative-interior-arrival-tube-elbow-right",
+  "footprint": [1, 1],
+  "price": 40,
+  "minTier": 1,
+  "wear": 0.03,
+  "role": "conveyor",
+  "ports": [
+    {
+      "side": "back",
+      "medium": "arrival",
+      "direction": "in"
+    },
+    {
+      "side": "left",
+      "medium": "arrival",
+      "direction": "out"
+    }
+  ]
+}

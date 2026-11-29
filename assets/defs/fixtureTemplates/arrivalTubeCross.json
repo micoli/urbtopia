@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/fixture-template.schema.json",
+  "kind": "fixtureTemplate",
+  "venues": ["taxOffice"],
+  "category": "line",
+  "ids": {
+    "taxOffice": "taxOfficeArrivalTubeCross"
+  },
+  "name": {
+    "en": "Arrival tube, cross",
+    "fr": "Tube d'arrivée en croix"
+  },
+  "model": "administrative-interior-arrival-tube-cross",
+  "footprint": [1, 1],
+  "price": 90,
+  "minTier": 2,
+  "wear": 0.03,
+  "role": "conveyor",
+  "ports": [
+    {
+      "side": "back",
+      "medium": "arrival",
+      "direction": "in"
+    },
+    {
+      "side": "front",
+      "medium": "arrival",
+      "direction": "out"
+    },
+    {
+      "side": "left",
+      "medium": "arrival",
+      "direction": "out"
+    },
+    {
+      "side": "right",
+      "medium": "arrival",
+      "direction": "out"
+    }
+  ]
+}

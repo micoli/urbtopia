@@ -1,0 +1,27 @@
+{
+  "$schema": "../schemas/fixture-template.schema.json",
+  "kind": "fixtureTemplate",
+  "venues": ["taxOffice"],
+  "category": "machines",
+  "ids": {
+    "taxOffice": "taxOfficeArchive"
+  },
+  "name": {
+    "en": "Archive",
+    "fr": "Archives"
+  },
+  "model": "administrative-interior-archive",
+  "footprint": [1, 1],
+  "price": 300,
+  "minTier": 1,
+  "wear": 0.03,
+  "role": "exit",
+  "family": "archive",
+  "ports": [
+    {
+      "side": "front",
+      "medium": "return",
+      "direction": "in"
+    }
+  ]
+}

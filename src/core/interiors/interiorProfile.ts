@@ -38,7 +38,7 @@ const LINE_MODELS: readonly (InteriorBonusModel | undefined)[] = ['packhouse', '
 const profileOf = (family: InteriorFamily, numbers: ProfileNumbers, bonusModel?: InteriorBonusModel): InteriorProfile => ({
   family,
   bonusModel,
-  line: LINE_MODELS.includes(bonusModel),
+  line: LINE_MODELS.includes(bonusModel) || family === 'administrative',
   gridSize: tier => valueByTier(numbers.gridSizes, tier),
   caps: tier => ({
     speed: valueByTier(numbers.speedCaps ?? [], tier),
