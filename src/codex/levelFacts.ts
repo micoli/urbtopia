@@ -4,6 +4,7 @@ import {
   facilityCapacity, footprintOf, gamesOfTier, isFacilityType, maxStake, casinoRadius, casinoWellbeingBonus,
   type StorageType, type UtilityType, type ProductionType, type ShopType, type BuildingKind, isStorageType, kindOf, BUILDING_SPECS, canHaveSolarPanels, ECOLOGY, greenProfileOf, isShopType, sellableGoodsOf, shopTierOf, isProductionType, isOfficeType, officeTierOf, industryEmissionsOf,
 } from '../core';
+import { tiersOf } from '../core/buildings/buildingDefinitions';
 import { t } from '../i18n/t';
 import type { MessageKey } from '../i18n/messages';
 import { isHomeCodexId, solarBaseOf, type CodexId } from './catalog';
@@ -210,6 +211,7 @@ const FACT_RULES: Record<BuildingKind, (id: BuildingType, level: number) => Leve
   nature: greenFacts,
   planning: (_id, level) => [numericFact('codex.fact.radius', tier => districtRadiusOf(tier), level), numericFact('codex.fact.wellbeing', tier => districtCapOf(tier), level)],
   architect: (_id, level) => [numericFact('codex.fact.plans', planLimitOf, level), numericFact('codex.fact.floors', maxFloorsOf, level)],
+  taxOffice: (_id, level) => [numericFact('codex.fact.power', tier => tiersOf('taxOffice')[tier - 1]?.power ?? 0, level)],
   marina: (_id, level) => [numericFact('codex.fact.boats', tier => marinaCapacity({ tier }), level)],
   pirateCove: (_id, level) => [numericFact('codex.fact.seatCap', tier => seatCapOf({ tier }), level)],
   stands: () => [],

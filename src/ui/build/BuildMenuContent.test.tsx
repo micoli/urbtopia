@@ -109,7 +109,7 @@ describe('build menu housing regions', () => {
   it.each(['en', 'fr'] as const)('groups the Architecture styles of Housing under one collapsed group per region in %s', language => {
     prefsStore.getState().setLanguage(language);
     const home = createBuilding(1, 'home', 55, 57, 0);
-    context.state = { ...newGame({ seed: 'build-menu', now: 0 }), buildings: Array.from({ length: 600 }, (_, id) => ({ ...home, id })) };
+    context.state = { ...newGame({ seed: 'build-menu', now: 0 }), buildings: Array.from({ length: 900 }, (_, id) => ({ ...home, id })) };
     const html = renderToStaticMarkup(<BuildMenuContent />).replaceAll('&#x27;', "'");
     const housing = (html.match(/<section\b[^>]*>[\s\S]*?<\/section>/g) ?? [])[0]!;
     const groups = housing.match(/<div class="build-region"[^>]*>/g) ?? [];

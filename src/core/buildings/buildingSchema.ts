@@ -247,6 +247,16 @@ const architectBuilding = z.strictObject({
   tiers: tiersOf(homeLook, ['model', 'footprint']),
 });
 
+// A Tax office collects the Tax and the Office Urbs of the whole city; only one can be built, and each Tier draws its own power.
+const taxOfficeBuilding = z.strictObject({
+  kind: z.literal('taxOffice'),
+  ...identity,
+  ...sited,
+  ...panelled,
+  unique: z.literal(true).optional(),
+  tiers: tiersOf({ ...homeLook, power: positive }, ['model', 'footprint', 'power']),
+});
+
 // The Marina: the number of Boats each Tier moors.
 const marinaBuilding = z.strictObject({
   kind: z.literal('marina'),
@@ -300,7 +310,7 @@ const venueBuilding = z.strictObject({
 });
 
 export const buildingSchema = z
-  .discriminatedUnion('kind', [standardBuilding, sportBuilding, natureBuilding, homeBuilding, productionBuilding, farmBuilding, storageBuilding, utilityBuilding, greenBuilding, solarBuilding, batteryBuilding, backupBuilding, facilityBuilding, casinoBuilding, shopBuilding, officeBuilding, venueBuilding, planningBuilding, architectBuilding, marinaBuilding, pirateCoveBuilding, standsBuilding, seaSceneryBuilding, transitStopBuilding])
+  .discriminatedUnion('kind', [standardBuilding, sportBuilding, natureBuilding, homeBuilding, productionBuilding, farmBuilding, storageBuilding, utilityBuilding, greenBuilding, solarBuilding, batteryBuilding, backupBuilding, facilityBuilding, casinoBuilding, shopBuilding, officeBuilding, venueBuilding, planningBuilding, architectBuilding, taxOfficeBuilding, marinaBuilding, pirateCoveBuilding, standsBuilding, seaSceneryBuilding, transitStopBuilding])
   .refine(building => building.kind === 'nature' || !building.accessModes || building.requiresRoad, { message: 'accessModes needs requiresRoad', path: ['accessModes'] })
   .meta({ title: 'Building', description: 'A building of Urbtopia, one file per building id in assets/defs/buildings.' });
 

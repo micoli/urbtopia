@@ -355,6 +355,7 @@ export type BuildingId =
   | 'supermarket'
   | 'swimmingPool'
   | 'synagogue'
+  | 'taxOffice'
   | 'textileMill'
   | 'theater'
   | 'townHall'

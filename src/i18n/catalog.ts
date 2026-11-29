@@ -1788,6 +1788,8 @@ export const CATALOG = {
   "build.publicFacilities": ["Public facilities", "Équipements publics"],
   "error.buildingLimitReached": ["Build limit reached: more Citizens unlock more copies.", "Limite atteinte : plus de citoyens débloquent des exemplaires supplémentaires."],
   "error.townHallExists": ["Only one Town hall can be built.", "Un seul hôtel de ville peut être construit."],
+  "taxOffice.intro": ["The Tax office collects the Tax of the Homes and the Urbs of the Offices of the whole city. Tier {tier}.", "L'hôtel des impôts collecte les taxes des Homes et les Urbs des bureaux de toute la ville. Niveau {tier}."],
+  "error.taxOfficeExists": ["Only one Tax office can be built.", "Un seul hôtel des impôts peut être construit."],
   "error.architectOfficeExists": ["Only one Architect office can be built.", "Un seul cabinet d'architecture peut être construit."],
   "error.serviceRequired": ["This Home needs the required public services before it can be upgraded.", "Ce logement a besoin des services publics requis avant de pouvoir être amélioré."],
   "home.knowledge": ["Knowledge", "Savoir"],
