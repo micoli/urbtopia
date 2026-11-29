@@ -45,6 +45,7 @@ const SPORT_COURTS: readonly BuildingType[] = ['basketballCourt', 'foot5'];
 const SCHOOLS: readonly BuildingType[] = ['school', 'middleSchool', 'highSchool', 'university'];
 
 export function walkDestinationOf(building: Building): WalkDestination | null {
+  if (building.construction) return null;
   if (isShopType(building.type)) return 'shop';
   if (building.type === 'casino') return 'casino';
   if (building.type === 'hospital') return 'health';

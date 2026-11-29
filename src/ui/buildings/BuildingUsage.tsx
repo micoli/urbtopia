@@ -32,6 +32,7 @@ import { StadiumPanel } from './StadiumPanel';
 import { StopLineButtons } from './StopLineButtons';
 import { StopNameField } from './StopNameField';
 import { UtilityPanel } from './UtilityPanel';
+import { TradePortPanel } from './TradePortPanel';
 import {isSportType} from "../../core/leisure/sportVenues.ts";
 
 export function BuildingUsage({ building }: { building: Building }) {
@@ -58,6 +59,7 @@ export function BuildingUsage({ building }: { building: Building }) {
       {building.type === 'townHall' ? <TownHallPanel building={building} /> : null}
       {isUtilityType(building.type) ? <UtilityPanel building={building} type={building.type} /> : null}
       {building.type === 'coalPlant' ? <CoalPlantPanel building={building} /> : null}
+      {building.type === 'tradePort' ? <TradePortPanel building={building} /> : null}
     </PanelSection>
   );
 }

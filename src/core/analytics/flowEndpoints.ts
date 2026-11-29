@@ -61,7 +61,7 @@ export function flowEndpointsOf(state: GameState, layer: AnalyticsLayerId): Flow
 }
 
 // A Home, a workplace or somewhere to walk to: the buildings Citizens travel to or from.
-export const hasTrips = (building: Building): boolean => isHomeType(building.type) || workplaceTypes.includes(building.type) || walkDestinationOf(building) !== null || sellsTickets(building);
+export const hasTrips = (building: Building): boolean => !building.construction && (isHomeType(building.type) || workplaceTypes.includes(building.type) || walkDestinationOf(building) !== null || sellsTickets(building));
 
 export type FlowMode = TripMode | 'transit';
 

@@ -1,3 +1,5 @@
+import { constructionPhasesOf } from '../core/buildings/construction';
+import { CARGO_CAPACITY, cargoSize, isExportItem } from '../core/economy/tradePort';
 import { hasProductionInteriorType, interiorFixtureKindOf, interiorProfileOf, isMaterial, interiorRolesOf, isProducerRole } from '../core';
 import { FIXTURES, isRestockable, FIXTURE_IDS, PARQUETS, PIRATE_SHOW_TITLES, isCoveBoatFamily, footprintTiles, isSeaSceneryType, isStandsType, hasClub, isClubSport, FLEET_VEHICLES, TRANSIT, STAFF_ROLES, isVenueType, TICKETS, sellsTicketsType, MAX_CASINO_TIER, BOAT_FAMILIES, BUILDING_SPECS, CROP_IDS, GAME_CONFIG, GOODS, MATERIALS, MAX_ROAD_TIER, TRADE_EFFECTS, TRADE_LIMITS, TUTORIAL_STEPS, VENUE_TUTORIAL_TYPES, isVenueTutorialStep, STOP_NAME_MAX_LENGTH, bridgeFootprint, bridgeRamps, isInfrastructureBridge, isTransitStopType, isTradeLine, type GameState, type TradeEffect, type TutorialStep, isHomeType, canHaveSolarPanels, isDifficulty, FACTION_IDS, JOURNAL_TYPES, PETITION_CAUSES, SUPPORT_CAUSES, OBJECTIVE_ENTRIES, ORDINANCE_ENTRIES, POLITICS, isRepaintableType, mayCarryLegacyColor, colorVariantsOfType, maxTierOf, type BuildingType } from '../core';
 import { isDistrictOffice } from './validateDistrict';
@@ -222,6 +224,13 @@ function isColorAccepted(type: unknown, color: unknown): boolean {
   return mayCarryLegacyColor(type) && LEGACY_COLORS.includes(color as string);
 }
 
+function isConstructionProgress(type: BuildingType, value: unknown): boolean {
+  const phases = constructionPhasesOf(type);
+  if (!phases || !isRecord(value) || typeof value.phase !== 'number' || !isInt(value.phase, 0, phases.length - 1) || !isRecord(value.delivered)) return false;
+  const active = phases[value.phase]!.supplies;
+  return Object.entries(value.delivered).every(([item, quantity]) => Object.hasOwn(active, item) && isInt(quantity, 1, active[item]));
+}
+
 function isBuilding(value: unknown): boolean {
   return (
     isRecord(value) &&
@@ -231,7 +240,10 @@ function isBuilding(value: unknown): boolean {
     isInt(value.x, 0) &&
     isInt(value.y, 0) &&
     isInt(value.rotation, 0, 3) &&
-    isInt(value.slotCount, 0, 8) &&
+    isInt(value.slotCount, 0, Math.max(8, BUILDING_SPECS[value.type as BuildingType].initialSlots)) &&
+    (value.construction === undefined || (value.slotCount === 0 && value.tier === 1 && isConstructionProgress(value.type as BuildingType, value.construction) &&
+      Array.isArray(value.stacks) && value.stacks.length === 0 && Array.isArray(value.queue) && value.queue.length === 0)) &&
+    (value.tradePort === undefined || (value.type === 'tradePort' && value.construction === undefined && isTradePortData(value.tradePort))) &&
     isArrayOf(value.queue, isQueueEntry) &&
     isArrayOf(value.stacks, isStack) &&
     isInt(value.tier, 1, value.type === 'coalPlant' ? 4 : Math.max(8, maxTierOf(value.type as BuildingType))) &&
@@ -252,6 +264,12 @@ function isBuilding(value: unknown): boolean {
     (value.taxPass === undefined || (value.type === 'taxOffice' && isRecord(value.taxPass) && isNumber(value.taxPass.at) && isNonNegative(value.taxPass.amount))) &&
     (value.storedEnergy === undefined || (value.type === 'battery' && isNonNegative(value.storedEnergy) && value.storedEnergy <= 24))
   );
+}
+
+function isTradePortData(value: unknown): boolean {
+  if (!isRecord(value) || !isRecord(value.cargo) || (value.nextShipAt !== undefined && !isInt(value.nextShipAt, 0))) return false;
+  return Object.entries(value.cargo).every(([item, quantity]) => isExportItem(item) && isInt(quantity, 1, CARGO_CAPACITY))
+    && cargoSize(value.cargo) <= CARGO_CAPACITY;
 }
 
 function isFieldTile(value: unknown): boolean {

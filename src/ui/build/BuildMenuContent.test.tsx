@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isRetired } from '../../core/buildings/buildingDefinitions';
+import { constructionPhasesOf } from '../../core/buildings/construction';
 import { BUILDING_SPECS, annualEventOf, createBuilding, newGame, type GameState } from '../../core';
 import { prefsStore } from '../../i18n/prefsStore';
 import { t } from '../../i18n/t';
@@ -155,7 +156,8 @@ describe('build menu sections', () => {
     expect(sections[9]!.split(cultureHeading)).toHaveLength(2);
     for (const type of ['theater', 'concertHall', 'communityHall', 'orsayMuseum'] as const) expect(sections[9]).toContain(t(`building.${type}`));
     for (const type of (Object.keys(BUILDING_SPECS) as (keyof typeof BUILDING_SPECS)[]).filter(type => !annualEventOf(type) && !isRetired(type))) {
-      expect(html.split(`<span>${t(`building.${type}`)}</span>`)).toHaveLength(2);
+      const titleTone = constructionPhasesOf(type) ? ' data-tone="gold"' : '';
+      expect(html.split(`<span${titleTone}>${t(`building.${type}`)}</span>`)).toHaveLength(2);
       expect(html).toContain(`data-codex-id="${type}"`);
     }
     expect(html).toContain('data-codex-id="solarHome"');

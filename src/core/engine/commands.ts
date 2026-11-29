@@ -1,3 +1,4 @@
+import { constructionPhasesOf, constructionStockOf, phaseSupplies, stockKindOf } from '../buildings/construction';
 import type { AchievementSignal } from '../achievements/achievementTypes';
 import type { MatchDecision } from '../clubs/clubTypes';
 import { isBuildableAt } from '../annualEvents/annualEventItems';
@@ -18,10 +19,11 @@ import { neighbour, tileKey } from '../map/geometry';
 import { utilityCapacity, utilityDemand, type UtilityTotals } from '../buildings/city';
 import { HOME_TIERS, SHOP, TAX, SLOT_PRICES } from '../economy/economy';
 import { OFFICE, isOfficeType, officeUrbsDue } from '../economy/offices';
-import { canSell, hasCounter, isShopType, saleIntervalOf, sellsGoods, shopTierOf, slotPriceOf } from '../economy/shops';
+import { canSell, hasCounter, isShopType, saleIntervalOf, sellsGoods, sellsInParallel, shopTierOf, slotPriceOf } from '../economy/shops';
 import { newOrchardQueue } from '../economy/orchards';
 import { GOODS, isGood, isMaterial, type GoodId, type ItemId } from '../economy/items';
 import { marketQuote } from '../economy/market';
+import { handleTradePortCommand, type TradePortCommand } from '../economy/tradePortCommands';
 import { donationQuote } from '../economy/solidarity';
 import { harvestFields, layFields, plantFields, removeFields } from '../farming/fields';
 import { buySeeds, sellSeeds } from '../farming/seeds';
@@ -115,6 +117,9 @@ export type Command =
   | { readonly type: 'DemolishRoad'; readonly x: number; readonly y: number }
   | { readonly type: 'DemolishRoadPath'; readonly from: Coord; readonly to: Coord; readonly horizontalFirst?: boolean }
   | { readonly type: 'PlaceBuilding'; readonly buildingType: BuildingType; readonly x: number; readonly y: number; readonly rotation?: Rotation; readonly solar?: boolean; readonly colorVariant?: ColorVariant; readonly design?: HouseDesign }
+  | { readonly type: 'DeliverConstructionSupplies'; readonly buildingId: number; readonly phase: number; readonly item: ItemId; readonly quantity: number }
+  | TradePortCommand
+  | { readonly type: 'AbandonConstruction'; readonly buildingId: number }
   | { readonly type: 'RepaintBuilding'; readonly buildingId: number; readonly colorVariant: ColorVariant }
   | { readonly type: 'EquipHome'; readonly buildingId: number; readonly equipment: 'insulation' }
   | { readonly type: 'EquipSolarPanels'; readonly buildingId: number }
@@ -222,6 +227,8 @@ export type Command =
   | { readonly type: 'ReplayVenueTutorial'; readonly venueType: VenueTutorialType };
 
 export type ErrorKey =
+  | 'error.notConstructionSite'
+  | 'error.siteUnderConstruction'
   | 'error.replanActive'
   | 'error.replanChallenge'
   | 'error.replanNothingInZone'
@@ -287,6 +294,12 @@ export type ErrorKey =
   | 'error.noFieldHere'
   | 'error.noWaterHere'
   | 'error.needsWater'
+  | 'error.needsWaterBehind'
+  | 'error.noTradePort'
+  | 'error.exportCargoFull'
+  | 'error.exportCargoEmpty'
+  | 'error.exportCargoStock'
+  | 'error.exportShipUnavailable'
   | 'error.bridgeNeedsWater'
   | 'error.bridgeNeedsRoad'
   | 'error.bridgeNeedsInfrastructure'
@@ -401,6 +414,14 @@ export function handleCommand(state: GameState, command: Command, now: number): 
   if (!tutorialAllows(state, command)) return fail('error.tutorialLocked');
   if (state.replan && !ALLOWED_IN_REPLAN.includes(command.type)) return fail('error.replanActive');
   switch (command.type) {
+    case 'SetExportCargoQuantity':
+    case 'ClearExportCargo':
+    case 'DepartExportCargo':
+      return handleTradePortCommand(state, command, now);
+    case 'DeliverConstructionSupplies':
+      return deliverConstructionSupplies(state, command);
+    case 'AbandonConstruction':
+      return abandonConstruction(state, command.buildingId);
     case 'Signal':
       return { state, events: [] };
     case 'StartReplan':
@@ -904,13 +925,49 @@ function placeBuilding(state: GameState, type: BuildingType, x: number, y: numbe
   if (state.urbs < cost + extraCost) return fail('error.notEnoughUrbs');
   const created = { ...createBuilding(state.nextId, type, x, y, rotation), ...(design ? { design: structuredClone(design) } : {}), ...(isStandsType(type) ? { coveId: coveForStands(state, type, x, y, rotation)!.id } : {}) };
   const orchardQueue = newOrchardQueue(type, state.lastSeen);
-  const building = { ...created, ...(orchardQueue ? { queue: orchardQueue } : {}), ...(solar ? { solar: true } : {}), ...(isHomeType(type) && colorVariant ? { colorVariant } : {}), ...(type === 'battery' ? { storedEnergy: 0 } : {}) };
+  const site = constructionPhasesOf(type) ? { construction: { phase: 0, delivered: {} }, slotCount: 0, stacks: [] } : {};
+  const building = { ...created, ...site, ...(orchardQueue ? { queue: orchardQueue } : {}), ...(solar ? { solar: true } : {}), ...(isHomeType(type) && colorVariant ? { colorVariant } : {}), ...(type === 'battery' ? { storedEnergy: 0 } : {}) };
   const utilityIssue = isHomeType(type) ? utilityIssueFor(state, tierDemand(homeLevelOf(building))) : isFacilityType(type) ? utilityIssueFor(state, { power: 0, water: FACILITIES[type].water }) : null;
   if (utilityIssue) return fail(utilityIssue);
   return {
     state: withScenerySettled(type, { ...state, urbs: state.urbs - cost - extraCost, nextId: state.nextId + 1, buildings: [...state.buildings, building] }),
-    events: [{ type: 'BuildingPlaced', id: building.id }],
+    events: building.construction ? [] : [{ type: 'BuildingPlaced', id: building.id }],
   };
+}
+
+function deliverConstructionSupplies(state: GameState, command: Extract<Command, { type: 'DeliverConstructionSupplies' }>): CommandOutcome {
+  const { buildingId, item, quantity, phase } = command;
+  const building = state.buildings.find(candidate => candidate.id === buildingId);
+  const site = building?.construction;
+  if (!building || !site || site.phase !== phase) return fail('error.notConstructionSite');
+  const phases = constructionPhasesOf(building.type)!;
+  const active = phases[phase]!;
+  const delivered = site.delivered[item] ?? 0;
+  const kind = stockKindOf(item);
+  if (!kind || !Object.hasOwn(active.supplies, item) || !Number.isSafeInteger(quantity) || quantity <= 0 || delivered + quantity > active.supplies[item]!) return fail('error.invalidQuantity');
+  const available = constructionStockOf(state.storage, item);
+  if (quantity > available) return fail(kind === 'goods' ? 'error.missingGoods' : 'error.missingMaterials');
+
+  const nextDelivery = { ...site.delivered, [item]: delivered + quantity };
+  const phaseComplete = phaseSupplies(active.supplies).every(([supply, required]) => (nextDelivery[supply] ?? 0) >= required);
+  const opened = phaseComplete && phase + 1 === phases.length;
+  let next: Building = { ...building, construction: { phase, delivered: nextDelivery } };
+  if (opened) next = createBuilding(building.id, building.type, building.x, building.y, building.rotation);
+  else if (phaseComplete) next.construction = { phase: phase + 1, delivered: {} };
+  return {
+    state: {
+      ...state,
+      storage: { ...state.storage, [kind]: { ...state.storage[kind], [item]: available - quantity } },
+      buildings: state.buildings.map(candidate => candidate === building ? next : candidate),
+    },
+    events: opened ? [{ type: 'BuildingPlaced', id: building.id }] : [],
+  };
+}
+
+function abandonConstruction(state: GameState, id: number): CommandOutcome {
+  const site = state.buildings.find(building => building.id === id && building.construction);
+  if (!site) return fail('error.notConstructionSite');
+  return { state: { ...state, buildings: state.buildings.filter(building => building !== site) }, events: [] };
 }
 
 function setCoalEnabled(state: GameState, id: number, enabled: boolean): CommandOutcome {
@@ -934,6 +991,7 @@ function renameStop(state: GameState, id: number, rawName: string): CommandOutco
 function sellBuilding(state: GameState, id: number): CommandOutcome {
   const building = state.buildings.find((candidate) => candidate.id === id);
   if (!building) return fail('error.unknownBuilding');
+  if (building.construction) return fail('error.siteUnderConstruction');
   if ((isStorageType(building.type) || isProductionType(building.type)) && !canRemoveStorage(state, building.id)) return fail('error.storageInUse');
   if ((building.type === 'powerPlant' || building.type === 'waterTower') && !canLoseUtility(state, building)) return fail('error.utilityInUse');
   if (building.type === 'marina' && boatsOfMarina(state, building.id).length > 0) return fail('error.marinaInUse');
@@ -969,6 +1027,7 @@ function withoutBrokenLines(state: GameState, stopId: number, removed: boolean):
 function moveBuilding(state: GameState, id: number, x: number, y: number, requestedRotation: Rotation | undefined, now: number): CommandOutcome {
   const building = state.buildings.find((candidate) => candidate.id === id);
   if (!building) return fail('error.unknownBuilding');
+  if (building.construction) return fail('error.siteUnderConstruction');
   if (building.type === 'marina' && boatsOfMarina(state, building.id).length > 0) return fail('error.marinaInUse');
   if (isPirateCoveInUse(state, building)) return fail('error.pirateCoveInUse');
   const without: GameState = { ...state, buildings: state.buildings.filter((candidate) => candidate !== building) };
@@ -1020,6 +1079,7 @@ function collectMany(state: GameState, buildingIds: readonly number[]): CommandO
 function collect(state: GameState, buildingId: number): CommandOutcome {
   const building = state.buildings.find((candidate) => candidate.id === buildingId);
   if (!building) return fail('error.unknownBuilding');
+  if (building.construction) return fail('error.siteUnderConstruction');
   if (isShopType(building.type)) return collectShopEarnings(state, building);
   if (hasCounter(building.type)) return collectCounter(state, building);
   if (isHomeType(building.type)) return collectTax(state, building);
@@ -1076,6 +1136,7 @@ function maxSlotsOf(building: Building): number {
 function buySlot(state: GameState, buildingId: number): CommandOutcome {
   const building = state.buildings.find((candidate) => candidate.id === buildingId);
   if (!building) return fail('error.unknownBuilding');
+  if (building.construction) return fail('error.siteUnderConstruction');
   if (BUILDING_SPECS[building.type].initialSlots === 0) return fail('error.cannotProduce');
   if (building.slotCount >= maxSlotsOf(building)) return fail('error.maxSlots');
   const price = isShopType(building.type) ? slotPriceOf(building, building.slotCount + 1) : (SLOT_PRICES[building.slotCount + 1] ?? 0);
@@ -1124,6 +1185,7 @@ function collectShopEarnings(state: GameState, building: Building): CommandOutco
 function stockShop(state: GameState, buildingId: number, good: GoodId, now: number): CommandOutcome {
   const building = state.buildings.find((candidate) => candidate.id === buildingId);
   if (!building) return fail('error.unknownBuilding');
+  if (building.construction) return fail('error.siteUnderConstruction');
   if (!sellsGoods(building.type) || !Object.hasOwn(GOODS, good)) return fail('error.notAShop');
   if (!canSell(building, good)) return fail('error.notSoldHere');
   const current = stacksOf(building);
@@ -1132,7 +1194,7 @@ function stockShop(state: GameState, buildingId: number, good: GoodId, now: numb
   const available = state.storage.goods[good] ?? 0;
   if (available < SHOP.stackSize) return fail('error.missingGoods');
   const alreadySelling = current.some((stack) => stack.stock > 0);
-  const nextSaleAt = alreadySelling ? null : now + saleIntervalOf(building, good);
+  const nextSaleAt = alreadySelling && !sellsInParallel(building.type) ? null : now + saleIntervalOf(building, good);
   const stacks = current.map((stack, index) =>
     index === slotIndex ? { ...stack, good, stock: SHOP.stackSize, nextSaleAt } : stack,
   );
@@ -1150,6 +1212,7 @@ function stockShop(state: GameState, buildingId: number, good: GoodId, now: numb
 function unstockShop(state: GameState, buildingId: number, slot: number): CommandOutcome {
   const building = state.buildings.find((candidate) => candidate.id === buildingId);
   if (!building) return fail('error.unknownBuilding');
+  if (building.construction) return fail('error.siteUnderConstruction');
   if (!sellsGoods(building.type)) return fail('error.notAShop');
   const stack = building.stacks[slot];
   if (!stack || stack.good === null || stack.stock === 0) return fail('error.nothingToCollect');

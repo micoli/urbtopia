@@ -1,0 +1,54 @@
+{
+  "$schema": "../schemas/building.schema.json",
+  "kind": "standard",
+  "section": "build.water",
+  "model": "trade-port",
+  "footprint": [4, 3],
+  "cost": 2500,
+  "unlockCitizens": 1200,
+  "requiresRoad": true,
+  "name": {
+    "en": "Trade port",
+    "fr": "Port de commerce"
+  },
+  "description": {
+    "en": "Build a cargo quay, warehouses and loading cranes on the waterfront. The port needs a road in front and water behind it.",
+    "fr": "Construisez un quai de fret, des hangars et des grues de chargement. Le port doit avoir une route devant lui et de l’eau derrière."
+  },
+  "constructionPhases": [
+    {
+      "name": {
+        "en": "Quay",
+        "fr": "Quai"
+      },
+      "model": "trade-port-site",
+      "supplies": {
+        "cement": 40,
+        "bricks": 32
+      }
+    },
+    {
+      "name": {
+        "en": "Warehouses",
+        "fr": "Hangars"
+      },
+      "model": "trade-port-quay",
+      "supplies": {
+        "planks": 32,
+        "steel": 24,
+        "tiles": 24
+      }
+    },
+    {
+      "name": {
+        "en": "Loading equipment",
+        "fr": "Équipement de chargement"
+      },
+      "model": "trade-port-warehouses",
+      "supplies": {
+        "steel": 32,
+        "glass": 16
+      }
+    }
+  ]
+}

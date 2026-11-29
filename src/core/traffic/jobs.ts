@@ -21,6 +21,7 @@ export const JOBS = {
 
 // The Jobs a building offers by itself, before the Staff hired in its interior.
 function baseJobsOf(building: Building): number {
+  if (building.construction) return 0;
   if (building.type === 'casino') return JOBS.casinoPerTier * building.tier;
   if (building.type === 'farm') return JOBS.farmPerTier * building.tier;
   if (building.type === 'packhouse') return JOBS.packhousePerTier * building.tier;

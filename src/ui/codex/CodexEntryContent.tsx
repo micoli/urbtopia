@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { isCrop, totalCitizens } from '../../core';
-import { codexImageKey, isHomeCodexId, type CodexEntry, type CodexManifest } from '../../codex/catalog';
+import { codexConstructionPhasesOf, codexImageKey, isHomeCodexId, type CodexEntry, type CodexManifest } from '../../codex/catalog';
 import { levelCaptionOf } from '../../codex/levelCaption';
 import { t } from '../../i18n/t';
 import { useGame } from '../common/hooks';
 import { readHomeColor } from '../buildings/homeColor';
+import { ConstructionGallery } from './ConstructionGallery';
 import { AnnualEventFacts } from './AnnualEventFacts';
 import { BuildLimitFacts } from './BuildLimitFacts';
 import { CropFacts } from './CropFacts';
@@ -22,6 +23,7 @@ export function CodexEntryContent({ entry, manifest }: CodexEntryContentProps) {
   const [failedImages, setFailedImages] = useState<readonly number[]>([]);
   const colorVariant = isHomeCodexId(entry.id) ? readHomeColor() : undefined;
   const available = citizens >= entry.unlockCitizens;
+  const phases = codexConstructionPhasesOf(entry.id);
   return (
     <>
       <p className="codex-section-name">{t(entry.section)}</p>
@@ -36,21 +38,23 @@ export function CodexEntryContent({ entry, manifest }: CodexEntryContentProps) {
       <AnnualEventFacts id={entry.id} />
       <VenueRankFacts id={entry.id} />
       <EntryAchievements id={entry.id} />
-      <h4>{t('codex.gallery')}</h4>
-      {manifest && <div className="codex-gallery">
-        {entry.levels.map(level => (
-          <figure key={level}>
-            {failedImages.includes(level) ? <p role="alert">{t('codex.loadFailed')}</p> : <img
-              src={`${import.meta.env.BASE_URL}codex/${manifest.images[codexImageKey(entry.id, level, colorVariant)]}`}
-              width={512} height={512}
-              alt={t('codex.preview').replace('{name}', t(entry.name)).replace('{level}', String(level))}
-              onError={() => setFailedImages(levels => [...levels, level])}
-            />}
-            <figcaption>{levelCaptionOf(entry, level)}</figcaption>
-            {!isCrop(entry.id) && <LevelFacts id={entry.id} level={level} />}
-          </figure>
-        ))}
-      </div>}
+      {phases ? <ConstructionGallery id={entry.id} phases={phases} manifest={manifest} /> : <>
+        <h4>{t('codex.gallery')}</h4>
+        {manifest && <div className="codex-gallery">
+          {entry.levels.map(level => (
+            <figure key={level}>
+              {failedImages.includes(level) ? <p role="alert">{t('codex.loadFailed')}</p> : <img
+                src={`${import.meta.env.BASE_URL}codex/${manifest.images[codexImageKey(entry.id, level, colorVariant)]}`}
+                width={512} height={512}
+                alt={t('codex.preview').replace('{name}', t(entry.name)).replace('{level}', String(level))}
+                onError={() => setFailedImages(levels => [...levels, level])}
+              />}
+              <figcaption>{levelCaptionOf(entry, level)}</figcaption>
+              {!isCrop(entry.id) && <LevelFacts id={entry.id} level={level} />}
+            </figure>
+          ))}
+        </div>}
+      </>}
     </>
   );
 }

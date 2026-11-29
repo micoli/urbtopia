@@ -27,7 +27,7 @@ const split = <T>(items: readonly T[] | undefined, lifted: (item: T) => boolean)
 
 // The Buildings the zone touches, and with them what cannot stay without them: the Boats of a Marina or Pirate cove, the Stands of a Pirate cove.
 function liftedBuildingsOf(state: GameState, inside: (tile: Coord) => boolean): Set<number> {
-  const ids = new Set(state.buildings.filter((building) => footprintTiles(building).some(inside)).map((building) => building.id));
+  const ids = new Set(state.buildings.filter((building) => !building.construction && footprintTiles(building).some(inside)).map((building) => building.id));
   for (const building of state.buildings) if (building.coveId !== undefined && ids.has(building.coveId)) ids.add(building.id);
   return ids;
 }

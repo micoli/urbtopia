@@ -60,6 +60,7 @@ export function economicPower(b: Building, saving = 0): number {
 }
 
 function basePower(b: Building): number {
+  if (b.construction) return 0;
   if (b.type === 'packhouse') return interiorPowerOfBuilding(b);
   if (b.type === 'farm') return interiorPowerOfBuilding(b);
   if (isIndustryType(b.type)) return industryWeightOf(b.type) * b.tier + interiorBonusOfBuilding(b).power;

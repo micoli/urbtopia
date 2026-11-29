@@ -158,6 +158,7 @@ const ROAD_MODELS = Object.values(ROAD_PIECE_MODELS);
 export const MODEL_KEYS: readonly string[] = [
   ...new Set([
     ...Object.values(MODEL_BY_BUILDING),
+    ...BUILDING_ENTRIES.flatMap(({ constructionPhases }) => constructionPhases?.map(({ model }) => modelFileOf(model)) ?? []),
     ...[...TIER_MODELS.values()].flat(),
     ...[...SOLAR_HOME_MODELS.values()].flat(),
     ...Object.values(FACILITY_DETAILS),
@@ -200,6 +201,8 @@ export function modelOf(type: BuildingType, tier: number): string {
 }
 
 export function modelOfBuilding(building: Building): string {
+  const phase = building.construction && definitionOf(building.type).constructionPhases?.[building.construction.phase];
+  if (phase) return modelFileOf(phase.model);
   const solarModels = building.solar ? SOLAR_HOME_MODELS.get(building.type) : undefined;
   const model = solarModels && building.tier <= solarModels.length ? solarModels[building.tier - 1]! : modelOf(building.type, building.tier);
   return model;

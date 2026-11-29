@@ -62,6 +62,16 @@ _Avoid_: Shop type, Service category (that is for Public facilities)
 The original Shop, kept in the cities that have it and still buildable: it sells Goods of every Good category but costs more than a specialised Shop.
 _Avoid_: Universal shop, Retired shop
 
+**Major project**:
+A Building constructed on its final footprint through successive Construction phases. It enters service when the last phase is complete. The finished Building has a single fixed Tier and cannot be upgraded.
+
+**Construction phase**:
+A step in building a Major project. The player delivers the required quantities of Materials and Goods over one or more visits. Completing the phase changes the visible state of the site.
+
+**Export cargo**:
+Materials and Goods the Player selects from the City's stock at the Trade port for sale to an external buyer. One Export cargo can contain several different items.
+_Avoid_: Shipment, Trade offer
+
 **Build limit**:
 The number of copies of a building the player may own at once. It rises with the Citizens count, by thresholds set for each building, and its list of thresholds gives the maximum. Applies to the Farm, Livestock farm, Packhouse, Storehouse, Material depot, Vault, Grain silo, Office building, Hydro power plant and Geothermal power plant.
 _Avoid_: Quota, cap (already the Field cap)

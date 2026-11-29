@@ -1,0 +1,15 @@
+| Great project | What we would see growing | What the player would do after opening |
+|---|---|---|
+| **Trade port** | Quay → warehouses → cranes and first cargo ship | Choose an export order based on their stocks, then prepare the cargo before departure. |
+| **Great botanical greenhouse** | Foundation → metal arches → planted glass roof | Build collections from the city's crops. Each completed collection would bloom in the greenhouse and contribute to the district's biodiversity. |
+| **Exhibition hall** | Forecourt → main nave framework → fitted-out pavilions | Schedule an agricultural, industrial or craft fair, then choose which local products to exhibit based on what the city can produce. |
+| **Grand stadium** | Levelled pitch → stands → roof and lighting | Schedule matches and organize access to the venue. Attendance would depend on how many spectators can reach the stadium. |
+| **Shipyard** | Dry dock → gantries → workshops and basin | Choose a boat to build, equip it with the city's products and watch it launch. The first one could join the fishing fleet. |
+| **Grand central station** | Track beds → island platforms → arched glass canopy | Assign a local or express service to each platform. A new express could shorten trips across the city, but take a platform away from a busy local line. |
+| **River barrage** | Cofferdams → sluice gates → turbine hall and fish ladder | Set how much water passes through the turbines and how much reaches the fish ladder. During a fish migration, opening the ladder wider would cost the city some power. |
+| **Covered market** | Stone arcade → roof trusses → rows of stalls | Allocate stalls to local producers before market day. A bumper apple harvest might justify a second fruit stall if the player can spare the baker's usual spot. |
+| **City observatory** | Hilltop terrace → rotating dome → telescope and shutter | Choose a patch of sky to survey each clear night. Returning to the same patch could reveal a moving asteroid through a pair of images the player can compare. |
+| **Opera house** | Orchestra pit → balconies and stage tower → gilded auditorium | Cast a production and commission its scenery from local workshops. Keep the sets for a revival or dismantle them to make room for the next show. |
+| **Wetland reserve** | Breached embankment → reed beds and nesting islands → boardwalk and hides | Trace a visitor path through the marsh and close individual stretches during nesting season. Players could watch birds return to islands they have given enough quiet space. |
+| **Mountain cable car** | Valley station → hillside pylons → summit station and moving cabins | Fit cabins for passengers or freight. Sending supplies to the summit lodge would keep it stocked while leaving fewer seats for the queue below. |
+| **City archive** | Stone vaults → reading room → clock tower and map gallery | Save a map of the city at a milestone, then hang two editions side by side so visitors can see where the first farms gave way to streets. |

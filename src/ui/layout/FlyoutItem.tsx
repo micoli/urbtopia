@@ -6,6 +6,7 @@ import { Icon } from '../common/Icon';
 
 interface FlyoutItemProps {
   label: string;
+  labelTone?: 'gold';
   badge?: ReactNode;
   cost?: ReactNode;
   guided?: boolean;
@@ -21,13 +22,13 @@ interface FlyoutItemProps {
   disabled?: boolean;
 }
 
-export function FlyoutItem({ label, badge, cost, guided = false, onChoose, onChooseRepeat, codexId, choiceId, onInfo, preview, icon, selected, disabled }: FlyoutItemProps) {
+export function FlyoutItem({ label, labelTone, badge, cost, guided = false, onChoose, onChooseRepeat, codexId, choiceId, onInfo, preview, icon, selected, disabled }: FlyoutItemProps) {
   const choose = useSingleOrDoubleClick(onChoose, onChooseRepeat);
   const picture = icon ? `${import.meta.env.BASE_URL}assets/icons/${icon}` : preview;
   const hasRow = onInfo || picture;
   const item = (
       <button type="button" className="flyout-item" data-choice={hasRow ? undefined : choiceId} data-guided={guided && !hasRow} data-selected={selected} data-codex-label={onInfo ? codexId : undefined} disabled={onInfo ? false : disabled} onClick={onInfo ?? choose}>
-      <span>{label}</span>
+      <span data-tone={labelTone}>{label}</span>
       {badge ? <small className="flyout-badge">{badge}</small> : null}
       {cost && !(onInfo || icon || preview) ? <small className="flyout-cost">{cost}</small> : null}
     </button>

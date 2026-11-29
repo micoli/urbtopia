@@ -1,3 +1,4 @@
+import { constructionPhasesOf } from '../core/buildings/construction';
 import { BUILDING_ENTRIES, isRetired } from '../core/buildings/buildingDefinitions';
 import { BUILDING_SPECS, CROPS, CROP_IDS, ECOLOGY, ECOLOGY_UNLOCKS, isCrop, isHomeType, maxTierOf, type BuildingType, type CropId } from '../core';
 import { MESSAGES, type MessageKey } from '../i18n/messages';
@@ -99,6 +100,11 @@ export function solarBaseOf(id: string): BuildingType | null {
 
 export const isHomeCodexId = (id: string): boolean => solarBaseOf(id) !== null || isHomeType(id);
 
+export const codexConstructionPhasesOf = (id: CodexId) =>
+  Object.hasOwn(BUILDING_SPECS, id) ? constructionPhasesOf(id as BuildingType) : undefined;
+
+export const codexConstructionImageKey = (id: CodexId, phase: number): string => `${id}:construction:${phase}`;
+
 export function codexImageKey(id: CodexId, level: number, colorVariant?: ColorVariant): string {
   const key = `${id}:${level}`;
   if (!isHomeCodexId(id)) return key;
@@ -134,6 +140,10 @@ export function validateCodexManifest(manifest: CodexManifest): void {
 export function validateCodexImages(manifest: CodexManifest): void {
   if (!manifest.fingerprint || !manifest.images) throw new Error('Invalid codex manifest');
   for (const entry of CODEX_ENTRIES) {
+    for (const [phase] of (codexConstructionPhasesOf(entry.id) ?? []).entries()) {
+      const image = manifest.images[codexConstructionImageKey(entry.id, phase)];
+      if (!image || !/^[a-zA-Z0-9-]+\.png$/.test(image)) throw new Error(`Missing codex image: ${entry.id}, construction phase ${phase + 1}`);
+    }
     for (const level of entry.levels) {
       const variants = isHomeCodexId(entry.id) ? HOME_COLOR_VARIANTS : [undefined];
       for (const colorVariant of variants) {

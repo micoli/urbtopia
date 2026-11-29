@@ -4,7 +4,7 @@ import { citizensOf } from '../buildings/city';
 import { RUSH, SHOP, TAX } from './economy';
 import { isIndustryType, scalesRecipeWithYield } from './productionTypes';
 import { advanceOffice } from './offices';
-import { isShopType, saleIntervalOf } from './shops';
+import { isShopType, saleIntervalOf, sellsInParallel } from './shops';
 import type { GameEvent } from '../engine/events';
 import { GOODS } from './items';
 import { durationOf, valueOf, type ItemId } from './items';
@@ -158,9 +158,16 @@ function sellStack(stack: ShopStack, now: number, saleIntervalMs: number): SoldS
 
 const isStocked = (stack: ShopStack): boolean => stack.good !== null && stack.stock > 0;
 
-// Stacks sell one after the other: only the selling stack has a sale timer, the stocked ones wait in Slot order.
 function advanceShop(building: Building, now: number): Building {
   if (building.stacks.length === 0) return building;
+  if (sellsInParallel(building.type)) {
+    const stacks = building.stacks.map(stack => {
+      if (stack.nextSaleAt === null || stack.nextSaleAt > now) return stack;
+      return sellStack(stack, now, saleIntervalOf(building, stack.good)).stack;
+    });
+    return stacks.every((stack, index) => stack === building.stacks[index]) ? building : { ...building, stacks };
+  }
+  // A shared counter sells one stack at a time, in Slot order.
   const selling = building.stacks.findIndex((stack) => isStocked(stack) && stack.nextSaleAt !== null);
   let stacks = building.stacks.map((stack, index) => (index !== selling && stack.nextSaleAt !== null && isStocked(stack) ? { ...stack, nextSaleAt: null } : stack));
   let startAt: number | null = null;

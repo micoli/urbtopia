@@ -131,6 +131,55 @@
         "annualEvent": {
           "type": "string",
           "pattern": "\\S"
+        },
+        "constructionPhases": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "fr": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "en",
+                  "fr"
+                ],
+                "additionalProperties": false
+              },
+              "model": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "supplies": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "required": [
+              "name",
+              "model",
+              "supplies"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -3432,9 +3481,62 @@
             "all"
           ]
         },
+        "constructionPhases": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "fr": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "en",
+                  "fr"
+                ],
+                "additionalProperties": false
+              },
+              "model": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "supplies": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "required": [
+              "name",
+              "model",
+              "supplies"
+            ],
+            "additionalProperties": false
+          }
+        },
         "slotPriceFactor": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "parallelSales": {
+          "type": "boolean",
+          "const": true
         },
         "tiers": {
           "minItems": 1,

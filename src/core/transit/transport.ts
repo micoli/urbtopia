@@ -193,8 +193,8 @@ function calculateNetwork(state: GameState, now: number, speedFactors?: SpeedFac
   const energy = energyStats(state, now);
   const services = transitServices(state, now, energy.transitRatio, speedFactors);
   const homes = state.buildings.filter(b => isHomeType(b.type)).sort((a, b) => a.id - b.id);
-  const workplaces = state.buildings.filter(b => workplaceTypes.includes(b.type));
-  const activities = state.buildings.filter(b => isIndustryType(b.type) || isShopType(b.type) || (workplaceTypes.includes(b.type) && hasBrtOnlyAccess(state, b)));
+  const workplaces = state.buildings.filter(b => !b.construction && workplaceTypes.includes(b.type));
+  const activities = state.buildings.filter(b => !b.construction && (isIndustryType(b.type) || isShopType(b.type) || (workplaceTypes.includes(b.type) && hasBrtOnlyAccess(state, b))));
   const stops = new Map(state.buildings.filter(b => isTransitStopType(b.type)).map(b => [b.id, b]));
   const { homeOptions, homeCitizens, covered, coveredActivities, coveredWorkplaces } = networkStructureOf(services, homes, workplaces, activities, stops);
   return { services, homeOptions, homeCitizens, covered, coveredActivities, coveredWorkplaces,

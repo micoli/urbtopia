@@ -20,6 +20,7 @@ export function stashedBuildings(state: GameState): readonly Building[] {
 export function liftBuilding(state: GameState, id: number): StashOutcome {
   const building = state.buildings.find((candidate) => candidate.id === id);
   if (!building) return { key: 'error.unknownBuilding' };
+  if (building.construction) return { key: 'error.siteUnderConstruction' };
   return {
     state: withStash({ ...state, buildings: state.buildings.filter((candidate) => candidate !== building) }, { buildings: [...stashedBuildings(state), building] }),
   };
