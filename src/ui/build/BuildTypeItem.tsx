@@ -33,6 +33,7 @@ export function BuildTypeItem({ type, homeColor, preview }: BuildTypeItemProps) 
     <>
     <FlyoutItem
       label={t(`building.${type}`)}
+      labelTone={phases ? 'gold' : undefined}
       badge={badgeOf(state, type)}
       disabled={buildLimitReached(state, type)}
       cost={<UrbsAmount value={nextCopyCost(state, type)} />}

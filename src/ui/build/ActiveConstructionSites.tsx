@@ -20,7 +20,7 @@ export function ActiveConstructionSites() {
       <h4 className="build-category">{t('construction.sites')}</h4>
       {sites.map(site => {
         const phase = constructionPhasesOf(site.type)?.[site.construction!.phase];
-        return <FlyoutItem key={site.id} label={t(`building.${site.type}`)} badge={phase?.name[language]} onChoose={() => {
+        return <FlyoutItem key={site.id} label={t(`building.${site.type}`)} labelTone="gold" badge={phase?.name[language]} onChoose={() => {
           cancelTool();
           openFlyout('build');
           select(site.id);
