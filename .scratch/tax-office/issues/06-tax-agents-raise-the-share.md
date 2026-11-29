@@ -6,7 +6,7 @@ Blocked by: 02, 05
 
 ## What to build
 
-The Tax agent Staff role and the share it gives: the pass of ticket 2 takes `20 % + 10 % per Tax agent at a Linked Desk`, 100 % at most.
+The Tax agent Staff role and the share it gives: the pass of ticket 2 takes `5 % + 2.5 % per Tax agent at a Linked Desk`, 100 % at most.
 
 ## Acceptance criteria
 

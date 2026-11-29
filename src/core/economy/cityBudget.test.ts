@@ -43,8 +43,8 @@ describe('city budget with a Tax office', () => {
   it('counts the Tax the Tax office takes by itself, once the stock has settled', () => {
     const budget = budgetOf(city([home, office], true));
     expect(budget.automatic).not.toBeNull();
-    expect(budget.automatic!.share).toBeCloseTo(0.2);
-    expect(budget.automatic!.perDay).toBeCloseTo(budget.revenues.tax * Math.min(1, TAX.capHours * 0.2) + budget.revenues.offices);
+    expect(budget.automatic!.share).toBeCloseTo(0.05);
+    expect(budget.automatic!.perDay).toBeCloseTo(budget.revenues.tax * Math.min(1, TAX.capHours * 0.05) + budget.revenues.offices);
   });
 
   it('counts nothing while the Tax office has no power', () => {

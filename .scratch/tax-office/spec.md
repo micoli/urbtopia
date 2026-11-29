@@ -11,7 +11,7 @@ A player away for hours returns to an empty account although the 24 h budget is 
 ## Confirmed scope
 
 - One Tax office per city, unlocked at 800 Citizens, 2 500 Urbs, 5 Tiers bought with Urbs.
-- Once per game hour it takes a share of the stock of every Home and Office: 20 % with no Tax agent, +10 % per Tax agent whose Desk is Linked, 100 % at most. The rest stays under the 8 h cap and is collected by hand.
+- Once per game hour it takes a share of the stock of every Home and Office: 5 % with no Tax agent, +2.5 % per Tax agent whose Desk is Linked, 100 % at most. The rest stays under the 8 h cap and is collected by hand.
 - Replayed hour by hour during an absence, up to the offline cap; none during a Replan or in forfeited time.
 - No power, no pass. No Urbs, the Tax agents stop counting; the building never closes.
 - Administrative interior: Intake desk → Arrival tubes → Desk → Return tubes → Archive, Drive from Motor, Gear and Shaft, wear and Technician as in the Packhouse interior. Files are a picture.

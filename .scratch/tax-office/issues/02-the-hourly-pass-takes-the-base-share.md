@@ -6,7 +6,7 @@ Blocked by: 01
 
 ## What to build
 
-The pass itself, in the core: at each game-hour boundary, a powered Tax office takes a share of the stock (`taxCitizenMs`) of every Home and Office and credits the Urbs to the balance. The share is the base 20 %, a datum. Agents come in ticket 6.
+The pass itself, in the core: at each game-hour boundary, a powered Tax office takes a share of the stock (`taxCitizenMs`) of every Home and Office and credits the Urbs to the balance. The share is the base 5 %, a datum. Agents come in ticket 6.
 
 ## Acceptance criteria
 

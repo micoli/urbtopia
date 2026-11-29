@@ -30,7 +30,7 @@ describe('NextCollection', () => {
     expect(html).toContain('Last collection');
     expect(html).toContain('1234');
     expect(html).toContain('Share collected');
-    expect(html).toContain('20 %');
+    expect(html).toContain('5 %');
   });
 
   it('shows no last pass before the first one', () => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { advance, createBuilding, newGame, type Building, type FixtureId, type GameState, type Rotation, type VenueFixture } from '../index';
+import { TAX } from './economy';
 import { TAX_OFFICE, nextTaxPassAt, taxCollectionShare, workingTaxAgents } from './taxOffice';
 
 const HOUR = 3_600_000;
@@ -124,3 +125,13 @@ describe('the Tax agents of a Tax office', () => {
     expect(run(withAgent).urbs - withAgent.state.urbs).toBeGreaterThan(run(without).urbs - without.state.urbs);
   });
 });
+
+describe('what the shares come to over time', () => {
+  it('collects part of the flow with no Tax agent and the whole flow with three', () => {
+    const yieldOf = (agents: number) => Math.min(1, TAX.capHours * (TAX_OFFICE.baseShare + TAX_OFFICE.agentShare * agents));
+    expect(yieldOf(0)).toBeLessThan(0.5);
+    expect(yieldOf(1)).toBeGreaterThan(yieldOf(0));
+    expect(yieldOf(3)).toBe(1);
+  });
+});
+

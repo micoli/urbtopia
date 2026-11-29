@@ -26,7 +26,7 @@ describe('the Advisor and the Tax office', () => {
   it('describes the Tax office, its share and its Tax agents', () => {
     const state = { ...newGame({ seed: 'advisor-tax', now: 0 }), buildings: [fullHome(), createBuilding(2, 'taxOffice', 60, 57, 0)], adaptationUntil: 1_000 * HOUR };
     const text = textOf(state);
-    expect(text).toContain('Tax office: Tier 1, collects 20%');
+    expect(text).toContain('Tax office: Tier 1, collects 5%');
     expect(text).not.toContain('Homes are full');
   });
 
