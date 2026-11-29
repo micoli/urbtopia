@@ -449,7 +449,7 @@ The interior of a Public facility (a School, a Library, a Hospital), opened from
 _Avoid_: Venue, floor, Home interior (only a Comfort)
 
 **Interior family**:
-The class of rules an interior follows: Production, Service or Home. A Venue is not one: it has its own Fixtures and its own rules. A building has exactly one Interior family, set in its Interior profile, never deduced from its type in code.
+The class of rules an interior follows: Production, Service, Administrative or Home. A Venue is not one: it has its own Fixtures and its own rules. A building has exactly one Interior family, set in its Interior profile, never deduced from its type in code.
 _Avoid_: Interior kind (that is the kind of Fixtures a building takes), category
 
 **Interior profile**:
@@ -538,6 +538,42 @@ _Avoid_: Town planning (the Architect office is a different building)
 **Architect office**:
 A building with Tiers that opens the studio from its side panel, where the player draws House plans. Only one can be built. Its Tier unlocks the studio's assets and the number of House plans the city can save; the Citizens threshold only unlocks the building itself.
 _Avoid_: Planning office (opens the District plan), Architecture firm
+
+**Tax office**:
+A building with Tiers that collects the Tax of the Homes and the Urbs of the Office buildings for the whole city, with no reach, once an hour of game time, including during an absence. Only one can be built. Its Citizens threshold unlocks the building itself; its Tiers are bought with Urbs. Without Tax agents it collects only a small share of what the Homes and Offices hold; the Tax agents it employs make it efficient. A city without a Tax office collects by hand, as before; collecting by hand stays possible with one and takes what the Tax office has left, which the Tax bubbles of the Homes and Offices keep showing. It does not collect Takings or Grants. It stops with no power. It has an Administrative interior. Labelled "Hôtel des impôts" in French.
+_Avoid_: Tax collector, Treasury, Revenue office
+
+**Administrative interior**:
+The interior of a Tax office, opened from its side panel in the same Management view as a Venue: a room of offices where the player places Fixtures and hires Tax agents. It is neither a Venue nor a Production interior or a Service interior: it earns no Takings and has no Visitors, Rank or events. It is an Interior family of its own, built on the Line and the Link of the Packhouse interior, where pneumatic tubes carry Files from an Intake desk to Desks, then from the Desks to an Archive.
+_Avoid_: Tax floor, Venue, back office
+
+**Tax agent**:
+A worker of an Administrative interior, hired like a Technician and assigned by hand to one Desk. While his Desk is on a Linked Line he raises the share of the Tax and Office Urbs the Tax office collects each hour. An unassigned Tax agent, or one whose Desk is not Linked, is paid all the same. His wages stay out of the city budget, like those of the Staff of every interior.
+_Avoid_: Tax collector, inspector, clerk
+
+**Desk**:
+The Machine of an Administrative interior where a Tax agent works. It takes Files in from Arrival tubes and gives them out on Return tubes: it is the only bridge between the two networks, and it needs Drive. A Tax agent counts only while his Desk is Linked: reached by an Intake desk through Arrival tubes, and reaching an Archive through Return tubes. Several Desks work in parallel; a Desk never passes its Files to another Desk.
+_Avoid_: Office (a workplace building), counter
+
+**Intake desk**:
+The Machine at the start of an Administrative interior's Arrival tubes, against the back wall, that needs Drive and puts Files on them. One serves every Desk of the room.
+_Avoid_: Reception, entry
+
+**Arrival tube**:
+A Fixture of an Administrative interior that carries Files to be handled one way, from an Intake desk to Desks: straight, in an elbow, in a T that merges or splits, or in a cross. It never joins a Return tube. Files shown in it are a picture, never counted.
+_Avoid_: Conveyor (Packhouse), pipe
+
+**Return tube**:
+A Fixture of an Administrative interior that carries handled Files one way, from Desks to an Archive, in the same shapes as an Arrival tube. It never joins an Arrival tube. Like the Fixtures of a Packhouse interior it wears, and a worn one unlinks everything downstream until a Technician repairs it.
+_Avoid_: Conveyor (Packhouse), pipe
+
+**Archive**:
+The Exit of an Administrative interior: where the Return tubes end. A Desk that reaches none is not Linked.
+_Avoid_: Exit (Packhouse), cabinet
+
+**Next collection**:
+The time left before the Tax office's next hourly pass, shown on its side panel and in its Administrative interior.
+_Avoid_: Countdown, timer
 
 **House plan**:
 A house designed by the player in the studio of an Architect office: walls, doors, windows, floors, balconies and roofs, in its own wall and roof colors. A saved House plan is built as a Home that looks like the Homes of the game and keeps the colors set in the plan; it cannot be repainted. Its Citizens and Demand follow the number of its habitable cells, not a Tier.
@@ -945,7 +981,7 @@ The purchase, with Urbs, that immediately completes the production running in a 
 _Avoid_: Skip, Boost, Speed-up, Instant build
 
 **Tax**:
-Urbs produced over time by the citizens of a Home, collected by hand.
+Urbs produced over time by the citizens of a Home, collected by hand, or by itself once the city has a Tax office.
 _Avoid_: Rent, income
 
 **Parcel**:
