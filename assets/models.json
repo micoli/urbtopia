@@ -19032,6 +19032,51 @@
       }
     }
   },
+  "buildings-tax-office-3x3-t1": {
+    "file": "buildings/tax-office-3x3-t1",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ]
+  },
+  "buildings-tax-office-3x3-t2": {
+    "file": "buildings/tax-office-3x3-t2",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ]
+  },
+  "buildings-tax-office-3x3-t3": {
+    "file": "buildings/tax-office-3x3-t3",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ]
+  },
+  "buildings-tax-office-3x3-t4": {
+    "file": "buildings/tax-office-3x3-t4",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ]
+  },
+  "buildings-tax-office-3x3-t5": {
+    "file": "buildings/tax-office-3x3-t5",
+    "source": "managed",
+    "license": "Own work",
+    "footprint": [
+      3,
+      3
+    ]
+  },
   "buildings-textile-mill-2x2-t1-tone-a": {
     "file": "buildings/textile-mill-2x2-t1-tone-a",
     "source": "managed",

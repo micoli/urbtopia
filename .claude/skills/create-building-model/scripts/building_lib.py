@@ -47,7 +47,7 @@ FLOOR_HEIGHT = {"house": 0.30, "apartment": 0.28, "office": 0.32}
 FLOOR_RANGE = {"house": (1, 3), "apartment": (3, 12), "office": (4, 20)}
 ROOF_STYLES = ("flat", "gable_half", "gable_third", "hip", "mansard", "shed", "gable_cross", "sawtooth")
 FEATURES = ("sign", "chimney", "antenna", "awning", "balcony", "skylight", "monumental_door",
-            "vent", "solar_panels", "bushes", "clock_tower", "flagpole", "smokestack", "roller_door", "storefront", "penthouse", "portico", "red_cross", "door_hood", "penthouse_terrace", "stair_head", "round_dormer", "round_window", "roof_lantern", "striped_awning", "stall", "material_yard", "marquee", "wall_tools", "bush_at", "industrial_door", "hazard_band", "hardware_display", "roof_reel", "curved_marquee", "pilasters", "crystals", "red_carpet", "roof_tank", "roof_pipes", "loading_dock", "crate_stacks", "side_conveyor", "bulb_row", "stone_accents", "roof_vents", "roof_coin", "poster", "roof_die", "roof_card", "door_at", "colonnade", "dome", "raised_center", "barrel_wings", "cypresses", "pergola")
+            "vent", "solar_panels", "bushes", "clock_tower", "flagpole", "smokestack", "roller_door", "storefront", "penthouse", "portico", "red_cross", "door_hood", "penthouse_terrace", "stair_head", "round_dormer", "round_window", "roof_lantern", "striped_awning", "stall", "material_yard", "marquee", "wall_tools", "bush_at", "industrial_door", "hazard_band", "hardware_display", "roof_reel", "curved_marquee", "pilasters", "crystals", "red_carpet", "roof_tank", "roof_pipes", "loading_dock", "crate_stacks", "side_conveyor", "bulb_row", "stone_accents", "roof_vents", "roof_coin", "poster", "roof_die", "roof_card", "door_at", "colonnade", "roof_tubes", "dome", "raised_center", "barrel_wings", "cypresses", "pergola")
 FRONT_FEATURES = ("sign", "awning", "monumental_door", "bushes", "door_hood", "round_window")
 FACES = ("front", "back", "left", "right")
 
@@ -1688,6 +1688,33 @@ def add_roof_pipes(spec, parts, y=-0.1, z_lift=0.1):
         parts.append(lpm.prism(f"roof_duct_elbow_{index}", 8, 0.04, 0.12, at=(x, y, base + z_lift + 0.03), color=trim))
 
 
+def add_roof_tubes(spec, parts, count=1, x=0.85, step=0.1, length=1.8):
+    """Brass pneumatic tubes on short supports along a flat roof, from front to back, side by side: `count` of them, each with a collar at both ends and an elbow
+    that rises at the back."""
+    if spec["roof"] != "flat":
+        raise ValueError("roof_tubes needs a flat roof")
+    cfg = spec["cfg"]
+    brass, copper, dark = PALETTE_NAMES.index("sun"), PALETTE_NAMES.index("tangerine"), PALETTE_NAMES.index(cfg["ink"])
+    base = roof_surface(spec) - 0.005
+    lift, radius = 0.07, 0.03
+    for index in range(count):
+        px = x + index * step
+        z = base + lift + radius
+        pipe = lpm.prism(f"roof_tube_{index}", 8, radius, length, at=(0, 0, 0), color=brass)
+        lpm.rotate(pipe, -90, axis="X")
+        lpm.move(pipe, px, -length / 2, z)
+        parts.append(pipe)
+        for end, y in enumerate((-length / 2, length / 2 - 0.03)):
+            collar = lpm.prism(f"roof_tube_{index}_collar_{end}", 8, radius + 0.008, 0.03, at=(0, 0, 0), color=copper)
+            lpm.rotate(collar, -90, axis="X")
+            lpm.move(collar, px, y, z)
+            parts.append(collar)
+        for end, y in enumerate((-length * 0.35, 0.0, length * 0.35)):
+            parts.append(lpm.box(f"roof_tube_{index}_support_{end}", (0.03, 0.04, lift), at=(px, y, base), color=dark))
+        parts.append(lpm.prism(f"roof_tube_{index}_riser", 8, radius, 0.13, at=(px, length / 2 - 0.03 - radius, z), color=brass))
+        parts.append(lpm.prism(f"roof_tube_{index}_cap", 8, radius + 0.008, 0.025, at=(px, length / 2 - 0.03 - radius, z + 0.13), color=copper))
+
+
 def add_loading_dock(spec, parts, along=0.0, width=0.7):
     """A raised dock platform with a ramp and bumpers in front of a wide loading door."""
     trim, dark, sun = color_index(spec, "trim"), PALETTE_NAMES.index(spec["cfg"]["ink"]), PALETTE_NAMES.index("sun")
@@ -1880,6 +1907,8 @@ def add_feature(spec, parts, feature):
         add_roof_tank(spec, parts, feature.get("x", -0.4), feature.get("y", 0.3), feature.get("radius", 0.17), feature.get("height", 0.3))
     elif kind == "roof_pipes":
         add_roof_pipes(spec, parts, feature.get("y", -0.1), feature.get("lift", 0.1))
+    elif kind == "roof_tubes":
+        add_roof_tubes(spec, parts, feature.get("count", 1), feature.get("x", 0.85), feature.get("step", 0.1), feature.get("length", 1.8))
     elif kind == "loading_dock":
         add_loading_dock(spec, parts, feature.get("along", 0.0), feature.get("width", 0.7))
     elif kind == "curved_marquee":
