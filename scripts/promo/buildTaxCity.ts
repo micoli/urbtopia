@@ -35,7 +35,8 @@ const result = await page.evaluate(async (baseText) => {
   const office = get().state.buildings.find((building) => building.type === 'taxOffice')!;
   get().send({ type: 'UpgradeBuilding', buildingId: office.id } as never);
   if (get().lastError) throw new Error(`upgrade: ${JSON.stringify(get().lastError)}`);
-  const core = await import(/* @vite-ignore */ '/src/core/index.ts') as typeof import('../../src/core/index.ts');
+  const coreModule = '/src/core/index.ts';
+  const core = await import(/* @vite-ignore */ coreModule) as typeof import('../../src/core/index.ts');
   // The city is short of power: Power plants on free spots until nothing is unmet.
   for (let plants = 0; plants < 40 && core.energyStats(get().state).unmet > 0; plants++) {
     let done = false;

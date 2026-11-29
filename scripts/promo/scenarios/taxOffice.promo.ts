@@ -52,7 +52,8 @@ export default scenario('taxOffice', (language: Language) => {
       const floating = async (key: string) => stage.page.locator('.building-floating-bar').getByRole('button', { name: await stage.label(key) });
       const urbsOf = () => stage.page.evaluate(() => window.__gameStore!.getState().state.urbs);
       const shareOf = () => stage.page.evaluate(async () => {
-        const core = await import(/* @vite-ignore */ '/src/core/index.ts') as typeof import('../../src/core/index.ts');
+        const coreModule = '/src/core/index.ts';
+        const core = await import(/* @vite-ignore */ coreModule) as typeof import('../../../src/core/index.ts');
         const state = window.__gameStore!.getState().state;
         return core.taxCollectionShare(state, state.buildings.find((building) => building.type === 'taxOffice')!);
       });
