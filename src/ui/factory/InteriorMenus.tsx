@@ -1,5 +1,5 @@
 import { useStore } from 'zustand';
-import { hasProductionInterior, hasServiceInterior, type Building } from '../../core';
+import { hasAdministrativeInterior, hasProductionInterior, hasServiceInterior, type Building } from '../../core';
 import { t } from '../../i18n/t';
 import { openBuildingCodexLazily } from '../codex/openCodexLazily';
 import { venueStore } from '../../store/venueStore';
@@ -11,6 +11,7 @@ import { VenueSidePanel } from '../venue/VenueSidePanel';
 import { BreakerSwitch } from './BreakerSwitch';
 import { InteriorStats } from './InteriorStats';
 import { ServiceStats } from './ServiceStats';
+import { TaxOfficeStats } from '../taxOffice/TaxOfficeStats';
 
 interface InteriorMenusProps {
   factory: Building;
@@ -31,7 +32,7 @@ export function InteriorMenus({ factory }: InteriorMenusProps) {
   return (
     <>
       <VenuePlacementHint />
-      <Dock actions={actions} header={hasServiceInterior(factory) ? <ServiceStats building={factory} /> : <InteriorStats factory={factory} />} bottomId="back">
+      <Dock actions={actions} header={hasServiceInterior(factory) ? <ServiceStats building={factory} /> : hasAdministrativeInterior(factory) ? <TaxOfficeStats building={factory} /> : <InteriorStats factory={factory} />} bottomId="back">
         {hasProductionInterior(factory) ? <BreakerSwitch building={factory} /> : null}
       </Dock>
       <VenueFlyout venue={factory} />

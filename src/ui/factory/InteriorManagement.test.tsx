@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createBuilding, type Building } from '../../core';
 import { InteriorManagement } from './InteriorManagement';
 
-vi.mock('../../store/gameStore', () => ({ gameStore: { getState: () => ({ send: () => {} }) } }));
+vi.mock('../../store/gameStore', () => ({ gameStore: { getState: () => ({ send: () => {} }), subscribe: () => () => {} } }));
 
 const bakery = (conditions: number[]): Building => ({
   ...createBuilding(1, 'bakery', 55, 50, 0),

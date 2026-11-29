@@ -323,6 +323,7 @@ export type ErrorKey =
   | 'error.seedStockFull'
   | 'error.townHallExists'
   | 'error.architectOfficeExists'
+  | 'error.taxOfficeExists'
   | 'error.serviceRequired'
   | 'error.notEnoughUrbs'
   | 'error.lastAccessOfBuilding'

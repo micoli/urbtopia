@@ -9,7 +9,7 @@ import type { CommandError, CommandOutcome } from '../engine/commands';
 import type { Building, FixtureId, InteriorData, GameState, Rotation, VenueFixture, VenueType } from '../engine/state';
 import type { FixtureVenue } from '../venues/fixtures';
 import { isHomeType } from '../buildings/buildingDefinitions';
-import { PRODUCTION_INTERIOR_KINDS, SERVICE_INTERIOR_KINDS } from '../venues/venueVocabulary';
+import { ADMINISTRATIVE_INTERIOR_KINDS, PRODUCTION_INTERIOR_KINDS, SERVICE_INTERIOR_KINDS } from '../venues/venueVocabulary';
 import { isInteriorUnlocked } from '../interiors/interiorUnlock';
 import { interiorProfileOf } from '../interiors/interiorProfile';
 import { interiorFixtureKindOf } from '../interiors/interiorStaff';
@@ -44,14 +44,20 @@ export const hasLineInterior = (building: Building): boolean => interiorProfileO
 export const hasEngineRoom = (building: Building): boolean => interiorProfileOf(building.type)?.bonusModel === 'engineRoom';
 
 // A School, a Library or a Hospital: the interiors that raise the quality of a service.
+// A Tax office: the interior of the Administrative family, where tubes carry Files from a Mail room to Desks and then to an Archive.
+export const hasAdministrativeInterior = (building: Building): boolean => interiorProfileOf(building.type)?.family === 'administrative';
+
+// The interiors whose floor runs on the engine of the Factory interior: Fixtures with ports, Links, wear and a Technician. A Production interior and an Administrative interior.
+export const hasFloorEngine = (building: Building): boolean => hasProductionInterior(building) || hasAdministrativeInterior(building);
+
 export const hasServiceInterior = (building: Building): boolean => interiorProfileOf(building.type)?.family === 'service';
 
 export const isInteriorBuilding = (building: Building): boolean => interiorProfileOf(building.type) !== undefined;
 
 // What a floor building offers in its build menu: its kind of Fixtures.
-export const interiorKindOf = (building: Building): (typeof PRODUCTION_INTERIOR_KINDS)[number] | (typeof SERVICE_INTERIOR_KINDS)[number] | 'home' => {
+export const interiorKindOf = (building: Building): (typeof PRODUCTION_INTERIOR_KINDS)[number] | (typeof SERVICE_INTERIOR_KINDS)[number] | (typeof ADMINISTRATIVE_INTERIOR_KINDS)[number] | 'home' => {
   const family = interiorProfileOf(building.type)?.family;
-  if (family === 'production' || family === 'service') return interiorFixtureKindOf(building.type) as (typeof PRODUCTION_INTERIOR_KINDS)[number] | (typeof SERVICE_INTERIOR_KINDS)[number];
+  if (family === 'production' || family === 'service' || family === 'administrative') return interiorFixtureKindOf(building.type) as (typeof PRODUCTION_INTERIOR_KINDS)[number] | (typeof SERVICE_INTERIOR_KINDS)[number] | (typeof ADMINISTRATIVE_INTERIOR_KINDS)[number];
   return 'home';
 };
 
@@ -60,7 +66,7 @@ export const fixtureVenueOf = (building: Building): FixtureVenue => (isInteriorB
 
 export const interiorSizeOf = (building: Building): number => interiorProfileOf(building.type)?.gridSize(building.tier) ?? homeGridSizeOf(building.tier);
 
-const refundOf = (host: Building, type: FixtureId): number => (hasProductionInterior(host) || hasServiceInterior(host) ? fixtureRefund(type) : homeFixtureRefund(type));
+const refundOf = (host: Building, type: FixtureId): number => (hasFloorEngine(host) || hasServiceInterior(host) ? fixtureRefund(type) : homeFixtureRefund(type));
 
 const startsALine = (type: FixtureId): boolean => FIXTURES[type].role === 'machine' && lineOutSidesOf(FIXTURES[type]).length > 0 && lineInSidesOf(FIXTURES[type]).length === 0;
 
@@ -69,7 +75,7 @@ const startsALine = (type: FixtureId): boolean => FIXTURES[type].role === 'machi
 // An Exit of the Packhouse or of the Recycling plant stands against a wall; the Exit of the other Line interiors, a Counter, stands anywhere.
 export const fixtureWallOf = (type: FixtureId): 'back' | 'exterior' | 'wall' | undefined => {
   if (startsALine(type) || FIXTURES[type].wallPort === true) return 'back';
-  if (FIXTURES[type].role === 'exit' && (FIXTURES[type].venue === 'packhouse' || FIXTURES[type].venue === 'recyclingPlant')) return 'exterior';
+  if (FIXTURES[type].role === 'exit' && (FIXTURES[type].venue === 'packhouse' || FIXTURES[type].venue === 'recyclingPlant' || FIXTURES[type].venue === 'taxOffice')) return 'exterior';
   return hangsOnWall(type) ? 'wall' : undefined;
 };
 
@@ -177,7 +183,7 @@ export const setInteriorParquet = (state: GameState, buildingId: number, parquet
 // The breaker cuts all the power of a Production interior or a Venue: it draws none and runs nothing until it is switched back on.
 export function setInteriorBreaker(state: GameState, buildingId: number, off: boolean): CommandOutcome {
   const building = state.buildings.find(candidate => candidate.id === buildingId);
-  if (!building || !(hasProductionInterior(building) || isVenueType(building.type))) return { key: 'error.unknownBuilding' };
+  if (!building || !(hasFloorEngine(building) || isVenueType(building.type))) return { key: 'error.unknownBuilding' };
   const switched: Building = off ? { ...building, breakerOff: true } : { ...building, breakerOff: undefined };
   if (!off) delete switched.breakerOff;
   return { state: { ...state, buildings: state.buildings.map(candidate => (candidate === building ? switched : candidate)) }, events: [] };

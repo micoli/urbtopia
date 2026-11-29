@@ -32,7 +32,7 @@ export async function recordScene(scene: Scene, { baseUrl, root, directory, hash
   const browser = await chromium.launch({ headless: false, args: ['--force-device-scale-factor=1'] });
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, ...(fast ? {} : { recordVideo: { dir: directory, size: viewport } }) });
   const language = scene.options.language ?? 'en';
-  const prefs = { language, layout: 'C', pedestrianModel: 'avatar', ...(scene.options.hideTaxBadges ? { showTaxBadges: false } : {}) };
+  const prefs = { language, layout: 'C', pedestrianModel: 'avatar', ...(scene.options.hideTaxBadges ? { showTaxBadges: false } : {}), ...(scene.options.pedestrianDensity ? { pedestrianDensity: scene.options.pedestrianDensity } : {}) };
   await context.addInitScript((value) => localStorage.setItem('urbtopia-prefs', JSON.stringify(value)), prefs);
   // Features that ship switched off, switched on for the scene (`flags: ['clubs']`).
   const flags = Object.fromEntries((scene.options.flags ?? []).map((flag) => [flag, true]));

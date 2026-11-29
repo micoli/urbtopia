@@ -38,7 +38,7 @@ const LINE_MODELS: readonly (InteriorBonusModel | undefined)[] = ['packhouse', '
 const profileOf = (family: InteriorFamily, numbers: ProfileNumbers, bonusModel?: InteriorBonusModel): InteriorProfile => ({
   family,
   bonusModel,
-  line: LINE_MODELS.includes(bonusModel),
+  line: LINE_MODELS.includes(bonusModel) || family === 'administrative',
   gridSize: tier => valueByTier(numbers.gridSizes, tier),
   caps: tier => ({
     speed: valueByTier(numbers.speedCaps ?? [], tier),
@@ -64,3 +64,6 @@ export const interiorProfileOf = (type: BuildingType): InteriorProfile | undefin
 
 // A building with a Production interior, whatever kind of Fixtures it takes.
 export const hasProductionInteriorType = (type: string): boolean => interiorProfileOf(type as BuildingType)?.family === 'production';
+
+// A Production interior or an Administrative one: the floors that run on the engine of the Factory interior.
+export const hasFloorEngineType = (type: string): boolean => hasProductionInteriorType(type) || interiorProfileOf(type as BuildingType)?.family === 'administrative';

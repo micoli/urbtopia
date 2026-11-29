@@ -32,6 +32,7 @@ import { isIndustryType } from '../economy/productionTypes';
 import { knowledgeEffect } from '../services/knowledge';
 import { newJournalEntries } from '../politics/journal';
 import { advancePolitics, forfeitPoliticsDays, withPolitics } from '../politics/politics';
+import { withTaxPass } from '../economy/taxOffice';
 
 export interface AdvanceResult {
   state: GameState;
@@ -163,8 +164,15 @@ function replay(state: GameState, until: number): AdvanceResult {
       ...(current.solidarityMs === undefined ? {} : { solidarityMs: Math.max(0, current.solidarityMs - elapsed) }),
       buildings: withVenues.buildings.map(b => updateBattery(b, energy.batteryRates.get(b.id) ?? 0, batteryEnds.get(b.id), end, elapsed))
     };
+    if (isHourBoundary(end, current.timeOffset ?? 0)) current = withTaxPass(current, end, energy.supplied);
   }
   return { state: advancePolitics(withPolitics(progressVenueTutorials(progressTutorial(current)))), events };
+}
+
+// A Tax office passes on the hours of the game clock, the ones the replay steps on.
+function isHourBoundary(time: number, offset: number): boolean {
+  const rest = ((time + offset) % ECOLOGY.hourMs + ECOLOGY.hourMs) % ECOLOGY.hourMs;
+  return rest < 1e-3 || ECOLOGY.hourMs - rest < 1e-3;
 }
 
 // Only solar and hydro output change with the Day cycle; without them an hour step is enough.

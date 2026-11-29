@@ -1,4 +1,4 @@
-import {cityBudget, type CongestionStats, type energyStats, type GameState} from '../../../core';
+import {cityBudget, TAX, GAME_CONFIG, type CongestionStats, type energyStats, type GameState} from '../../../core';
 import {t} from '../../../i18n/t';
 import {LabeledList} from '../../common/LabeledList';
 import {UrbsAmount} from '../../common/UrbsAmount';
@@ -15,7 +15,9 @@ interface BudgetSectionProps {
 const amount = (value: number) => <UrbsAmount value={Math.round(value)} thousandSeparator={" "}/>;
 
 export function BudgetSection({state, energy, transport, congestion}: BudgetSectionProps) {
-    const {revenues, expenses, net} = cityBudget(state, {energy, congestion, transport});
+    const {revenues, expenses, net, automatic, holdableRevenue, runwayHours} = cityBudget(state, {energy, congestion, transport});
+    const offlineHours = GAME_CONFIG.offlineCapMs / 3_600_000;
+    const hours = (value: number) => t('eco.budgetRunwayHours').replace('{hours}', value.toFixed(1));
     return <section id="eco-budget">
         <SectionHeading icon={MANAGEMENT_SECTIONS['eco-budget'].icon}>{t('eco.budgetSection')} · {t('eco.budget')}</SectionHeading>
         <p>{t('eco.budgetHelp')}</p>
@@ -24,6 +26,8 @@ export function BudgetSection({state, energy, transport, congestion}: BudgetSect
             <LabeledList.Row label={t('eco.budgetTax')}>{amount(revenues.tax)}</LabeledList.Row>
             <LabeledList.Row label={t('eco.budgetOffices')}>{amount(revenues.offices)}</LabeledList.Row>
             <LabeledList.Row label={"total"}><u>{amount(revenues.total)}</u></LabeledList.Row>
+            {automatic && <LabeledList.Row label={`${t('eco.budgetAutomatic')} · ${Math.round(automatic.share * 100)} %`}>{amount(automatic.perDay)}</LabeledList.Row>}
+            <LabeledList.Row label={t('eco.budgetHoldable')}>{amount(holdableRevenue)}</LabeledList.Row>
         </LabeledList>
         <hr/>
         <h3>{t('eco.budgetExpenses')}</h3>
@@ -38,6 +42,8 @@ export function BudgetSection({state, energy, transport, congestion}: BudgetSect
         <hr/>
         <LabeledList>
             <LabeledList.Row label={t('eco.budgetNet')}>{net > 0 ? '+' : ''}{amount(net)}</LabeledList.Row>
+            {runwayHours !== null && <LabeledList.Row label={t('eco.budgetRunway')}>{hours(runwayHours)}</LabeledList.Row>}
         </LabeledList>
+        {runwayHours !== null && runwayHours < offlineHours && <p role="alert">{t('eco.budgetCollectWarning').replace('{hours}', String(TAX.capHours)).replace('{cover}', runwayHours.toFixed(1))}</p>}
     </section>;
 }

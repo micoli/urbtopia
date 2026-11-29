@@ -3,12 +3,12 @@
 export const STAFF_ROLES_ALL = ['manager', 'employee', 'technician', 'security', 'cashier', 'stocker', 'receptionist', 'housekeeper', 'cook', 'kitchenAssistant', 'maitreD', 'waiter', 'bartender'] as const;
 
 // The Staff of a Production interior or a Service interior (a Technician is counted apart, as in the Factory interior).
-export const INTERIOR_ROLES_ALL = ['miller', 'spinner', 'knitter', 'herder', 'farmhand', 'irrigator', 'baker', 'seller', 'cheesemaker', 'creamMaker', 'restocker', 'stocker', 'teacher', 'librarian', 'nurse', 'doctor', 'surgeon'] as const;
+export const INTERIOR_ROLES_ALL = ['miller', 'spinner', 'knitter', 'herder', 'farmhand', 'irrigator', 'baker', 'seller', 'cheesemaker', 'creamMaker', 'restocker', 'stocker', 'teacher', 'librarian', 'nurse', 'doctor', 'surgeon', 'taxAgent'] as const;
 
 // What a role of an interior carries: one part of the interior's effect.
-export const INTERIOR_PARTS_ALL = ['speed', 'yield', 'salesRate', 'cheeseYield', 'creamYield', 'capacity', 'schooling', 'restock', 'knowledge', 'carePrimary', 'careDoctor', 'careSurgeon'] as const;
+export const INTERIOR_PARTS_ALL = ['speed', 'yield', 'salesRate', 'cheeseYield', 'creamYield', 'capacity', 'schooling', 'restock', 'knowledge', 'carePrimary', 'careDoctor', 'careSurgeon', 'collection'] as const;
 
-export const INTERIOR_FAMILIES_ALL = ['production', 'service'] as const;
+export const INTERIOR_FAMILIES_ALL = ['production', 'service', 'administrative'] as const;
 
 export const FIXTURE_CATEGORIES_ALL = ['games', 'service', 'furniture', 'shelves', 'checkouts', 'decor', 'beds', 'bathroom', 'comfort', 'reception', 'walls', 'kitchen', 'dining', 'bar', 'power', 'plumbing', 'machines', 'line'] as const;
 
@@ -18,8 +18,9 @@ export type FixtureCategory = (typeof FIXTURE_CATEGORIES_ALL)[number];
 export const PRODUCTION_INTERIOR_KINDS = ['factory', 'packhouse', 'mill', 'bakery', 'dairy', 'storehouse', 'workshop', 'recyclingPlant', 'textileMill', 'knitwearFactory', 'livestockFarm', 'farm', 'coalPlant', 'geothermalPlant', 'hydroPlant'] as const;
 
 // What passes through a port. Drive turns the Machines of a Factory interior and a Gear passes it on through its axle ends or meshes with another Gear's rim (gear);
-// Flow is what its Pumps push through Pipes; Packets travel a Line; the others are carried by the links of the Circuits of an Engine room.
-export const FIXTURE_MEDIA = ['coal', 'water', 'steam', 'electricity', 'smoke', 'drive', 'gear', 'flow', 'line'] as const;
+// Flow is what its Pumps push through Pipes; Packets travel a Line; the Files of an Administrative interior travel the Arrival tubes and then the Return tubes, two Lines of their own that never join;
+// the others are carried by the links of the Circuits of an Engine room.
+export const FIXTURE_MEDIA = ['coal', 'water', 'steam', 'electricity', 'smoke', 'drive', 'gear', 'flow', 'line', 'arrival', 'return'] as const;
 
 export type FixtureMedium = (typeof FIXTURE_MEDIA)[number];
 
@@ -43,6 +44,11 @@ export const isServiceInteriorKind = (kind: string): kind is (typeof SERVICE_INT
 
 export const isProductionInteriorKind = (kind: string): kind is (typeof PRODUCTION_INTERIOR_KINDS)[number] => (PRODUCTION_INTERIOR_KINDS as readonly string[]).includes(kind);
 
+// The Administrative interiors, by the kind of their Fixtures.
+export const ADMINISTRATIVE_INTERIOR_KINDS = ['taxOffice'] as const;
+
+export const isAdministrativeInteriorKind = (kind: string): kind is (typeof ADMINISTRATIVE_INTERIOR_KINDS)[number] => (ADMINISTRATIVE_INTERIOR_KINDS as readonly string[]).includes(kind);
+
 // The sides of a Factory interior Fixture, seen from the Fixture itself: its front is the side its model faces.
 export const FIXTURE_SIDES = ['front', 'right', 'back', 'left'] as const;
 
@@ -64,8 +70,8 @@ export const HOME_FIXTURE_ROLES = ['bed', 'table', 'chair', 'stove', 'sink', 'wa
 
 export type HomeFixtureRole = (typeof HOME_FIXTURE_ROLES)[number];
 
-// Every place a Fixture can stand: a Venue, a Home interior, a Service interior or a Production interior.
-export const FIXTURE_VENUES = ['arcade', 'supermarket', 'hotel', 'restaurant', 'home', ...SERVICE_INTERIOR_KINDS, ...PRODUCTION_INTERIOR_KINDS] as const;
+// Every place a Fixture can stand: a Venue, a Home interior, a Service interior, a Production interior or an Administrative interior.
+export const FIXTURE_VENUES = ['arcade', 'supermarket', 'hotel', 'restaurant', 'home', ...SERVICE_INTERIOR_KINDS, ...PRODUCTION_INTERIOR_KINDS, ...ADMINISTRATIVE_INTERIOR_KINDS] as const;
 
 export type FixtureVenueKind = (typeof FIXTURE_VENUES)[number];
 

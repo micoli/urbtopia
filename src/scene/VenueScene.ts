@@ -7,6 +7,7 @@ import type { ScenePlan } from './scenePlan';
 import { VENUE_CORNER_PLACEMENT, VENUE_SHELL_MODELS } from './renderItems';
 import { RESTOCKER_MODEL, VENUE_STAFF_MODELS, venueCrowdModelsOf } from './venueCrowdModels';
 import { ITEM_SCALE, InteriorLineLayer } from './InteriorLineLayer';
+import { isAdministrativeInteriorKind } from '../core/venues/venueVocabulary';
 import { InteriorMotionLayer, type FixtureMotion } from './InteriorMotionLayer';
 import { VenueCrowdLayer } from './VenueCrowdLayer';
 import { ShelfStockLayer } from './ShelfStockLayer';
@@ -67,6 +68,9 @@ const PARTITION_FACE = 0.03;
 const HUNG_FACES: readonly (readonly [number, number])[] = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 
 const CORNER_OFFSETS: readonly Coord[] = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }];
+
+// How much of a pneumatic tube shows: enough to see the pipe, little enough to see the capsules inside.
+const GLASS_OPACITY = 0.3;
 
 export class VenueScene {
   private renderer: THREE.WebGLRenderer;
@@ -146,6 +150,7 @@ export class VenueScene {
     this.defaultFloor = this.shellModels.floor;
     this.cornerPlacement = VENUE_CORNER_PLACEMENT[venueType];
     this.crowd = new VenueCrowdLayer(this.library, size, entranceCell(tier), seed, venueType);
+    this.line.capsules = isAdministrativeInteriorKind(venueType);
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: wantsAntialias(), powerPreference: 'low-power' });
     this.renderer.setPixelRatio(renderPixelRatio());
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -592,8 +597,26 @@ export class VenueScene {
     holder.position.set(x, 0, z);
     holder.rotation.y = rotation;
     this.castShadows(holder);
+    this.clearGlass(holder);
     parent.add(holder);
     return holder;
+  }
+
+  // The part of a model named `glass` (the pipes of a pneumatic tube) is see-through, so that what rides inside shows, and casts no shadow.
+  private clearGlass(root: THREE.Object3D): void {
+    root.traverse(node => {
+      if (node.name !== 'glass') return;
+      node.traverse(part => {
+        if (!(part instanceof THREE.Mesh)) return;
+        const material = (part.material as THREE.MeshStandardMaterial).clone();
+        material.transparent = true;
+        material.opacity = GLASS_OPACITY;
+        material.depthWrite = false;
+        part.material = material;
+        part.castShadow = false;
+        part.renderOrder = 1;
+      });
+    });
   }
 
   // The walls only receive: the sun shines from the left, through the west wall.

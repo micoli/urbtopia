@@ -274,15 +274,9 @@ export class StreetViewController {
   }
 
   private pathNear(clientX: number, clientY: number): string[] | null {
-    const rect = this.canvas.getBoundingClientRect();
     let best: string[] | null = null;
     let bestDistance = TAP_RADIUS_PX;
-    for (const { path } of this.choices()) {
-      const position = nodePosition(path.at(-1)!);
-      const projected = new THREE.Vector3(position.x, MARKER_LIFT, position.z).project(this.camera);
-      if (projected.z > 1) continue;
-      const screenX = ((projected.x + 1) / 2) * rect.width + rect.left;
-      const screenY = ((1 - projected.y) / 2) * rect.height + rect.top;
+    for (const { path, screenX, screenY } of this.choicesOnScreen()) {
       const distance = Math.hypot(screenX - clientX, screenY - clientY);
       if (distance < bestDistance) {
         best = path;
@@ -290,5 +284,24 @@ export class StreetViewController {
       }
     }
     return best;
+  }
+
+  private choicesOnScreen(): { path: string[]; screenX: number; screenY: number }[] {
+    const rect = this.canvas.getBoundingClientRect();
+    return this.choices().flatMap(({ path }) => {
+      const position = nodePosition(path.at(-1)!);
+      const projected = new THREE.Vector3(position.x, MARKER_LIFT, position.z).project(this.camera);
+      if (projected.z > 1) return [];
+      return [{ path, screenX: ((projected.x + 1) / 2) * rect.width + rect.left, screenY: ((1 - projected.y) / 2) * rect.height + rect.top }];
+    });
+  }
+
+  // Where the walker stands, whether it is on its way, and the rings it can tap on screen: scripted tours (promo videos) walk with it.
+  walker(): { x: number; z: number; yaw: number; walking: boolean; rings: { x: number; y: number; targetX: number; targetZ: number }[] } {
+    const rings = this.choicesOnScreen().map(({ path, screenX, screenY }) => {
+      const target = nodePosition(path.at(-1)!);
+      return { x: screenX, y: screenY, targetX: target.x, targetZ: target.z };
+    });
+    return { x: this.camera.position.x, z: this.camera.position.z, yaw: this.yaw, walking: this.step !== null || this.queue.length > 0, rings };
   }
 }

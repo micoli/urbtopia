@@ -1,0 +1,43 @@
+{
+  "$schema": "../schemas/fixture-template.schema.json",
+  "kind": "fixtureTemplate",
+  "venues": ["taxOffice"],
+  "category": "machines",
+  "ids": {
+    "taxOffice": "taxOfficeDesk"
+  },
+  "name": {
+    "en": "Desk",
+    "fr": "Bureau"
+  },
+  "model": "administrative-interior-desk",
+  "footprint": [1, 1],
+  "price": 1200,
+  "minTier": 1,
+  "wear": 0.1,
+  "role": "machine",
+  "family": "taxDesk",
+  "ports": [
+    {
+      "side": "back",
+      "medium": "drive",
+      "direction": "both"
+    },
+    {
+      "side": "left",
+      "medium": "arrival",
+      "direction": "in"
+    },
+    {
+      "side": "right",
+      "medium": "return",
+      "direction": "out"
+    }
+  ],
+  "traits": [
+    {
+      "trait": "assigns",
+      "value": "taxAgent"
+    }
+  ]
+}

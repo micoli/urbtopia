@@ -32,13 +32,13 @@ const POSTS: Partial<Record<StaffRole, readonly FixtureId[]>> = {
 // Fixtures where Visitors queue: the counter of an Arcade, a checkout, the reception desk of a Hotel.
 const COUNTERS: readonly FixtureId[] = ['counter', 'checkout', 'receptionDesk'];
 
-const FRONT: readonly Coord[] = [{ x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }, { x: 1, y: 0 }];
-const AROUND: readonly Coord[] = [{ x: 0, y: 1 }, { x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
+export const FRONT: readonly Coord[] = [{ x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }, { x: 1, y: 0 }];
+export const AROUND: readonly Coord[] = [{ x: 0, y: 1 }, { x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 
-const keyOf = (cell: Coord): string => `${cell.x}:${cell.y}`;
-const gap = (a: Coord, b: Coord): number => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+export const keyOf = (cell: Coord): string => `${cell.x}:${cell.y}`;
+export const gap = (a: Coord, b: Coord): number => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 const centerOf = (tiles: readonly Coord[]): Coord => ({ x: tiles.reduce((sum, tile) => sum + tile.x, 0) / tiles.length, y: tiles.reduce((sum, tile) => sum + tile.y, 0) / tiles.length });
-const facingTo = (from: Coord, to: Coord): number => Math.atan2(to.x - from.x, to.y - from.y);
+export const facingTo = (from: Coord, to: Coord): number => Math.atan2(to.x - from.x, to.y - from.y);
 
 export function planCrowd(input: CrowdInput): Figure[] {
   const { size, entrance, fixtures } = input;

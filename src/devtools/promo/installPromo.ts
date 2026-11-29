@@ -4,6 +4,8 @@ import type { MessageKey } from '../../i18n/messages';
 import { uiStore } from '../../store/uiStore';
 import { venueStore } from '../../store/venueStore';
 import { openInterior } from '../../store/openInterior';
+import { architectStore } from '../../store/architectStore';
+import type { Plan } from '../../core/architect/housePlan';
 import type { AnalyticsLayerId, Level } from '../../core';
 import { sceneHandle } from '../../store/sceneHandle';
 import { venueSceneHandle } from '../../store/venueSceneHandle';
@@ -32,6 +34,9 @@ export interface PromoApi {
   stat(label: string, from: number, to: number, seconds: number, suffix?: string): Promise<void>;
   look(on: boolean): void;
   shiftRoom(dx: number, dy: number): void;
+  architect: { open(): void; close(): void; plan(): Plan | null };
+  streetView(tiles: [number, number][] | null): boolean;
+  streetViewWalker(): { x: number; z: number; yaw: number; walking: boolean; rings: { x: number; y: number; targetX: number; targetZ: number }[] } | null;
 }
 
 export type CaptionMode = 'viral' | 'plain' | 'words' | 'typewriter';
@@ -314,6 +319,27 @@ function rotateView(direction: number): void {
   sceneHandle.current?.camera.rotate(direction);
 }
 
+// The studio of the first Architect office, opened or closed by code; the plan being edited in it.
+const architect: PromoApi['architect'] = {
+  open: () => architectStore.getState().open(gameStore.getState().state.buildings.find((building) => building.type === 'architectOffice')!.id),
+  close: () => architectStore.getState().close(),
+  plan: () => architectStore.getState().editedPlan,
+};
+
+// Drops the camera into the street on the first tile that has a pedestrian path, or leaves the street view.
+function streetView(tiles: [number, number][] | null): boolean {
+  const ui = uiStore.getState();
+  if (tiles === null) {
+    ui.exitStreetView();
+    return false;
+  }
+  for (const [x, y] of tiles) {
+    ui.dropStreetView({ x, y });
+    if (uiStore.getState().streetView) return true;
+  }
+  return false;
+}
+
 function silenceDemonstrations(): void {
   const types = DEMONSTRATIONS.map((demonstration) => demonstration.buildingType);
   demonstrationPreferencesStore.setState({ seenTypes: types });
@@ -323,6 +349,6 @@ export function installPromo(): void {
   setUi([]);
   silenceDemonstrations();
   installCursor();
-  window.__promo = { loadState, caption: installCaption(), title: installTitle(), callout: installCallout(), stat: installStat(), look, shiftRoom, text: (key) => t(key as MessageKey), timelapse, flyTo, pinCycleHour: (hour) => showDayCycle(hour === null, hour), tileToScreen, setUi, analytics, management, interior, cursor, level, rotateView };
+  window.__promo = { loadState, caption: installCaption(), title: installTitle(), callout: installCallout(), stat: installStat(), look, shiftRoom, text: (key) => t(key as MessageKey), timelapse, flyTo, pinCycleHour: (hour) => showDayCycle(hour === null, hour), tileToScreen, setUi, analytics, management, interior, cursor, level, rotateView, architect, streetView, streetViewWalker: () => sceneHandle.current?.streetViewWalker() ?? null };
   look(true);
 }

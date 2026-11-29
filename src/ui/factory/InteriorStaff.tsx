@@ -1,4 +1,4 @@
-import { STAFF, hasProductionInterior, hireFeeOf, interiorRolesOf, minTierOfTechnician, technicianPostsOf, type Building } from '../../core';
+import { STAFF, hasFloorEngine, hireFeeOf, interiorRolesOf, minTierOfTechnician, technicianPostsOf, type Building } from '../../core';
 import { t } from '../../i18n/t';
 import { gameStore } from '../../store/gameStore';
 import { InteriorRestocker } from './InteriorRestocker';
@@ -19,7 +19,7 @@ export function InteriorStaff({ factory }: InteriorStaffProps) {
   return (
     <section className="venue-build" aria-label={t('venue.staff')}>
       <div className="venue-build__items">
-        {hasProductionInterior(factory) ? <div className="venue-staff">
+        {hasFloorEngine(factory) ? <div className="venue-staff">
           <div className="venue-staff__label">
             <strong>{t('venue.role.technician')} · {hired}/{posts}</strong>
             <span className="note note--muted">{t('venue.roleEffect.technician')} · <UrbsAmount value={STAFF.dailyWage.technician} /> {t('venue.wage')}</span>

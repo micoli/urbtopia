@@ -449,6 +449,23 @@
         }
       },
       "unlockCitizens": 60
+    },
+    "taxOffice": {
+      "family": "administrative",
+      "fixtureCategories": ["power", "machines", "line", "walls"],
+      "layout": {
+        "gridSizes": [6, 7, 8, 9, 10],
+        "speedCaps": [0.01],
+        "yieldCaps": [0.01],
+        "technicianPosts": [0, 0, 1, 1, 2]
+      },
+      "roles": {
+        "taxAgent": {
+          "part": "collection",
+          "posts": [2, 4, 6, 8, 10]
+        }
+      },
+      "unlockCitizens": 800
     }
   }
 }

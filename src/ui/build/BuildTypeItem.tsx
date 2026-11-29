@@ -36,6 +36,7 @@ export function BuildTypeItem({ type, homeColor, preview }: BuildTypeItemProps) 
       onChoose={() => chooseTool({ kind: 'building', buildingType: type, ...(isHomeType(type) ? { colorVariant: homeColor } : {}) })}
       onChooseRepeat={() => chooseTool({ kind: 'building', buildingType: type, repeat: true, ...(isHomeType(type) ? { colorVariant: homeColor } : {}) })}
       codexId={type}
+      choiceId={type}
       preview={preview}
       onInfo={() => openCodex(type)}
     />

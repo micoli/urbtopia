@@ -243,6 +243,15 @@ describe('Facility unlock and placement', () => {
     expect(!second.ok && second.error.key).toBe('error.architectOfficeExists');
   });
 
+  it('refuses a second Tax office and a Tax office before 800 Citizens', () => {
+    const owned = { ownedParcels: [{ x: 3, y: 3 }] };
+    const locked = dispatch(city([b(1, 'home', 10, 20, { tier: 6 })], owned), { type: 'PlaceBuilding', buildingType: 'taxOffice', x: 50, y: 50, rotation: 0 }, 0);
+    expect(!locked.ok && locked.error.key).toBe('error.itemLocked');
+    const homes = Array.from({ length: 40 }, (_, index) => b(10 + index, 'home', 10 + (index % 20), 20 + 3 * Math.floor(index / 20), { tier: 8 }));
+    const second = dispatch(city([b(1, 'taxOffice', 0, 0), ...homes], { ...owned, urbs: 100_000 }), { type: 'PlaceBuilding', buildingType: 'taxOffice', x: 56, y: 50, rotation: 0 }, 0);
+    expect(!second.ok && second.error.key).toBe('error.taxOfficeExists');
+  });
+
   it('refuses a second Town hall and a locked facility', () => {
     const owned = { ownedParcels: [{ x: 3, y: 3 }] };
     const first = dispatch(city([], owned), { type: 'PlaceBuilding', buildingType: 'townHall', x: 50, y: 50, rotation: 0 }, 0);

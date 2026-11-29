@@ -91,7 +91,7 @@ const RAIL_MODELS = [RAIL_STRAIGHT_MODEL, RAIL_CORNER_MODEL];
 const shellOf = (type: VenueType) => definitionOf(type).shell!;
 
 // The interior of a Factory has the same pieces as the interior of a Venue.
-type ProductionShellType = 'factory' | 'mill' | 'workshop' | 'bakery' | 'dairy' | 'storehouse' | 'recyclingPlant' | 'coalPlant' | 'geothermalPlant' | 'hydroPlant' | 'textileMill' | 'knitwearFactory' | 'livestockFarm' | 'farm' | 'school' | 'library' | 'hospital';
+type ProductionShellType = 'factory' | 'taxOffice' | 'mill' | 'workshop' | 'bakery' | 'dairy' | 'storehouse' | 'recyclingPlant' | 'coalPlant' | 'geothermalPlant' | 'hydroPlant' | 'textileMill' | 'knitwearFactory' | 'livestockFarm' | 'farm' | 'school' | 'library' | 'hospital';
 
 const floorShellOf = (type: ProductionShellType = 'factory') => definitionOf(type).floorShell!;
 
@@ -123,6 +123,7 @@ export const VENUE_CORNER_PLACEMENT = {
   school: interiorCornerOf('school'),
   library: interiorCornerOf('library'),
   hospital: interiorCornerOf('hospital'),
+  taxOffice: interiorCornerOf('taxOffice'),
   home: homeCornerOf(),
 } as Record<FixtureVenue, { x: number; z: number; rotation: number }>;
 
@@ -148,6 +149,7 @@ export const VENUE_SHELL_MODELS = {
   school: { floor: modelFileOf(floorShellOf('school').floor), wall: modelFileOf(floorShellOf('school').wall), corner: modelFileOf(floorShellOf('school').corner) },
   library: { floor: modelFileOf(floorShellOf('library').floor), wall: modelFileOf(floorShellOf('library').wall), corner: modelFileOf(floorShellOf('library').corner) },
   hospital: { floor: modelFileOf(floorShellOf('hospital').floor), wall: modelFileOf(floorShellOf('hospital').wall), corner: modelFileOf(floorShellOf('hospital').corner) },
+  taxOffice: { floor: modelFileOf(floorShellOf('taxOffice').floor), wall: modelFileOf(floorShellOf('taxOffice').wall), corner: modelFileOf(floorShellOf('taxOffice').corner) },
   home: { floor: parquetModelOf(), wall: modelFileOf(shellOf('hotel').wall), corner: modelFileOf(shellOf('hotel').corner) },
 } as Record<FixtureVenue, { floor: string; wall: string; corner: string }>;
 

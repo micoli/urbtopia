@@ -15,6 +15,8 @@ export const economyBalanceSchema = z
     ...schemaField,
     tax: z.strictObject({ urbsPerCitizenPerHour: positive, capHours: positive }),
     office: z.strictObject({ urbsPerJobPerHour: positive, capHours: positive }),
+    // The share of the Tax and of the Office Urbs a Tax office takes at each hourly pass with no Tax agent, and the share each Tax agent at a linked Desk adds.
+    taxOffice: z.strictObject({ baseShare: share, agentShare: share }),
     market: z.strictObject({ fullPoints: positive, floorPoints: positive, pointsLostPerUnit: positive, recoveryMinutes: positive }),
     // Price of the Slot of each rank, by the number of Slots it brings the Workshop to.
     slotPrices: z.record(z.string().regex(/^\d+$/, 'must be a Slot count'), count),

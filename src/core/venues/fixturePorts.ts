@@ -12,7 +12,14 @@ export const rimSidesOf = (spec: Pick<FixtureSpec, 'ports'>): readonly FixtureSi
 
 export const flowSidesOf = (spec: Pick<FixtureSpec, 'ports'>): readonly FixtureSide[] => sidesOn(spec, ['flow']);
 
-// The sides through which Packets come into a Line Fixture, and those through which they leave it.
-export const lineInSidesOf = (spec: Pick<FixtureSpec, 'ports'>): readonly FixtureSide[] => sidesOn(spec, ['line'], 'in');
+// The media a Line travels: Packets, and the Files of an Administrative interior on the Arrival tubes and on the Return tubes.
+const LINE_MEDIA: readonly FixtureMedium[] = ['line', 'arrival', 'return'];
 
-export const lineOutSidesOf = (spec: Pick<FixtureSpec, 'ports'>): readonly FixtureSide[] => sidesOn(spec, ['line'], 'out');
+// The sides through which Packets come into a Line Fixture, and those through which they leave it.
+export const lineInSidesOf = (spec: Pick<FixtureSpec, 'ports'>): readonly FixtureSide[] => sidesOn(spec, LINE_MEDIA, 'in');
+
+export const lineOutSidesOf = (spec: Pick<FixtureSpec, 'ports'>): readonly FixtureSide[] => sidesOn(spec, LINE_MEDIA, 'out');
+
+// The medium of the Line port on a side of a Fixture: Fixtures only link through ports of the same medium, so the Arrival tubes and the Return tubes never join.
+export const lineMediumAt = (spec: Pick<FixtureSpec, 'ports'>, side: FixtureSide, direction: 'in' | 'out'): FixtureMedium | undefined =>
+  (spec.ports ?? []).find(port => LINE_MEDIA.includes(port.medium) && port.side === side && port.direction === direction)?.medium;

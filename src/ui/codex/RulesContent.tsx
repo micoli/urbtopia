@@ -11,6 +11,7 @@ import { EnergyProductionRules } from './EnergyProductionRules';
 import { ProductionInteriorsRules } from './ProductionInteriorsRules';
 import { FixturesRules } from './FixturesRules';
 import { ServiceInteriorsRules } from './ServiceInteriorsRules';
+import { TaxOfficeRules } from './TaxOfficeRules';
 import { KnowledgeRules } from './KnowledgeRules';
 import { MarketRules } from './MarketRules';
 import { PoliticsRules } from './PoliticsRules';
@@ -48,6 +49,7 @@ const RULES: Record<CodexPage, ComponentType<RulesProps>> = {
   staff: StaffRules,
   productionInteriors: ProductionInteriorsRules,
   serviceInteriors: ServiceInteriorsRules,
+  taxOffice: TaxOfficeRules,
   fixtures: FixturesRules,
   politics: PoliticsRules,
 };

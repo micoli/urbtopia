@@ -1,4 +1,4 @@
-import { hasProductionInterior, hasServiceInterior, isHomeInteriorUnlocked, isHomeType, isArchitectOffice, isInteriorUnlocked, isPlanningOffice, isVenue, type Building, type GameState } from '../core';
+import { hasFloorEngine, hasServiceInterior, isHomeInteriorUnlocked, isHomeType, isArchitectOffice, isInteriorUnlocked, isPlanningOffice, isVenue, type Building, type GameState } from '../core';
 import { districtStore } from './districtStore';
 import { gameStore } from './gameStore';
 import { openInterior } from './openInterior';
@@ -38,7 +38,7 @@ export function writeBuildingTarget(search: string, target: BuildingTarget): str
 export function canOpenInterior(state: GameState, building: Building): boolean {
   if (isPlanningOffice(building) || isArchitectOffice(building) || isVenue(building)) return true;
   if (isHomeType(building.type)) return isHomeInteriorUnlocked(state);
-  return (hasProductionInterior(building) || hasServiceInterior(building)) && isInteriorUnlocked(state, building.type);
+  return (hasFloorEngine(building) || hasServiceInterior(building)) && isInteriorUnlocked(state, building.type);
 }
 
 // Selects the building named by the URL, opens its interior if the URL asks for it, and centres the view on it when the URL gives no position. A building that is not on the map leaves everything as it was.

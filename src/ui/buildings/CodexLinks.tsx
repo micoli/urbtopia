@@ -24,6 +24,7 @@ export function CodexLinks({ building }: { building: Building }) {
       {isFacilityType(building.type) && FACILITIES[building.type].category === 'education' && <CodexLinkButton title={t('codex.knowledge.title')} onOpen={() => openCodex(undefined, 'knowledge')} />}
       {hasStaff(building) && <CodexLinkButton title={t('codex.staff.title')} onOpen={() => openCodex(undefined, 'staff')} />}
       {hasProductionInterior(building) && <CodexLinkButton title={t('codex.productionInteriors.title')} onOpen={() => openCodex(undefined, 'productionInteriors')} />}
+      {building.type === 'taxOffice' && <CodexLinkButton title={t('codex.taxOffice.title')} onOpen={() => openCodex(undefined, 'taxOffice')} />}
       {hasServiceInterior(building) && <CodexLinkButton title={t('codex.serviceInteriors.title')} onOpen={() => openCodex(undefined, 'serviceInteriors')} />}
       {wasteKindOf(building.type) && <CodexLinkButton title={t('codex.waste.title')} onOpen={() => openCodex(undefined, 'waste')} />}
     </>

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { canPlaceFixture, canStandOnInterior, entranceCell, fixtureTiles, wallPlacementOf, hasLineInterior, interiorFixturesOf, lineFaultOf, interiorSizeOf, gridSizeOf, hangsOnWall, hiredOf, staffRolesOf, isBroken, isInteriorBuilding, wallFacingOf, isVenue, venuePerformance, FRONT_ROLE, type Building, type Coord, type FixtureId, type FixtureVenue, type VenueFixture, type VenueType } from '../../core';
+import { canPlaceFixture, canStandOnInterior, entranceCell, fixtureTiles, wallPlacementOf, hasLineInterior, interiorFixturesOf, lineFaultOf, interiorSizeOf, gridSizeOf, hangsOnWall, hiredOf, staffRolesOf, attendeesOf, isBroken, isInteriorBuilding, wallFacingOf, isVenue, venuePerformance, FRONT_ROLE, type Building, type Coord, type FixtureId, type FixtureVenue, type VenueFixture, type VenueType } from '../../core';
 import { prefsStore } from '../../i18n/prefsStore';
 import { scenePlanOf } from '../../scene/scenePlan';
 import { VenueScene } from '../../scene/VenueScene';
+import { planAttendees } from '../../scene/serviceCrowd';
 import { planCrowd } from '../../scene/venueCrowd';
 import { gameStore } from '../../store/gameStore';
 import { venueSceneHandle } from '../../store/venueSceneHandle';
@@ -15,6 +16,9 @@ interface Interior {
   fixtures: readonly VenueFixture[];
   interior: boolean;
 }
+
+// Readers and Patients are neither pleased nor annoyed: it only sets how long they stay.
+const ATTENDEE_MOOD = 0.7;
 
 const interiorOf = (venueId: number): Interior | undefined => {
   const building = gameStore.getState().state.buildings.find(candidate => candidate.id === venueId);
@@ -103,7 +107,12 @@ export function VenueCanvas({ venueId, venueType }: VenueCanvasProps) {
     };
     const showCrowd = () => {
       const venue = interiorOf(venueId)?.building;
-      if (!venue || !isVenue(venue)) return;
+      if (!venue) return;
+      if (venue.type === 'library' || venue.type === 'hospital') {
+        scene.setCrowd(planAttendees({ size: sizeOf(interiorOf(venueId)!, venueType), entrance: entranceCell(venue.tier), fixtures: interiorFixturesOf(venue), count: attendeesOf(gameStore.getState().state, venue) }), ATTENDEE_MOOD);
+        return;
+      }
+      if (!isVenue(venue)) return;
       const performance = venuePerformance(gameStore.getState().state, venue);
       const demandRatio = performance.capacity > 0 ? performance.accepted / performance.capacity : performance.accepted > 0 ? 2 : 0;
       scene.setCrowd(planCrowd({

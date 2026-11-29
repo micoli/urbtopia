@@ -274,5 +274,20 @@
   "marketLowWall",
   "textileDoorway",
   "textileWallFull",
-  "textileWindow"
+  "textileWindow",
+  "arrivalTube",
+  "arrivalTubeCross",
+  "arrivalTubeElbowLeft",
+  "arrivalTubeElbowRight",
+  "arrivalTubeSplit",
+  "arrivalTubeTee",
+  "returnTube",
+  "returnTubeCross",
+  "returnTubeElbowLeft",
+  "returnTubeElbowRight",
+  "returnTubeSplit",
+  "returnTubeTee",
+  "taxArchive",
+  "taxDesk",
+  "taxIntakeDesk"
 ]

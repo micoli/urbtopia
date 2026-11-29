@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { Building, BuildingKind } from '../../core';
 import { CasinoPanel } from '../casino/CasinoPanel';
 import { ArchitectPanel } from '../architect/ArchitectPanel';
+import { TaxOfficePanel } from '../taxOffice/TaxOfficePanel';
 import { DistrictPanel } from '../district/DistrictPanel';
 import { VenuePanel } from '../venue/VenuePanel';
 import { FarmPanel } from './FarmPanel';
@@ -25,6 +26,7 @@ export const PANEL_BY_KIND: Partial<Record<BuildingKind, ComponentType<{ buildin
   casino: CasinoPanel,
   planning: DistrictPanel,
   architect: ArchitectPanel,
+  taxOffice: TaxOfficePanel,
   venue: VenuePanel,
   shop: ShopPanel,
   office: OfficePanel,

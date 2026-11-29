@@ -169,7 +169,7 @@ const isSavedFocus = (fixture: Record<string, unknown>): boolean => {
   const isGood = (value: unknown) => typeof value === 'string' && Object.hasOwn(GOODS, value);
   if (role === undefined) return spec.picks === true && soldGood === undefined && (assigned === undefined || (assigned === true && spec.family === 'pen')) && (recipe === undefined || isGood(recipe) || (typeof recipe === 'string' && isMaterial(recipe)));
   if (role === 'farmhand') return soldGood === undefined && (recipe === undefined || (typeof recipe === 'string' && cropIds.includes(recipe))) && (assigned === undefined || assigned === true);
-  if (role === 'restocker' || role === 'herder' || role === 'irrigator') return recipe === undefined && soldGood === undefined && (assigned === undefined || assigned === true);
+  if (role === 'restocker' || role === 'herder' || role === 'irrigator' || role === 'taxAgent') return recipe === undefined && soldGood === undefined && (assigned === undefined || assigned === true);
   if (recipe !== undefined && (!isProducerRole(role) || !(isGood(recipe) || (typeof recipe === 'string' && isMaterial(recipe))))) return false;
   if (soldGood !== undefined && (role !== 'seller' || !isGood(soldGood))) return false;
   return assigned === undefined || (assigned === true && (recipe !== undefined || soldGood !== undefined));
@@ -183,7 +183,7 @@ const isStaffAssignmentCovered = (interior: Record<string, unknown>): boolean =>
   const fixtures: unknown = interior.fixtures;
   if (!Array.isArray(fixtures)) return true;
   const hired = isRecord(interior.staff) ? interior.staff : {};
-  return (['baker', 'seller', 'cheesemaker', 'creamMaker', 'miller', 'spinner', 'knitter', 'herder', 'farmhand', 'irrigator', 'restocker'] as const).every(role => fixtures.filter(fixture => isRecord(fixture) && fixture.assigned === true && FIXTURES[fixture.type as keyof typeof FIXTURES]?.assigns === role).length <= ((hired[role] as number | undefined) ?? 0));
+  return (['baker', 'seller', 'cheesemaker', 'creamMaker', 'miller', 'spinner', 'knitter', 'herder', 'farmhand', 'irrigator', 'taxAgent', 'restocker'] as const).every(role => fixtures.filter(fixture => isRecord(fixture) && fixture.assigned === true && FIXTURES[fixture.type as keyof typeof FIXTURES]?.assigns === role).length <= ((hired[role] as number | undefined) ?? 0));
 };
 
 function isInteriorData(value: unknown, kind: string, type?: BuildingType): boolean {
@@ -249,6 +249,7 @@ function isBuilding(value: unknown): boolean {
     (value.coveId === undefined || (typeof value.type === 'string' && isStandsType(value.type) && isInt(value.coveId, 0))) &&
     (value.breakerOff === undefined || (typeof value.type === 'string' && (hasProductionInteriorType(value.type) || isVenueType(value.type)) && typeof value.breakerOff === 'boolean')) &&
     (value.coalEnabled === undefined || (value.type === 'coalPlant' && typeof value.coalEnabled === 'boolean')) &&
+    (value.taxPass === undefined || (value.type === 'taxOffice' && isRecord(value.taxPass) && isNumber(value.taxPass.at) && isNonNegative(value.taxPass.amount))) &&
     (value.storedEnergy === undefined || (value.type === 'battery' && isNonNegative(value.storedEnergy) && value.storedEnergy <= 24))
   );
 }
@@ -550,6 +551,7 @@ function invariantFailure(state: GameState): string | null {
       field(`boats[${index}]: not on a water tile`, () => waterKeys.has(tileKey(boat))),
       field(`boats[${index}]: its marina or Pirate cove does not exist`, () => state.buildings.some((b) => b.id === boat.marinaId && b.type === (isCoveBoatFamily(boat.family) ? 'pirateCove' : 'marina'))),
     ]),
+    field('buildings: more than one Tax office', () => replanning || state.buildings.filter((building) => building.type === 'taxOffice').length <= 1),
     field('boats: two on one tile', () => !hasDuplicates((state.boats ?? []).map(tileKey))),
     ...(state.busLines ?? []).map((line, index) => field(`busLines[${index}]: a stop is unknown or not a bus stop or hub`, () => line.stops.every((id) => isStopOfKind(state, id, ['busStop', 'transitHub'])))),
     ...(state.transitLines ?? []).map((line, index) => {

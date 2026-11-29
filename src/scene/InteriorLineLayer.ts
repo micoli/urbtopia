@@ -6,6 +6,15 @@ const BELT_TOP = 0.42;
 const PACKET_HEIGHT = 0.16;
 const TILES_PER_SECOND = 0.55;
 const SPACING = 1.3;
+// The height of the axis of a pneumatic tube of an Administrative interior, where the capsules ride; a capsule is a cylinder with rounded ends, long along the way it takes.
+const TUBE_AXIS = 0.78;
+const CAPSULE_RADIUS = 0.035;
+const CAPSULE_LENGTH = 0.1;
+const CAPSULE = new THREE.CapsuleGeometry(CAPSULE_RADIUS, CAPSULE_LENGTH, 3, 8).rotateX(Math.PI / 2);
+const CAPSULE_MATERIAL = new THREE.MeshStandardMaterial({ color: 0xf2efe4, roughness: 0.5 });
+const CAPSULE_CAP = new THREE.CylinderGeometry(CAPSULE_RADIUS + 0.004, CAPSULE_RADIUS + 0.004, 0.012, 8).rotateX(Math.PI / 2);
+const CAPSULE_CAP_MATERIAL = new THREE.MeshStandardMaterial({ color: 0xd4a83a, roughness: 0.4, metalness: 0.3 });
+
 // The size of a Good on a Line, which the Goods of the Oven and of the Display counter have too.
 export const ITEM_SCALE = 0.9;
 
@@ -57,6 +66,8 @@ export class InteriorLineLayer {
   readonly root = new THREE.Group();
   // The picture of a Good, or null while its model is not loaded.
   itemOf: (good: string) => THREE.Object3D | null = () => null;
+  // The Files of an Administrative interior ride in pneumatic capsules along the axis of the tubes, not in crates on a belt.
+  capsules = false;
   private ways: Way[] = [];
   private speed = 1;
   private time = 0;
@@ -74,9 +85,9 @@ export class InteriorLineLayer {
       const bakedAt = path.baked ? lengthOf(points.slice(0, path.baked.from + 1)) : length;
       const packets = Array.from({ length: count }, (): Packet => {
         const holder = new THREE.Group();
-        const crate: THREE.Object3D = path.coal ? new THREE.Mesh(LUMP, LUMP_MATERIAL) : new THREE.Mesh(BODY, BODY_MATERIAL);
-        crate.position.y = PACKET_HEIGHT / 2;
-        if (!path.coal) crate.add(new THREE.Mesh(TAPE, TAPE_MATERIAL).translateY(PACKET_HEIGHT / 2));
+        const crate: THREE.Object3D = this.capsules ? this.capsule() : path.coal ? new THREE.Mesh(LUMP, LUMP_MATERIAL) : new THREE.Mesh(BODY, BODY_MATERIAL);
+        crate.position.y = this.capsules ? 0 : PACKET_HEIGHT / 2;
+        if (!path.coal && !this.capsules) crate.add(new THREE.Mesh(TAPE, TAPE_MATERIAL).translateY(PACKET_HEIGHT / 2));
         holder.add(crate);
         const item = path.baked ? this.itemOf(path.baked.good) : null;
         if (item) {
@@ -90,6 +101,12 @@ export class InteriorLineLayer {
       return { points, length, bakedAt, packets, phase };
     });
     this.place();
+  }
+
+  private capsule(): THREE.Object3D {
+    const body = new THREE.Mesh(CAPSULE, CAPSULE_MATERIAL);
+    for (const side of [-1, 1]) body.add(new THREE.Mesh(CAPSULE_CAP, CAPSULE_CAP_MATERIAL).translateZ(side * CAPSULE_LENGTH * 0.5));
+    return body;
   }
 
   // The pace of everything that moves, 1 with no bonus.
@@ -112,7 +129,7 @@ export class InteriorLineLayer {
       packets.forEach(({ holder, crate, item }, index) => {
         const distance = (this.time + ((index + phase) * length) / packets.length) % length;
         const { at, angle } = pointAt(points, distance);
-        holder.position.set(at.x, BELT_TOP, at.y);
+        holder.position.set(at.x, this.capsules ? TUBE_AXIS : BELT_TOP, at.y);
         holder.rotation.y = angle;
         const baked = item !== null && distance >= bakedAt;
         crate.visible = !baked;

@@ -196,6 +196,13 @@ export interface Building extends Coord {
   club?: ClubData;
   // Stands only: the Pirate cove they belong to.
   coveId?: number;
+  // Tax office only: its last hourly pass, the time it fell and the Urbs it took.
+  taxPass?: TaxPass;
+}
+
+export interface TaxPass {
+  at: number;
+  amount: number;
 }
 
 export interface Storage {

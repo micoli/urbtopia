@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { pairSchema } from '../buildings/tierSchema.ts';
 import { count, filled, localizedText } from '../economy/itemSchemas.ts';
-import { FACTORY_FIXTURE_ROLES, FIXTURE_CATEGORIES_ALL, FIXTURE_MEDIA, FIXTURE_SIDES, PORT_DIRECTIONS, HOME_FIXTURE_ROLES, PACK_SIZES, PRODUCTION_INTERIOR_KINDS, SERVICE_INTERIOR_KINDS } from './venueVocabulary.ts';
+import { FACTORY_FIXTURE_ROLES, FIXTURE_CATEGORIES_ALL, FIXTURE_MEDIA, FIXTURE_SIDES, PORT_DIRECTIONS, HOME_FIXTURE_ROLES, PACK_SIZES, ADMINISTRATIVE_INTERIOR_KINDS, PRODUCTION_INTERIOR_KINDS, SERVICE_INTERIOR_KINDS } from './venueVocabulary.ts';
 
 const common = {
   $schema: z.string().optional(),
@@ -79,7 +79,7 @@ export const fixtureSchema = z
       wall: z.literal(true).optional(),
     }),
     z.strictObject({
-      venue: z.enum(PRODUCTION_INTERIOR_KINDS),
+      venue: z.enum([...PRODUCTION_INTERIOR_KINDS, ...ADMINISTRATIVE_INTERIOR_KINDS]),
       ...common,
       // What the Fixture does on a Factory interior or a Packhouse interior: a Motor and a Pump are the sources of Drive and Flow, Gears, Shafts and Pipes carry them, a Machine uses them.
       role: z.enum(FACTORY_FIXTURE_ROLES).optional(),
@@ -102,7 +102,7 @@ export const fixtureSchema = z
       // A Shaft that turns the Drive the other way for everything it hands on: the Reverser.
       reverses: z.literal(true).optional(),
       // The role of the Staff that is assigned to the Fixture by hand: a baker to an Oven, a cheesemaker to a Cheese cellar, a cream maker to a Pasteuriser, a seller to a Display counter.
-      assigns: z.enum(['baker', 'seller', 'cheesemaker', 'creamMaker', 'miller', 'spinner', 'knitter', 'herder', 'farmhand', 'irrigator', 'restocker']).optional(),
+      assigns: z.enum(['baker', 'seller', 'cheesemaker', 'creamMaker', 'miller', 'spinner', 'knitter', 'herder', 'farmhand', 'irrigator', 'taxAgent', 'restocker']).optional(),
       // A Machine at the start of a Line on which the player picks the item that the Line carries: the Extractor of a Workshop.
       picks: z.literal(true).optional(),
       // An Exit of a Line: how far from the middle of its tile, toward its back, the Packets are drawn to go before they vanish; left out, they go through the hatch of the wall.

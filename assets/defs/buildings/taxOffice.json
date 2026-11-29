@@ -1,0 +1,60 @@
+{
+  "$schema": "../schemas/building.schema.json",
+  "kind": "taxOffice",
+  "section": "build.publicFacilities",
+  "cost": 2500,
+  "unlockCitizens": 800,
+  "requiresRoad": true,
+  "name": {
+    "en": "Tax office",
+    "fr": "Hôtel des impôts"
+  },
+  "description": {
+    "en": "Collects the Tax of the Homes and the Urbs of the Offices for the whole city, once an hour, even when you are away. Hire Tax agents to collect more. Only one can be built. Unlocks at {unlockCitizens} Citizens, costs {cost} Urbs; upgrades give {tierCount} Tiers.",
+    "fr": "Collecte les taxes des Homes et les Urbs des bureaux pour toute la ville, une fois par heure, même en votre absence. Embauchez des agents des taxes pour collecter davantage. Un seul peut être construit. Se débloque à {unlockCitizens} citoyens, coûte {cost} Urbs ; {tierCount} niveaux."
+  },
+  "tiers": [
+    {
+      "model": "buildings-tax-office-3x3-t1",
+      "footprint": [3, 3],
+      "power": 2
+    },
+    {
+      "model": "buildings-tax-office-3x3-t2",
+      "upgradeCost": {
+        "urbs": 1500
+      },
+      "power": 3
+    },
+    {
+      "model": "buildings-tax-office-3x3-t3",
+      "upgradeCost": {
+        "urbs": 3500
+      },
+      "power": 4
+    },
+    {
+      "model": "buildings-tax-office-3x3-t4",
+      "upgradeCost": {
+        "urbs": 7000
+      },
+      "power": 5
+    },
+    {
+      "model": "buildings-tax-office-3x3-t5",
+      "upgradeCost": {
+        "urbs": 14000
+      },
+      "power": 6
+    }
+  ],
+  "floorShell": {
+    "floor": "school-interior-floor",
+    "wall": "school-interior-wall",
+    "corner": "school-interior-wall-corner",
+    "cornerX": 0,
+    "cornerZ": 0,
+    "cornerRotation": 0
+  },
+  "unique": true
+}

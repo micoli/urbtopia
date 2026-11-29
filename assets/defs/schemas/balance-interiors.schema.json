@@ -18,7 +18,8 @@
             "type": "string",
             "enum": [
               "production",
-              "service"
+              "service",
+              "administrative"
             ]
           },
           "bonusModel": {
@@ -402,7 +403,8 @@
                 "librarian",
                 "nurse",
                 "doctor",
-                "surgeon"
+                "surgeon",
+                "taxAgent"
               ]
             },
             "additionalProperties": {
@@ -422,7 +424,8 @@
                     "knowledge",
                     "carePrimary",
                     "careDoctor",
-                    "careSurgeon"
+                    "careSurgeon",
+                    "collection"
                   ]
                 },
                 "posts": {
