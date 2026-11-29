@@ -12,6 +12,7 @@ import { isHomeType } from '../buildings/buildingDefinitions';
 import { OFFICE, isOfficeType } from './offices';
 import { TAX } from './economy';
 import { homeLevelOf } from '../architect/homeLevel';
+import { isTaxOfficePowered, taxCollectionShare, taxOfficeOf } from './taxOffice';
 
 export const BUDGET_HOURS = 24;
 
@@ -19,6 +20,8 @@ export interface CityBudget {
   expenses: { energy: number; transport: number; water: number; waste: number; ordinances: number; total: number };
   revenues: { tax: number; offices: number; total: number };
   net: number;
+  // What a powered Tax office takes without a tap: the share of the stock it takes at each pass, and what that comes to over 24 hours once the stock has settled; null without one.
+  automatic: { share: number; perDay: number } | null;
   // The most the Homes and Offices hold before the Urbs are collected; past it they earn nothing more.
   holdableRevenue: number;
   // Hours the Urbs in hand cover the expenses when nothing is collected; null when nothing is spent.
@@ -55,7 +58,12 @@ export function cityBudget(state: GameState, { energy, congestion, transport }: 
   const tax = taxPerHour * BUDGET_HOURS;
   const offices = officesPerHour * BUDGET_HOURS;
   const holdableRevenue = taxPerHour * TAX.capHours + officesPerHour * OFFICE.capHours;
+  const office = taxOfficeOf(state);
+  const share = office && isTaxOfficePowered(state, office, energy.supplied) ? taxCollectionShare(state, office) : null;
+  // A pass takes a share of the stock and what remains goes on to fill: the stock settles at the hourly flow over the share, and the cap of the Homes and of the Offices leaves out what exceeds it.
+  const automatic = share === null ? null : { share, perDay: tax * Math.min(1, TAX.capHours * share) + offices * Math.min(1, OFFICE.capHours * share) };
   const expensesPerHour = totalExpenses / BUDGET_HOURS;
-  const runwayHours = expensesPerHour > 0 ? state.urbs / expensesPerHour : null;
-  return { expenses: { ...expenses, total: totalExpenses }, revenues: { tax, offices, total: tax + offices }, net: tax + offices - totalExpenses, holdableRevenue, runwayHours };
+  const uncoveredPerHour = expensesPerHour - (automatic?.perDay ?? 0) / BUDGET_HOURS;
+  const runwayHours = uncoveredPerHour > 0 ? state.urbs / uncoveredPerHour : null;
+  return { expenses: { ...expenses, total: totalExpenses }, revenues: { tax, offices, total: tax + offices }, net: tax + offices - totalExpenses, automatic, holdableRevenue, runwayHours };
 }

@@ -15,7 +15,7 @@ interface BudgetSectionProps {
 const amount = (value: number) => <UrbsAmount value={Math.round(value)} thousandSeparator={" "}/>;
 
 export function BudgetSection({state, energy, transport, congestion}: BudgetSectionProps) {
-    const {revenues, expenses, net, holdableRevenue, runwayHours} = cityBudget(state, {energy, congestion, transport});
+    const {revenues, expenses, net, automatic, holdableRevenue, runwayHours} = cityBudget(state, {energy, congestion, transport});
     const offlineHours = GAME_CONFIG.offlineCapMs / 3_600_000;
     const hours = (value: number) => t('eco.budgetRunwayHours').replace('{hours}', value.toFixed(1));
     return <section id="eco-budget">
@@ -26,6 +26,7 @@ export function BudgetSection({state, energy, transport, congestion}: BudgetSect
             <LabeledList.Row label={t('eco.budgetTax')}>{amount(revenues.tax)}</LabeledList.Row>
             <LabeledList.Row label={t('eco.budgetOffices')}>{amount(revenues.offices)}</LabeledList.Row>
             <LabeledList.Row label={"total"}><u>{amount(revenues.total)}</u></LabeledList.Row>
+            {automatic && <LabeledList.Row label={`${t('eco.budgetAutomatic')} · ${Math.round(automatic.share * 100)} %`}>{amount(automatic.perDay)}</LabeledList.Row>}
             <LabeledList.Row label={t('eco.budgetHoldable')}>{amount(holdableRevenue)}</LabeledList.Row>
         </LabeledList>
         <hr/>

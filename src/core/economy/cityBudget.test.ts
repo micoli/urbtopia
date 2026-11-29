@@ -28,3 +28,34 @@ describe('city budget over 24 hours', () => {
     expect(budget.runwayHours).toBe(budget.expenses.total > 0 ? 1_000 / (budget.expenses.total / BUDGET_HOURS) : null);
   });
 });
+
+describe('city budget with a Tax office', () => {
+  const HOUR = 3_600_000;
+  const home = { ...createBuilding(1, 'home', 55, 57, 0), tier: 8 };
+  const office = createBuilding(2, 'taxOffice', 60, 57, 0);
+  const costly = (state: ReturnType<typeof newGame>) => ({ ...state, urbs: 5_000, politics: { ...state.politics!, adopted: ['wasteSorting' as const] } });
+  const city = (buildings: typeof home[], powered: boolean) => costly({ ...newGame({ seed: 'budget-tax-office', now: 0 }), buildings, adaptationUntil: powered ? 1_000 * HOUR : 0 });
+
+  it('has no automatic collection without a Tax office', () => {
+    expect(budgetOf(city([home], true)).automatic).toBeNull();
+  });
+
+  it('counts the Tax the Tax office takes by itself, once the stock has settled', () => {
+    const budget = budgetOf(city([home, office], true));
+    expect(budget.automatic).not.toBeNull();
+    expect(budget.automatic!.share).toBeCloseTo(0.2);
+    expect(budget.automatic!.perDay).toBeCloseTo(budget.revenues.tax * Math.min(1, TAX.capHours * 0.2) + budget.revenues.offices);
+  });
+
+  it('counts nothing while the Tax office has no power', () => {
+    expect(budgetOf(city([home, office], false)).automatic).toBeNull();
+  });
+
+  it('lets the Urbs last for ever when the automatic collection covers the expenses', () => {
+    const without = budgetOf(city([home], true));
+    expect(without.expenses.total).toBeGreaterThan(0);
+    expect(without.runwayHours).not.toBeNull();
+    expect(budgetOf(city([home, office], true)).runwayHours).toBeNull();
+  });
+});
+
