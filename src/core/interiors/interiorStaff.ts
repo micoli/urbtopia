@@ -5,14 +5,14 @@ import { modelFileOf } from '../models/modelFiles';
 import { STAFF } from '../venues/staff';
 import { valueByTier } from './valueByTier';
 
-export type InteriorFamily = 'production' | 'service' | 'home';
+export type InteriorFamily = 'production' | 'service' | 'administrative' | 'home';
 
 // How the bonus of a Production interior is computed: its own formula (the Factory, the Packhouse), the Machines alone, a Line of crates, or a Line whose Staff are assigned by hand to the Fixtures that carry their part (a baker to an Oven, a seller to a Display counter).
 export type InteriorBonusModel = 'factory' | 'packhouse' | 'machines' | 'line' | 'assigned' | 'engineRoom';
 
 type DeclaredInteriorFamily = Exclude<InteriorFamily, 'home'>;
 
-export type InteriorPart = 'speed' | 'yield' | 'salesRate' | 'cheeseYield' | 'creamYield' | 'capacity' | 'schooling' | 'knowledge' | 'carePrimary' | 'careDoctor' | 'careSurgeon';
+export type InteriorPart = 'speed' | 'yield' | 'salesRate' | 'cheeseYield' | 'creamYield' | 'capacity' | 'schooling' | 'knowledge' | 'carePrimary' | 'careDoctor' | 'careSurgeon' | 'collection';
 
 // A Machine, named by its family, feeds at most `max` of the Fixtures `to`, named by their family or their role, that its Line reaches.
 export interface LineFeed {

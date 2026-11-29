@@ -254,6 +254,8 @@ const taxOfficeBuilding = z.strictObject({
   ...sited,
   ...panelled,
   unique: z.literal(true).optional(),
+  // The Administrative interior of the Tax office: the models of its floor, its walls and its corner post.
+  floorShell: interiorShell.optional(),
   tiers: tiersOf({ ...homeLook, power: positive }, ['model', 'footprint', 'power']),
 });
 

@@ -9,7 +9,7 @@ import { modelFileOf } from '../models/modelFiles';
 import { expandFixtureTemplate, type FixtureTemplate } from './fixtureExpansion';
 import type { FixtureDefinition } from './fixtureSchema';
 import { VENUE_TYPES } from './profiles';
-import type { PRODUCTION_INTERIOR_KINDS, SERVICE_INTERIOR_KINDS, FactoryFixtureRole, HomeFixtureRole, FixtureCategory, FixturePort, PackSize } from './venueVocabulary';
+import type { ADMINISTRATIVE_INTERIOR_KINDS, PRODUCTION_INTERIOR_KINDS, SERVICE_INTERIOR_KINDS, FactoryFixtureRole, HomeFixtureRole, FixtureCategory, FixturePort, PackSize } from './venueVocabulary';
 
 export type { FixtureCategory };
 
@@ -23,7 +23,7 @@ export const FIXTURE_CATEGORIES = {
 } as unknown as Record<FixtureVenue, readonly FixtureCategory[]>;
 
 // What a Fixture can be placed in: a Venue, a Factory interior, a Packhouse interior or a Home interior.
-export type FixtureVenue = VenueType | (typeof PRODUCTION_INTERIOR_KINDS)[number] | (typeof SERVICE_INTERIOR_KINDS)[number] | 'home';
+export type FixtureVenue = VenueType | (typeof PRODUCTION_INTERIOR_KINDS)[number] | (typeof SERVICE_INTERIOR_KINDS)[number] | (typeof ADMINISTRATIVE_INTERIOR_KINDS)[number] | 'home';
 
 export interface FixtureSpec {
   venue: FixtureVenue;

@@ -1,6 +1,6 @@
 # The Administrative interior opens
 
-Status: ready-for-agent
+Status: resolved
 Spec: ../spec.md
 Blocked by: 01
 
@@ -10,8 +10,8 @@ A fourth Interior family, `administrative`, declared in the Interior profile (ne
 
 ## Acceptance criteria
 
-- [ ] The Interior profile of `taxOffice` declares the family, a grid that grows with the Tier, the sections of its build menu and the Staff roles (Tax agent, Technician).
-- [ ] The room opens from the side panel and from its floating button, and closes like the other interiors; a Tax office with an empty floor works as in ticket 2.
-- [ ] It is not a Venue: no Takings, Visitors, Rank or events.
-- [ ] The commands that edit an interior (ADR 0083) work on it: place, move, rotate, sell a Fixture.
-- [ ] Texts in English and French.
+- [x] The Interior profile of `taxOffice` declares the family, a grid that grows with the Tier, the sections of its build menu and the Staff roles (Tax agent, Technician).
+- [x] The room opens from the side panel and from its floating button, and closes like the other interiors; a Tax office with an empty floor works as in ticket 2.
+- [x] It is not a Venue: no Takings, Visitors, Rank or events.
+- [x] The commands that edit an interior (ADR 0083) work on it: place, move, rotate, sell a Fixture.
+- [x] Texts in English and French.

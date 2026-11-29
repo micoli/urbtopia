@@ -1,4 +1,4 @@
-import { isProductionInteriorKind, isServiceInteriorKind } from '../core/venues/venueVocabulary';
+import { isAdministrativeInteriorKind, isProductionInteriorKind, isServiceInteriorKind } from '../core/venues/venueVocabulary';
 import type { FixtureVenue, VenueType } from '../core';
 import { definitionOf } from '../core/buildings/buildingDefinitions';
 import { VENUE_CUSTOMER_MODELS } from '../core/infrastructure/infrastructure';
@@ -16,6 +16,6 @@ export const RESTOCKER_MODEL = VENUE_STAFF_MODELS.hotel[1]!;
 // A Factory interior and a Home interior have no crowd; a Library and a Hospital show Readers and Patients, drawn with the models of the customers.
 export const venueCrowdModelsOf = (venue: FixtureVenue): readonly string[] => {
   if (venue === 'library' || venue === 'hospital') return VENUE_CUSTOMER_MODELS;
-  if (venue === 'home' || isProductionInteriorKind(venue) || isServiceInteriorKind(venue)) return [];
+  if (venue === 'home' || isProductionInteriorKind(venue) || isServiceInteriorKind(venue) || isAdministrativeInteriorKind(venue)) return [];
   return [...new Set([...VENUE_CUSTOMER_MODELS, ...VENUE_STAFF_MODELS[venue]])];
 };

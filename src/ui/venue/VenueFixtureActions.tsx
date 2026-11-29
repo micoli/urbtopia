@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import { FIXTURES, conditionOf, fixtureRefund, homeFixtureRefund, canAssignStaff, hasProductionInterior, hasServiceInterior, isBroken, isInteriorBuilding, isHomeType, needsRepair, repairCost, WEAR } from '../../core';
+import { FIXTURES, conditionOf, fixtureRefund, homeFixtureRefund, canAssignStaff, hasFloorEngine, hasServiceInterior, isBroken, isInteriorBuilding, isHomeType, needsRepair, repairCost, WEAR } from '../../core';
 import { t } from '../../i18n/t';
 import { gameStore } from '../../store/gameStore';
 import { venueStore } from '../../store/venueStore';
@@ -29,7 +29,7 @@ export function VenueFixtureActions({ venueId }: VenueFixtureActionsProps) {
     const building = store.state.buildings.find(candidate => candidate.id === venueId);
     return (building?.venue?.fixtures ?? building?.interior?.fixtures)?.find(candidate => candidate.id === (movingId ?? placedId));
   });
-  const interiorOwner = useGame(store => store.state.buildings.find(candidate => candidate.id === venueId && hasProductionInterior(candidate)));
+  const interiorOwner = useGame(store => store.state.buildings.find(candidate => candidate.id === venueId && hasFloorEngine(candidate)));
   const onFloor = useGame(store => store.state.buildings.some(candidate => candidate.id === venueId && isInteriorBuilding(candidate)));
   const inHome = useGame(store => store.state.buildings.some(candidate => candidate.id === venueId && isHomeType(candidate.type)));
   const inService = useGame(store => store.state.buildings.some(candidate => candidate.id === venueId && hasServiceInterior(candidate)));

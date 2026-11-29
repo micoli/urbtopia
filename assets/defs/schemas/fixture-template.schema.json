@@ -37,7 +37,8 @@
           "farm",
           "coalPlant",
           "geothermalPlant",
-          "hydroPlant"
+          "hydroPlant",
+          "taxOffice"
         ]
       }
     },
@@ -68,7 +69,8 @@
           "farm",
           "coalPlant",
           "geothermalPlant",
-          "hydroPlant"
+          "hydroPlant",
+          "taxOffice"
         ]
       },
       "additionalProperties": {
@@ -103,7 +105,8 @@
           "farm",
           "coalPlant",
           "geothermalPlant",
-          "hydroPlant"
+          "hydroPlant",
+          "taxOffice"
         ]
       },
       "additionalProperties": {

@@ -163,7 +163,7 @@ type VenueMessageKey =
   | 'home.interior.comfort'
   | 'home.interior.wellbeing'
   | 'home.interior.wellbeingShort'
-  | `interior.open.${'arcade' | 'supermarket' | 'hotel' | 'restaurant' | 'factory' | 'packhouse' | 'mill' | 'workshop' | 'bakery' | 'dairy' | 'storehouse' | 'vault' | 'materialDepot' | 'recyclingPlant' | 'coalPlant' | 'hydroPlant' | 'geothermalPlant' | 'largeGeothermalPlant' | 'textileMill' | 'knitwearFactory' | 'livestockFarm' | 'farm' | 'school' | 'library' | 'hospital'}`
+  | `interior.open.${'taxOffice' | 'arcade' | 'supermarket' | 'hotel' | 'restaurant' | 'factory' | 'packhouse' | 'mill' | 'workshop' | 'bakery' | 'dairy' | 'storehouse' | 'vault' | 'materialDepot' | 'recyclingPlant' | 'coalPlant' | 'hydroPlant' | 'geothermalPlant' | 'largeGeothermalPlant' | 'textileMill' | 'knitwearFactory' | 'livestockFarm' | 'farm' | 'school' | 'library' | 'hospital'}`
   | 'factory.interior.linked'
   | 'factory.interior.speed'
   | 'factory.interior.yield'
@@ -526,6 +526,8 @@ const texts: Record<Exclude<VenueMessageKey, `venue.fixture.${FixtureId}`>, read
   'interior.roleEffect.stocker': ['Puts the crates away: more room in the storage', "Range les caisses : plus de place dans le stockage"],
   'interior.role.teacher': ['Teacher', 'Enseignant'],
   'interior.roleEffect.teacher': ['Teaches better: more Knowledge from this School', "Enseigne mieux : plus de Savoir pour cette école"],
+  'interior.role.taxAgent': ['Tax agent', 'Agent des impôts'],
+  'interior.roleEffect.taxAgent': ['Collects more of the Tax and of the Office Urbs at each pass of the Tax office', "Collecte une plus grande part des taxes et des Urbs des bureaux à chaque passage de l'hôtel des impôts"],
   'interior.role.librarian': ['Librarian', 'Bibliothécaire'],
   'interior.roleEffect.librarian': ['Spreads more Knowledge from this Library', "Diffuse plus de Savoir depuis cette bibliothèque"],
   'interior.role.nurse': ['Nurse', 'Infirmier'],
@@ -612,6 +614,7 @@ const texts: Record<Exclude<VenueMessageKey, `venue.fixture.${FixtureId}`>, read
   'interior.open.knitwearFactory': ['Open the Knitwear factory interior', "Ouvrir l'intérieur de la tricoterie"],
   'interior.open.farm': ['Open the Farm interior', "Ouvrir l'intérieur de la ferme"],
   'interior.open.livestockFarm': ['Open the Livestock farm interior', "Ouvrir l'intérieur de l'élevage"],
+  'interior.open.taxOffice': ['Open the offices', "Ouvrir les bureaux"],
   'interior.open.school': ['Open the School interior', "Ouvrir l'intérieur de l'école"],
   'interior.open.library': ['Open the Library interior', "Ouvrir l'intérieur de la bibliothèque"],
   'interior.open.hospital': ['Open the Hospital interior', "Ouvrir l'intérieur de l'hôpital"],

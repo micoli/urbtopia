@@ -1,4 +1,4 @@
-import { hasProductionInterior, hasServiceInterior, interiorUnlockCitizensOf, isInteriorUnlocked, type Building } from '../../core';
+import { hasFloorEngine, hasServiceInterior, interiorUnlockCitizensOf, isInteriorUnlocked, type Building } from '../../core';
 import type { MessageKey } from '../../i18n/messages';
 import { t } from '../../i18n/t';
 import { venueStore } from '../../store/venueStore';
@@ -14,7 +14,7 @@ interface InteriorButtonProps {
 // Opens the interior of a Factory, a Packhouse, a Mill, a Bakery, a Dairy, a Storehouse, a School, a Library or a Hospital in the same view as the interior of a Venue. They open once the city has enough Citizens.
 export function InteriorButton({ building }: InteriorButtonProps) {
   const unlocked = useGame(store => isInteriorUnlocked(store.state, building.type));
-  if (!hasProductionInterior(building) && !hasServiceInterior(building)) return null;
+  if (!hasFloorEngine(building) && !hasServiceInterior(building)) return null;
   return (
     <>
       <ActionButton variant="primary" block disabled={!unlocked} onClick={() => venueStore.getState().open(building.id)}>

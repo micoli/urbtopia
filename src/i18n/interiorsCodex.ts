@@ -40,6 +40,7 @@ const texts = {
   'codex.interiors.liveRow': ['Tier {tier} · {fixtures} pieces', 'Niveau {tier} · {fixtures} pièces'],
   'codex.interiors.furniture': ['Quality of the furniture', 'Qualité du mobilier'],
   'codex.interiors.part.speed': ['Speed', 'Vitesse'],
+  'codex.interiors.part.collection': ['Collection', 'Collecte'],
   'codex.interiors.part.yield': ['Yield', 'Rendement'],
   'codex.interiors.part.salesRate': ['Sales rate', 'Cadence de vente'],
   'codex.interiors.part.cheeseYield': ['Cheese yield', 'Rendement en fromage'],

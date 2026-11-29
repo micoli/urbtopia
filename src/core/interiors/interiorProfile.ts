@@ -64,3 +64,6 @@ export const interiorProfileOf = (type: BuildingType): InteriorProfile | undefin
 
 // A building with a Production interior, whatever kind of Fixtures it takes.
 export const hasProductionInteriorType = (type: string): boolean => interiorProfileOf(type as BuildingType)?.family === 'production';
+
+// A Production interior or an Administrative one: the floors that run on the engine of the Factory interior.
+export const hasFloorEngineType = (type: string): boolean => hasProductionInteriorType(type) || interiorProfileOf(type as BuildingType)?.family === 'administrative';

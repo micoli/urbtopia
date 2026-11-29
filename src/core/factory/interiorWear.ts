@@ -6,7 +6,7 @@ import { STAFF } from '../venues/staff';
 import { drawBreakdowns, technicianRepairs, wearFixtures } from '../venues/wear';
 import { isVenuePowered } from '../venues/venues';
 import type { Building, BuildingType, InteriorData, GameState } from '../engine/state';
-import { hasProductionInteriorType, interiorProfileOf } from '../interiors/interiorProfile';
+import { hasFloorEngineType, interiorProfileOf } from '../interiors/interiorProfile';
 import { maxTierOf } from '../economy/tiers';
 import { engineRoomMotionOf } from './engineRoomCircuits';
 import { interiorUsageOf, interiorUsageWeightsOf } from './interiorLinks';
@@ -21,7 +21,7 @@ export const minTierOfTechnician = (type: BuildingType = 'factory'): number => {
 
 export const technicianPostsOf = (tier: number, type: BuildingType = 'factory'): number => interiorProfileOf(type)?.technicianPosts(tier) ?? 0;
 
-const hasInterior = (building: Building): building is Building & { interior: InteriorData } => hasProductionInteriorType(building.type) && building.interior !== undefined;
+const hasInterior = (building: Building): building is Building & { interior: InteriorData } => hasFloorEngineType(building.type) && building.interior !== undefined;
 
 export const restockerPostsOf = (tier: number, type: BuildingType = 'packhouse'): number => valueByTier(type === 'factory' ? interiorBalance.restockerPosts : packhouseBalance.restockerPosts, tier);
 
