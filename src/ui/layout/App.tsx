@@ -2,6 +2,7 @@ import { Fragment, lazy, Suspense, useEffect } from 'react';
 import { useStore } from 'zustand';
 import { prefsStore } from '../../i18n/prefsStore';
 import { LegacyLayout } from './LegacyLayout';
+import { ModernLayout } from './ModernLayout';
 import { Overlays } from './Overlays';
 import { SceneCanvas } from './SceneCanvas';
 import { isDevelopmentHost } from '../../devtools/isDevelopmentHost';
@@ -23,7 +24,7 @@ export function App() {
   const analytics = useStore(uiStore, (store) => store.analyticsLayer !== null);
 
   useEffect(() => {
-    document.documentElement.dataset.layout = layout;
+    document.documentElement.dataset.layout = interfaceMode === 'legacy' ? layout : 'modern';
     document.documentElement.dataset.interfaceMode = interfaceMode;
     document.documentElement.dataset.interfaceTheme = interfaceTheme;
     document.documentElement.lang = language;
@@ -34,7 +35,7 @@ export function App() {
       {DevTools && isDevelopmentHost(window.location.hostname) ? <Suspense fallback={null}><DevTools /></Suspense> : null}
       <Fragment key={language}>
         <Overlays />
-        {streetView ? <StreetViewHud /> : analytics ? null : <LegacyLayout layout={layout} />}
+        {streetView ? <StreetViewHud /> : analytics ? null : interfaceMode === 'legacy' ? <LegacyLayout layout={layout} /> : <ModernLayout mode={interfaceMode} />}
       </Fragment>
     </>
   );
