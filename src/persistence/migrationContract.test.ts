@@ -128,6 +128,23 @@ describe('Challenge progress in the save', () => {
   });
 });
 
+describe('Puzzle claims in the save', () => {
+  const v14 = JSON.parse(fixtureText(14));
+  const load = (value: unknown) => parseEnvelope(JSON.stringify({ ...v14, state: { ...v14.state, puzzleClaims: value } }));
+
+  it('keeps the claims', () => {
+    const loaded = load([{ seed: 'daily-puzzle-2026-11-30', difficulty: 'hard', urbs: 24 }]);
+    if (!loaded.ok) throw new Error(loaded.reason);
+    expect(loaded.state.puzzleClaims).toHaveLength(1);
+  });
+
+  it('refuses damaged claims', () => {
+    for (const damaged of ['nope', [{ seed: '', difficulty: 'easy', urbs: 1 }], [{ seed: 's', difficulty: 'insane', urbs: 1 }], [{ seed: 's', difficulty: 'easy', urbs: 0 }]]) {
+      expect(load(damaged), JSON.stringify(damaged)).toMatchObject({ ok: false, reason: 'invalid-state' });
+    }
+  });
+});
+
 describe('Challenge claims in the save', () => {
   const v14 = JSON.parse(fixtureText(14));
   const load = (value: unknown) => parseEnvelope(JSON.stringify({ ...v14, state: { ...v14.state, challengeClaims: value } }));

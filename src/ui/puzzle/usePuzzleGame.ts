@@ -18,6 +18,7 @@ export interface PuzzleView {
   // What a run of the Parts on the board does, worked out once the player presses Run.
   trajectory: Trajectory | undefined;
   willSolve: boolean;
+  reward: number;
 }
 
 export function usePuzzleGame(puzzle: Puzzle): PuzzleView {
@@ -25,6 +26,7 @@ export function usePuzzleGame(puzzle: Puzzle): PuzzleView {
   const held = useStore(puzzleStore, (store) => store.held);
   const phase = useStore(puzzleStore, (store) => store.phase);
   const solved = useStore(puzzleStore, (store) => store.solved);
+  const reward = useStore(puzzleStore, (store) => store.reward);
   const tray = useMemo(() => {
     const counts = new Map<string, number>();
     for (const kind of remainingInventory(puzzle, editor)) counts.set(kind, (counts.get(kind) ?? 0) + 1);
@@ -38,5 +40,5 @@ export function usePuzzleGame(puzzle: Puzzle): PuzzleView {
     const trajectory = runBall(puzzle.board, editor.parts);
     return { trajectory, willSolve: trajectory.landed && puzzle.board.aims.every((aim) => isMet(aim, trajectory)) };
   }, [phase, puzzle, editor.parts]);
-  return { puzzle, phase, solved, parts: editor.parts, tray, held, free, canUndo: editor.past.length > 0, trajectory: run.trajectory, willSolve: run.willSolve };
+  return { puzzle, phase, solved, parts: editor.parts, tray, held, free, canUndo: editor.past.length > 0, trajectory: run.trajectory, willSolve: run.willSolve, reward };
 }

@@ -22,6 +22,10 @@ export type DropTarget = { cell: Cell } | 'tray' | null;
 
 export interface PuzzleStore {
   puzzle: Puzzle | null;
+  seed: string | null;
+  difficulty: Difficulty | null;
+  // The Urbs the City was paid for the run that has just solved the puzzle; nothing when it was already paid.
+  reward: number;
   drag: Drag | null;
   editor: Editor;
   held: Held;
@@ -35,7 +39,7 @@ export interface PuzzleStore {
   undo: () => void;
   clear: () => void;
   run: () => void;
-  finishRun: (solved: boolean) => void;
+  finishRun: (solved: boolean, reward?: number) => void;
   reset: () => void;
   // For the dev tools: puts the witness of the puzzle on the board, as one edit that can be undone.
   solveForDev: () => void;
@@ -53,14 +57,16 @@ const CLICK_AFTER_DRAG_MS = 250;
 export const dragJustEnded = (): boolean => performance.now() - dragEndedAt < CLICK_AFTER_DRAG_MS;
 
 const sameCell = (a: Cell, b: Cell) => a.x === b.x && a.y === b.y;
-const EMPTY = { editor: newEditor(), held: null, phase: 'edit', solved: false, drag: null } as const;
+const EMPTY = { editor: newEditor(), held: null, phase: 'edit', solved: false, reward: 0, drag: null } as const;
 
 // The Contraption in progress lives here and is never saved: leaving the screen drops it.
 export const puzzleStore = createStore<PuzzleStore>((set, get) => ({
   puzzle: null,
+  seed: null,
+  difficulty: null,
   ...EMPTY,
-  open: (seed, difficulty) => set({ puzzle: generatePuzzle(seed, difficulty), ...EMPTY }),
-  close: () => set({ puzzle: null, ...EMPTY }),
+  open: (seed, difficulty) => set({ puzzle: generatePuzzle(seed, difficulty), seed, difficulty, ...EMPTY }),
+  close: () => set({ puzzle: null, seed: null, difficulty: null, ...EMPTY }),
   pickKind: (kind) => {
     const { held, phase } = get();
     if (phase !== 'edit') return;
@@ -102,8 +108,8 @@ export const puzzleStore = createStore<PuzzleStore>((set, get) => ({
   run: () => {
     if (get().phase === 'edit') set({ phase: 'run', held: null });
   },
-  finishRun: (solved) => set({ phase: 'done', solved }),
-  reset: () => set({ phase: 'edit', solved: false }),
+  finishRun: (solved, reward = 0) => set({ phase: 'done', solved, reward }),
+  reset: () => set({ phase: 'edit', solved: false, reward: 0 }),
   solveForDev: () => {
     const { puzzle, editor, phase } = get();
     if (!puzzle || phase !== 'edit') return;

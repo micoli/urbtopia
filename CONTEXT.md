@@ -1311,7 +1311,7 @@ A Challenge renewed every day at 07:00 Paris time by the server, paid in Urbs, p
 _Avoid_: Daily quest
 
 **Daily puzzle**:
-A puzzle played once a day per Player account, listed at the top of the Events tab of the Market window. Three Daily puzzles are published every day at 07:00 Paris time (easy, medium, hard), the same for every Player; the player picks one and wins at most once a day, a fixed amount of Urbs set by its difficulty and paid to the active City. It needs the player to be signed in. A failed or abandoned attempt costs nothing and can be replayed until the next 07:00, the Contraption of an unfinished attempt never being saved. The player runs and resets the Contraption freely before the Aim is reached. Each is always solvable. Solving one counts towards the Medals of its Player account.
+A puzzle played once a day per Player account, listed at the top of the Events tab of the Market window. Three Daily puzzles are published every day at 07:00 Paris time (easy, medium, hard), the same for every Player; the player picks one and is paid for each difficulty at most once a day, as many Urbs as the active City has Citizens (once for an easy puzzle, twice for a medium one, four times for a hard one), paid to that City. It needs the player to be signed in. A failed or abandoned attempt costs nothing and can be replayed until the next 07:00, the Contraption of an unfinished attempt never being saved. The player runs and resets the Contraption freely before the Aim is reached. Each is always solvable. Solving one counts towards the Medals of its Player account.
 _Avoid_: Daily quest, Minigame (a Casino game), Challenge (a delivery goal)
 
 **Part**:
