@@ -28,15 +28,28 @@ export function ModernRadialMenu({ actions, wheel }: { actions: NavAction[]; whe
   useEffect(() => {
     if (!open) return;
     menu.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
-    const dismiss = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      setOpen(false);
-      trigger.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setOpen(false);
+        trigger.current?.focus();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const buttons = menu.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+      if (!buttons?.length) return;
+      const active = document.activeElement;
+      if (event.shiftKey && active === buttons[0]) {
+        event.preventDefault();
+        trigger.current?.focus();
+      } else if (!event.shiftKey && active === trigger.current) {
+        event.preventDefault();
+        buttons[0]?.focus();
+      }
     };
-    document.addEventListener('keydown', dismiss, true);
-    return () => document.removeEventListener('keydown', dismiss, true);
+    document.addEventListener('keydown', handleKeyDown, true);
+    return () => document.removeEventListener('keydown', handleKeyDown, true);
   }, [open]);
 
   const dismiss = () => {

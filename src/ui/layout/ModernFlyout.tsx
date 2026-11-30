@@ -14,8 +14,12 @@ export function ModernFlyout() {
   if (!flyout || replanning) return null;
   const close = () => {
     closeFlyout(flyout);
-    document.querySelector<HTMLElement>('.modern-rail [data-action="' + (flyout === 'land' ? 'parcels' : flyout) + '"]:not(:disabled)')
-      ?.focus();
+    requestAnimationFrame(() => {
+      const action = flyout === 'land' ? 'parcels' : flyout;
+      const trigger = document.querySelector<HTMLElement>('.modern-rail [data-action="' + action + '"], .modern-radial-trigger')
+        ?? document.querySelector<HTMLElement>('.modern-rail [data-action="more"]');
+      trigger?.focus();
+    });
   };
   return (
     <aside className="modern-flyout" aria-label={t(titles[flyout])} aria-controls={id} onKeyDown={(event) => {

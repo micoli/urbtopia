@@ -28,7 +28,8 @@ function MarketModalDialog() {
   const backdrop = useBackdropClose(close);
   const modern = mode !== 'legacy';
   const eventWindow = modern && tab === 'events';
-  const title = t(eventWindow ? 'market.tab.events' : 'dock.market');
+  const marketTitle = modern ? 'market.title' : 'dock.market';
+  const title = t(eventWindow ? 'market.tab.events' : marketTitle);
   if (!open) return null;
   return (
     <div className="dialog-backdrop window-backdrop" {...backdrop}>

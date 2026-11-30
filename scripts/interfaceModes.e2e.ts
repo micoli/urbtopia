@@ -1,0 +1,184 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function seedCity(page: Page) {
+  await page.evaluate(async () => {
+    const { gameStore } = await import('../src/store/gameStore.ts');
+    const { newGame, createBuilding } = await import('../src/core/index.ts');
+    const state = newGame({ seed: 'interface-modes', now: Date.now(), tutorial: false });
+    gameStore.getState().replaceState({
+      ...state,
+      marketUnlocked: true,
+      buildings: [createBuilding(50, 'storehouse', 64, 64, 0)],
+      nextId: 51,
+      storage: { materials: { wood: 12 }, goods: { tools: 20 } },
+    });
+  });
+}
+
+async function start(page: Page) {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('urbtopia-prefs')) localStorage.setItem('urbtopia-prefs', JSON.stringify({ language: 'fr', layout: 'A' }));
+  });
+  await page.goto('/?e2e');
+  await expect(page.locator('#splash')).toHaveCount(0, { timeout: 30_000 });
+  await seedCity(page);
+}
+
+async function displaySettings(page: Page) {
+  await page.getByRole('button', { name: 'Réglages', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Réglages' });
+  await dialog.getByRole('tab', { name: 'Affichage' }).click();
+  return dialog;
+}
+
+for (const mobile of [false, true]) {
+  test.describe(mobile ? 'interface modes on a phone' : 'interface modes on a desktop', () => {
+    test.use({ viewport: mobile ? { width: 320, height: 800 } : { width: 1280, height: 900 }, hasTouch: mobile, isMobile: mobile });
+
+    test('switches modes without replacing the scene and restores the legacy layout', async ({ page }) => {
+      test.setTimeout(60_000);
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await start(page);
+      const root = page.locator('html');
+      await expect(root).toHaveAttribute('data-layout', 'A');
+      await page.locator('.scene-canvas').evaluate((canvas) => canvas.setAttribute('data-test-kept', 'yes'));
+      let settings = await displaySettings(page);
+      await expect(settings.getByRole('radio', { name: 'Sombre' })).toBeChecked();
+      await settings.getByRole('radio', { name: 'Clair' }).click();
+      await expect(root).toHaveAttribute('data-layout', 'A');
+      await expect(settings).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await settings.getByRole('radio', { name: 'Sombre' }).click();
+      await expect(settings).toHaveCSS('background-color', 'rgb(16, 20, 32)');
+      await settings.getByRole('radio', { name: 'Clair' }).click();
+      await settings.getByRole('radio', { name: 'Belvédère' }).click();
+      await expect(root).toHaveAttribute('data-interface-mode', 'belvedere');
+      await expect(root).toHaveAttribute('data-interface-theme', 'light');
+      await settings.getByRole('radio', { name: 'Sombre' }).click();
+      await expect(root).toHaveAttribute('data-interface-theme', 'dark');
+      await settings.getByRole('radio', { name: 'Centre de contrôle' }).click();
+      await expect(root).toHaveAttribute('data-interface-mode', 'control-center');
+      await expect(root).toHaveAttribute('data-interface-theme', 'dark');
+      const expand = settings.getByRole('button', { name: 'Agrandir la fenêtre' });
+      await expand.click();
+      await expect(page.locator('[data-expanded-window="true"]')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(expand).toBeFocused();
+      await expect(settings.getByRole('tab', { name: 'Affichage', selected: true })).toBeVisible();
+      await settings.getByRole('radio', { name: 'Clair' }).click();
+      await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
+      await expect(page.locator('.modern-city-hud__row')).toHaveCount(3);
+      await expect(page.locator('.scene-canvas')).toHaveAttribute('data-test-kept', 'yes');
+
+      await page.reload();
+      await expect(page.locator('#splash')).toHaveCount(0, { timeout: 30_000 });
+      await expect(root).toHaveAttribute('data-interface-mode', 'control-center');
+      await expect(root).toHaveAttribute('data-interface-theme', 'light');
+      settings = await displaySettings(page);
+      await settings.getByRole('radio', { name: 'Legacy' }).click();
+      await expect(root).toHaveAttribute('data-layout', 'A');
+      await expect(settings.getByRole('radio', { name: 'Barres', exact: true })).toBeChecked();
+      await expect(settings.getByRole('radio', { name: 'Clair' })).toBeChecked();
+      await expect(settings).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      expect(errors).toEqual([]);
+    });
+
+    test('keeps real market, events, catalog and selection actions available', async ({ page }) => {
+      test.setTimeout(60_000);
+      await start(page);
+      const settings = await displaySettings(page);
+      await settings.getByRole('radio', { name: mobile ? 'Centre de contrôle' : 'Belvédère' }).click();
+      await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
+
+      const rail = page.getByRole('navigation', { name: 'Navigation' });
+      await rail.getByRole('button', { name: 'Construire', exact: true }).click();
+      const catalog = page.getByRole('complementary', { name: 'Construire' });
+      await expect(catalog.getByRole('searchbox').or(catalog.getByRole('textbox').first())).toBeVisible();
+      await catalog.getByRole('button', { name: 'Fermer', exact: true }).click();
+
+      await rail.getByRole('button', { name: 'Marché', exact: true }).click();
+      const market = page.getByRole('dialog', { name: 'Marché', exact: true });
+      const stocks = market.getByRole('tab', { name: 'Stocks', selected: true });
+      await expect(stocks).toBeVisible();
+      await market.getByRole('button', { name: 'Vendre', exact: true }).click();
+      await market.getByRole('spinbutton', { name: 'Quantité à vendre' }).fill('3');
+      await expect(market.getByText('Total estimé', { exact: false })).toBeVisible();
+      await market.getByRole('button', { name: 'Confirmer la vente', exact: true }).click();
+      await expect(market.getByText(/× 17/)).toBeVisible();
+      await market.getByRole('tab', { name: 'Solidarité' }).click();
+      await market.locator('.market-row').filter({ hasText: 'Bois' }).getByRole('button', { name: 'Donner', exact: true }).click();
+      await expect(market.getByText(/Les matériaux comptent pour 25 %/)).toBeVisible();
+      await market.getByRole('button', { name: 'Tous', exact: true }).click();
+      await market.getByRole('button', { name: 'Donner 12 × Bois' }).click();
+      await expect(market.getByText('Bois × 12')).toHaveCount(0);
+      await market.getByRole('button', { name: 'Fermer', exact: true }).click();
+
+      await rail.getByRole('button', { name: 'Événements', exact: true }).click();
+      const events = page.getByRole('dialog', { name: 'Événements', exact: true });
+      await expect(events.getByRole('button', { name: 'Facile', exact: true })).toBeVisible();
+      await events.getByRole('button', { name: 'Fermer', exact: true }).click();
+
+      await page.evaluate(async () => (await import('../src/store/uiStore.ts')).uiStore.getState().select(50));
+      const selection = page.locator('.modern-selection');
+      await expect(selection).toContainText('Entrepôt');
+      await selection.getByRole('button', { name: 'Replier le panneau' }).click();
+      await expect(page.locator('.modern-selection-mini')).toContainText('Entrepôt');
+      await page.locator('.modern-selection-mini').getByRole('button').click();
+      await expect(selection).toContainText('Entrepôt');
+
+      await page.locator('.modern-city-hud').getByRole('button', { name: 'Gestion de la ville' }).click();
+      const management = page.getByRole('dialog', { name: 'Gestion de la ville' });
+      await management.getByRole('button', { name: 'Agrandir la fenêtre' }).click();
+      await expect(page.locator('[data-expanded-window="true"]')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(management.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
+    });
+  });
+}
+
+test('replaces the rail with radial navigation and warns before adding a fifth mobile pin', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await start(page);
+  let settings = await displaySettings(page);
+  await settings.getByRole('radio', { name: 'Belvédère' }).click();
+  await settings.getByRole('radio', { name: 'Menu radial' }).click();
+  await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
+  await expect(page.locator('.modern-rail')).toHaveCount(0);
+  const radial = page.getByRole('button', { name: 'Ouvrir le menu' });
+  await radial.click();
+  const menu = page.getByRole('navigation', { name: 'Menu radial' });
+  await expect(menu.getByRole('button', { name: 'Codex' })).toBeVisible();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Fermer le menu' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(menu.getByRole('button', { name: 'Construire' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(radial).toBeFocused();
+
+  settings = await displaySettings(page);
+  await settings.getByRole('radio', { name: 'Menu à droite' }).click();
+  await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
+  const rail = page.getByRole('navigation', { name: 'Navigation' });
+  await rail.getByRole('button', { name: 'Plus' }).click();
+  const more = page.getByRole('dialog', { name: 'Plus' });
+  await more.getByRole('button', { name: 'Personnaliser' }).click();
+  await more.getByRole('button', { name: 'Épingler Codex' }).click();
+  const limit = page.getByRole('alertdialog', { name: 'Quatre accès directs maximum' });
+  await expect(limit).toBeVisible();
+  await limit.getByRole('button', { name: 'Compris' }).click();
+  await expect(more.getByText('4 sur 4 épinglés')).toBeVisible();
+  await more.getByRole('button', { name: 'Désépingler Construire' }).click();
+  await more.getByRole('button', { name: 'Épingler Codex' }).click();
+  await more.getByRole('button', { name: 'Fermer', exact: true }).click();
+  await expect(rail.getByRole('button', { name: 'Codex' })).toBeVisible();
+  await expect(rail.getByRole('button', { name: 'Construire', exact: true })).toHaveCount(0);
+
+  const codexButton = rail.getByRole('button', { name: 'Codex' });
+  await codexButton.click();
+  const codex = page.getByRole('dialog', { name: 'Codex' });
+  await codex.getByRole('button', { name: 'Agrandir la fenêtre' }).click();
+  await page.keyboard.press('Escape');
+  await expect(codex.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
+  await expect(codex).toBeVisible();
+});

@@ -24,7 +24,7 @@ export function ModernMarketContent({ sideBySide }: { sideBySide: boolean }) {
   const displayedGoods = selected && !sideBySide && !goods.includes(selected) ? [...goods, selected] : goods;
   return (
     <>
-      <Tabs label={t('dock.market')} idPrefix={id} panelId={id + '-panel'} selected={page} onSelect={(next) => {
+      <Tabs label={t('market.title')} idPrefix={id} panelId={id + '-panel'} selected={page} onSelect={(next) => {
         setPage(next);
         setSelected(null);
       }} tabs={[

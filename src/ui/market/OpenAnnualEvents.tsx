@@ -3,6 +3,7 @@ import { annualEventsWithItems, openAnnualEvents, SURFACE } from '../../core';
 import { formatDay } from '../../i18n/formatDay';
 import { prefsStore } from '../../i18n/prefsStore';
 import { t } from '../../i18n/t';
+import type { MessageKey } from '../../i18n/messages';
 import { openAnnualEventBuildMenu } from '../build/openAnnualEventBuildMenu';
 import { ActionButton } from '../common/ActionButton';
 import { useReadOnly, useUi } from '../common/hooks';
@@ -22,7 +23,7 @@ export function OpenAnnualEvents() {
     <ul className="challenge-list">
       {events.map(({ id, window }) => (
         <li key={id} className="challenge-card">
-          <p>{t('annualEvent.notice').replace('{event}', t('annualEvent.' + id as Parameters<typeof t>[0]))
+          <p>{t('annualEvent.notice').replace('{event}', t('annualEvent.' + id as MessageKey))
             .replace('{date}', formatDay(window.endDay, language))}</p>
           <div><ActionButton disabled={!surface || readOnly} onClick={openAnnualEventBuildMenu}>{t('annualEvent.notice.see')}</ActionButton></div>
         </li>

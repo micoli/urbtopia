@@ -5,7 +5,7 @@ import { parsePrefs, savedPrefsOf } from './prefsStore';
 describe('interface preferences', () => {
   it('keeps the existing legacy layout when the new preferences are missing or invalid', () => {
     expect(parsePrefs('{"layout":"B","interfaceMode":"other","interfaceTheme":123}'))
-      .toMatchObject({ layout: 'B', interfaceMode: 'legacy', interfaceTheme: 'light' });
+      .toMatchObject({ layout: 'B', interfaceMode: 'legacy', interfaceTheme: 'dark' });
     expect(parsePrefs('{"layout":"A"}')).toMatchObject({ layout: 'A', interfaceMode: 'legacy' });
   });
 

@@ -232,12 +232,13 @@
   --tab-active: var(--color-accent);
 }
 
-:root[data-interface-mode]:not([data-interface-mode='legacy'])[data-interface-theme='light'] {
+:root[data-interface-theme='light'] {
   color-scheme: light;
   --color-surface: rgba(255, 255, 255, .92);
   --color-surface-translucent: rgba(255, 255, 255, .82);
   --color-surface-solid: var(--color-white);
   --color-popover: #f5f7f6;
+  --color-venue: #f5f7f6;
   --color-text: var(--color-ink);
   --color-text-muted: #41474b;
   --color-text-disabled: #606971;
