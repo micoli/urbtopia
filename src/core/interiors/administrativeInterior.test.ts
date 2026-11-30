@@ -35,6 +35,16 @@ describe('the Administrative interior of a Tax office', () => {
     expect(released.ok && (released.state.buildings[0]!.interior?.staff?.taxAgent ?? 0)).toBe(0);
   });
 
+  it('hires and releases a Technician from the third Tier', () => {
+    const early = dispatch(cityWith(2), { type: 'HireInteriorTechnician', buildingId: 1 }, 0);
+    expect(early.ok).toBe(false);
+    const hired = dispatch(cityWith(3), { type: 'HireInteriorTechnician', buildingId: 1 }, 0);
+    expect(hired.ok && hired.state.buildings[0]!.interior?.technicians).toBe(1);
+    if (!hired.ok) return;
+    const released = dispatch(hired.state, { type: 'ReleaseInteriorTechnician', buildingId: 1 }, 0);
+    expect(released.ok && (released.state.buildings[0]!.interior?.technicians ?? 0)).toBe(0);
+  });
+
   it('refuses a Tax agent past the posts of the Tier', () => {
     let state = cityWith();
     for (let index = 0; index < 2; index += 1) {
