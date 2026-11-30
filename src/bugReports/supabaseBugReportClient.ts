@@ -27,7 +27,7 @@ export function toBugReportError(failure: PostgrestFailure): BugReportError {
   if (failure.code === '28000' || failure.code === '42501') return new BugReportError('unauthenticated');
   if (failure.code === '23514') return new BugReportError('invalid');
   if (/fetch|network|load failed/i.test(failure.message) || failure.code === '') return new BugReportError('offline');
-  return new BugReportError('unknown');
+  return new BugReportError('unknown', null, failure);
 }
 
 function retryAfter(failure: PostgrestFailure): number | null {
