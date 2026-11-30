@@ -8,6 +8,8 @@ import { hideSplashAfterFailsafe } from './ui/system/splash';
 import { installPersistence } from './persistence/install';
 import { installErrorRecorder } from './bugReports/recentErrors';
 import { cityBucket, installGameMetrics, setGameAttributes } from './monitoring/gameMetrics';
+import { installSentryIdentity } from './monitoring/sentryIdentity';
+import { cloudStore } from './store/cloudStore';
 import { installDisplaySettingsMetrics } from './monitoring/displaySettingsMetrics';
 import { openCityId } from './persistence/instance';
 import { prefsStore } from './i18n/prefsStore';
@@ -23,6 +25,7 @@ import '@fontsource-variable/inter';
 import './styles.css';
 
 installErrorRecorder();
+installSentryIdentity(cloudStore, openCityId());
 installStaleChunkReload();
 
 const TICK_INTERVAL_MS = 1000;
