@@ -1,3 +1,5 @@
+import { useWindowExpansion } from '../common/useWindowExpansion';
+import { WindowSizeButton } from '../common/WindowSizeButton';
 import {cityBenefits, climateStats, cityTransportStats, congestionStats, energyStats, coolingElements, heatSourceItems, isAdapting, temperatureBreakdown} from '../../core';
 import {t} from '../../i18n/t';
 import {useEffect, useRef, type ReactNode} from 'react';
@@ -49,6 +51,7 @@ const DASHBOARD_REFRESH_MS = 4000;
 const readState = () => gameStore.getState().state;
 
 function CityManagementDialog() {
+    const expansion = useWindowExpansion();
     const {tab, group, scroll} = useUi(s => s.managementView);
     const setManagementView = useUi(s => s.setManagementView);
     const setTab = (next: ManagementTab) => setManagementView({tab: next});
@@ -158,11 +161,12 @@ function CityManagementDialog() {
         ...sections.transit,
         ...sections.tourism,
     ];
-    return <div className="dialog-backdrop window-backdrop city-management-backdrop" {...backdrop}>
-        <div className="eco-dashboard" ref={panel} onScroll={event => { scrollTop.current = event.currentTarget.scrollTop; }} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="eco-heading">
+    return <div className="dialog-backdrop window-backdrop city-management-backdrop" data-expanded-window={expansion.fullscreen || undefined} {...backdrop}>
+        <div className="eco-dashboard" onKeyDownCapture={expansion.onKeyDownCapture} ref={panel} onScroll={event => { scrollTop.current = event.currentTarget.scrollTop; }} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="eco-heading">
             <header className="eco-header">
                 <img src={`${import.meta.env.BASE_URL}assets/icons/town-management.png`} alt=""/>
                 <h2 id="eco-heading">{t('eco.title')}</h2>
+                {expansion.available && <WindowSizeButton expanded={expansion.fullscreen} onToggle={expansion.toggle} />}
                 <CloseButton onClick={toggle}/>
             </header>
             <Tabs label={t('eco.title')} idPrefix="eco-tab" panelId="eco-panel" tabs={tabs} selected={selected} onSelect={setTab}/>

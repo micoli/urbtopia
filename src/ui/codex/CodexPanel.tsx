@@ -1,3 +1,5 @@
+import { useWindowExpansion } from '../common/useWindowExpansion';
+import { WindowSizeButton } from '../common/WindowSizeButton';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { CODEX_ENTRIES, CODEX_SECTIONS, type CodexId } from '../../codex/catalog';
@@ -35,6 +37,7 @@ import { SearchField } from '../common/SearchField';
 const groupTitleOf = ({ section }: Article): string => ARTICLE_GROUPS.find(group => group.id === section)!.title;
 
 export function CodexPanel() {
+  const expansion = useWindowExpansion();
   const close = useUi(store => store.closeCodex);
   const backdrop = useBackdropClose(event => {
     close();
@@ -161,7 +164,7 @@ export function CodexPanel() {
   };
 
   return (
-    <dialog className="codex-backdrop" ref={dialog} role="dialog" aria-labelledby={heading} aria-modal="true" onCancel={event => { event.preventDefault(); close(); }} {...backdrop} onKeyDown={event => event.stopPropagation()}>
+    <dialog className="codex-backdrop" data-expanded-window={expansion.fullscreen || undefined} onKeyDownCapture={expansion.onKeyDownCapture} ref={dialog} role="dialog" aria-labelledby={heading} aria-modal="true" onCancel={event => { event.preventDefault(); if (!expansion.reduce(event.currentTarget)) close(); }} {...backdrop} onKeyDown={event => event.stopPropagation()}>
       <div className="codex-dialog">
         <header className="codex-header">
           <h2 id={heading}>{t('codex.title')}</h2>
@@ -172,6 +175,7 @@ export function CodexPanel() {
               setShowDetail(false);
               requestAnimationFrame(() => dialog.current?.querySelector<HTMLButtonElement>('.codex-list [aria-current="true"]')?.focus());
             }}>{t('codex.back')}</button>}
+            {expansion.available && <WindowSizeButton expanded={expansion.fullscreen} onToggle={expansion.toggle} />}
             <CloseButton onClick={close} />
           </div>
         </header>

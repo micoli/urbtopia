@@ -182,3 +182,32 @@
   }
   .modern-flyout .build-section-items:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
 }
+
+:root[data-interface-mode]:not([data-interface-mode='legacy']) :is(.eco-dashboard, .codex-dialog) {
+  background: var(--color-surface-solid);
+  color-scheme: inherit;
+}
+
+.window-backdrop[data-expanded-window='true'] {
+  inset: 0;
+  padding: 0;
+}
+
+.window-backdrop[data-expanded-window='true'] > [role='dialog'],
+.codex-backdrop[data-expanded-window='true'] .codex-dialog {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  background: var(--color-surface-solid);
+}
+
+[data-expanded-window='true'] :is(.eco-header, .codex-header, .side-panel-header) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-surface-solid);
+}

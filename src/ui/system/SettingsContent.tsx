@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { featureFlagStore } from '../../featureFlags/featureFlags';
 import { t } from '../../i18n/t';
@@ -17,7 +17,7 @@ import { shownSettingsTab, visibleSettingsTabs } from './visibleSettingsTabs';
 
 const PANELS: Record<SettingsTab, ComponentType> = { game: GameSettings, display: DisplaySettings, saves: SavesSettings, app: AppSettings, reports: ReportsSettings };
 
-export function SettingsContent() {
+export function SettingsContent({ headerActions }: { headerActions?: ReactNode } = {}) {
   const toggle = useUi((store) => store.toggleSettings);
   const chosen = useUi((store) => store.settingsTab);
   const setTab = useUi((store) => store.setSettingsTab);
@@ -30,7 +30,7 @@ export function SettingsContent() {
 
   return (
     <>
-      <PanelHeader title={t('settings.title')} onClose={toggle} />
+      <PanelHeader title={t('settings.title')} actions={headerActions} onClose={toggle} />
       <SettingsTabs tab={tab} visible={visible} unreadReports={unreadReports} onSelect={setTab} />
       <div key={tab} id="settings-panel" className="settings-panel" role="tabpanel" aria-labelledby={`settings-tab-${tab}`}>
         <Panel />

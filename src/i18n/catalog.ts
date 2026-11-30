@@ -1803,6 +1803,8 @@ export const CATALOG = {
   'interface.selection.collapse': ['Collapse the panel', 'Replier le panneau'],
   'interface.selection.center': ['Center on the selection', 'Centrer sur la sélection'],
   'interface.selection.overview': ['Overview', 'Aperçu'],
+  'interface.window.expand': ['Expand window', 'Agrandir la fenêtre'],
+  'interface.window.reduce': ['Restore window size', 'Réduire la fenêtre'],
   'interface.more': ['More', 'Plus'],
   'interface.pins.edit': ['Customize', 'Personnaliser'],
   'interface.pins.done': ['Done', 'Terminer'],
