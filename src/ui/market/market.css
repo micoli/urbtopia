@@ -106,3 +106,22 @@
   overscroll-behavior: contain;
   touch-action: pan-y;
 }
+
+:root[data-interface-mode]:not([data-interface-mode='legacy']) .market-dialog { width: min(42rem, calc(100vw - var(--space-24))); }
+
+.market-stocks[data-side-by-side='true'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+.market-sale-editor {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background: var(--white-a08);
+  border: var(--surface-edge);
+  border-radius: var(--interface-panel-radius);
+}
+.market-sale-editor :is(h3, p) { margin: 0; }
+.market-sale-editor .text-field { margin-top: var(--space-4); }

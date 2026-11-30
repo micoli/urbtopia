@@ -1,3 +1,6 @@
+import { useStore } from 'zustand';
+import { prefsStore } from '../../i18n/prefsStore';
+import { ModernMarketContent } from './ModernMarketContent';
 import { t } from '../../i18n/t';
 import { useModalFocus } from '../stats/management/useModalFocus';
 import { useBackdropClose } from '../common/useBackdropClose';
@@ -9,6 +12,7 @@ import { MarketContent } from './MarketContent';
 import { MarketTabs } from './MarketTabs';
 
 function MarketModalDialog() {
+  const mode = useStore(prefsStore, (store) => store.interfaceMode);
   const open = useUi((store) => store.marketOpen);
   const toggle = useUi((store) => store.toggleMarket);
   const tab = useUi((store) => store.marketTab);
@@ -24,10 +28,12 @@ function MarketModalDialog() {
     <div className="dialog-backdrop window-backdrop" {...backdrop}>
       <div className="dialog market-dialog" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('dock.market')}>
         <PanelHeader title={t('dock.market')} onClose={toggle} />
+        {mode !== 'legacy' ? <ModernMarketContent sideBySide={mode === 'control-center'} /> : <>
         <MarketTabs tab={tab} eventsPending={tab === 'events' ? 0 : eventsPending} onSelect={setTab} />
         <div id="market-panel" role="tabpanel" aria-labelledby={`market-tab-${tab}`}>
           {tab === 'events' ? <EventsContent /> : <MarketContent />}
         </div>
+        </>}
       </div>
     </div>
   );
