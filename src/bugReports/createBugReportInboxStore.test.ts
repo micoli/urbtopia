@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createBugReportInboxStore } from './createBugReportInboxStore';
 import { FakeBugReportClient } from './fakeBugReportClient';
-import type { BugReportSubmission } from './types';
+import { BugReportError, type BugReportSubmission } from './types';
 
 const report = (description: string): BugReportSubmission => ({ description, camera: null, context: {}, cityId: null, citySeed: null, screenshot: null, city: null });
 
@@ -51,5 +51,24 @@ describe('bug report inbox store', () => {
     client.failNext = new (await import('./types')).BugReportError('offline');
     await store.getState().refresh();
     expect(store.getState().failed?.kind).toBe('offline');
+  });
+
+  it('hands an unexpected failure to the reporter and shows a generic error', async () => {
+    const cause = new Error('chunk gone');
+    const seen: unknown[] = [];
+    const store = createBugReportInboxStore(async () => { throw cause; }, (error) => seen.push(error));
+    await store.getState().refresh();
+    expect(store.getState().failed?.kind).toBe('unknown');
+    expect(seen).toEqual([cause]);
+  });
+
+  it('does not report a failure the player can read', async () => {
+    const seen: unknown[] = [];
+    const store = createBugReportInboxStore(async () => null, (error) => seen.push(error));
+    await store.getState().refresh();
+    expect(seen).toHaveLength(1);
+    const offline = createBugReportInboxStore(async () => { throw new BugReportError('offline'); }, (error) => seen.push(error));
+    await offline.getState().refresh();
+    expect(seen).toHaveLength(1);
   });
 });

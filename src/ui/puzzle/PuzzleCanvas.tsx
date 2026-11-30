@@ -5,6 +5,7 @@ import type { Cell } from '../../core/dailyPuzzle/types';
 import { PuzzleBoardScene } from '../../scene/puzzle/PuzzleBoardScene';
 import { puzzleSceneHandle } from '../../store/puzzleSceneHandle';
 import { puzzleStore } from '../../store/puzzleStore';
+import { payPuzzleReward } from './payPuzzleReward';
 import type { PuzzleView } from './usePuzzleGame';
 
 interface PuzzleCanvasProps {
@@ -74,7 +75,7 @@ export function PuzzleCanvas({ view }: PuzzleCanvasProps) {
     // Stopping the run drops this effect, possibly before the scene has finished building: nothing may start after that.
     let stopped = false;
     void board.show(puzzle, parts, trajectory, willSolve).then(() => {
-      if (!stopped) board.play(() => puzzleStore.getState().finishRun(willSolve));
+      if (!stopped) board.play(() => puzzleStore.getState().finishRun(willSolve, willSolve ? payPuzzleReward() : 0));
     });
     return () => {
       stopped = true;

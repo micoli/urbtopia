@@ -13,7 +13,7 @@ export interface BugReportInboxStore {
   reply: (body: string) => Promise<boolean>;
 }
 
-export function createBugReportInboxStore(getClient: () => Promise<BugReportClient | null>) {
+export function createBugReportInboxStore(getClient: () => Promise<BugReportClient | null>, onUnexpected: (error: unknown) => void = () => {}) {
   return createStore<BugReportInboxStore>((set, get) => {
     const run = async <T>(work: (client: BugReportClient) => Promise<T>): Promise<T | null> => {
       set({ busy: true, failed: null });
@@ -22,7 +22,9 @@ export function createBugReportInboxStore(getClient: () => Promise<BugReportClie
         if (!client) throw new BugReportError('unknown');
         return await work(client);
       } catch (error) {
-        set({ failed: error instanceof BugReportError ? error : new BugReportError('unknown') });
+        const failed = error instanceof BugReportError ? error : new BugReportError('unknown', null, error);
+        if (failed.kind === 'unknown') onUnexpected(failed.cause ?? failed);
+        set({ failed });
         return null;
       } finally {
         set({ busy: false });

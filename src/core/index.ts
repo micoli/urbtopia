@@ -244,6 +244,8 @@ export { assignedFixturesOf, assignedRoleOf, focusGoodsOf, focusOf, freeStaffOf,
 export { hireInteriorStaff, releaseInteriorStaff } from './interiors/interiorStaffCommands';
 export { challengeReward, clearChallenge, completeChallenge, findChallengeClaim, isChallengeStockComplete, remainingOf, setAsideForChallenge, setAsideOf, startChallenge } from './challenges/challengeStock';
 export { CHALLENGE_REWARD_MULTIPLIER } from './challenges/types';
+export { claimPuzzleReward, findPuzzleClaim, puzzleReward } from './dailyPuzzle/reward';
+export type { PuzzleClaim } from './dailyPuzzle/reward';
 export type { ChallengeClaim, ChallengeProgress, ChallengeRewardKind } from './challenges/types';
 export { applyTradeEffect, findLedgerEntry, isTradeLine, isValidLot, lotReceiveIssue, pendingTradeEntries } from './trade/tradeLedger';
 export type { TradeApplyInput } from './trade/tradeLedger';

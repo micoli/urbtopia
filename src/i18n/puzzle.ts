@@ -24,7 +24,8 @@ type PuzzleMessageKey =
   | 'puzzle.takeBack'
   | 'puzzle.close'
   | 'puzzle.solved'
-  | 'puzzle.failed';
+  | 'puzzle.failed'
+  | 'puzzle.rewarded';
 
 const texts: Record<PuzzleMessageKey, [string, string]> = {
   'puzzle.title': ['Daily puzzle', 'Puzzle du jour'],
@@ -53,6 +54,7 @@ const texts: Record<PuzzleMessageKey, [string, string]> = {
   'puzzle.close': ['Close', 'Fermer'],
   'puzzle.solved': ['Solved! The ball reached its goal.', 'Résolu ! La balle a atteint son but.'],
   'puzzle.failed': ['The goal is not reached. Change the machine and run it again.', 'Le but n’est pas atteint. Modifiez la machine et relancez.'],
+  'puzzle.rewarded': ['offered to your City.', 'offerts à votre Ville.'],
 };
 
 export function puzzleMessages(language: 'en' | 'fr'): Record<PuzzleMessageKey, string> {

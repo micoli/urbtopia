@@ -46,7 +46,7 @@ export function DemonstrationPrompt({ type }: { type: BuildingType }) {
       <p id="demonstration-prompt-description">{t('demo.invitation.description')}</p>
       <CheckboxField label={t('demo.invitation.hide')} checked={dontShowAgain} onChange={setDontShowAgain} />
       <ActionButton variant="primary" block onClick={() => void launch()}><Icon name="movie" /> {t('demo.open')}</ActionButton>
-      <ActionButton block onClick={dismiss}>{t('demo.invitation.skip')}</ActionButton>
+      <ActionButton block onClick={dismiss}>{t(dontShowAgain ? 'demo.invitation.closeForGood' : 'demo.invitation.skip')}</ActionButton>
     </dialog>,
     document.body,
   );

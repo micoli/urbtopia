@@ -70,6 +70,8 @@ import { clearChallenge, completeChallenge, setAsideForChallenge, startChallenge
 import { applyTradeEffect, confirmTradeEffect, rollbackTradeEffect, type TradeResult } from '../trade/tradeLedger';
 import type { TradeEffect, TradeLine } from '../trade/types';
 import type { ChallengeRewardKind } from '../challenges/types';
+import { claimPuzzleReward } from '../dailyPuzzle/reward';
+import type { Difficulty as PuzzleDifficulty } from '../dailyPuzzle/types';
 import { abandonCasinoRound, playSlotMachine, settleBlackjack, settleBlockmatch, startCasinoRound } from '../leisure/casinoRound';
 import { buildPedestrianAccess, buildWalkway, demolishPedestrianAccess, demolishWalkways, movePedestrianAccess } from '../underground/walkways';
 import type { BlackjackAction } from '../leisure/blackjack';
@@ -219,6 +221,7 @@ export type Command =
   | { readonly type: 'ChallengeSetAside'; readonly item: string; readonly quantity: number }
   | { readonly type: 'ChallengeComplete'; readonly id: string; readonly rewardKind: ChallengeRewardKind }
   | { readonly type: 'ChallengeClear' }
+  | { readonly type: 'ClaimPuzzleReward'; readonly seed: string; readonly difficulty: PuzzleDifficulty }
   | { readonly type: 'SkipTime'; readonly hours: number }
   | { readonly type: 'SkipToCycleHour'; readonly cycleHour: number }
   | { readonly type: 'SkipTutorialStep' }
@@ -673,6 +676,8 @@ export function handleCommand(state: GameState, command: Command, now: number): 
       return challengeOutcome(completeChallenge(state, command.id, command.rewardKind, now));
     case 'ChallengeClear':
       return { state: clearChallenge(state), events: [] };
+    case 'ClaimPuzzleReward':
+      return { state: claimPuzzleReward(state, command.seed, command.difficulty), events: [] };
     case 'SkipTime':
       return skipTime(state, command.hours, now);
     case 'SkipToCycleHour':

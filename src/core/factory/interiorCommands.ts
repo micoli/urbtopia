@@ -217,7 +217,7 @@ export const repairAllInteriorFixtures = (state: GameState, buildingId: number):
   });
 
 export const hireInteriorTechnician = (state: GameState, buildingId: number): CommandOutcome =>
-  editInterior(state, buildingId, hasProductionInterior, (factory, interior) => {
+  editInterior(state, buildingId, hasFloorEngine, (factory, interior) => {
     const hired = interior.technicians ?? 0;
     const posts = technicianPostsOf(factory.tier, factory.type);
     if (posts === 0) return { key: 'error.tierTooLow' };
@@ -226,7 +226,7 @@ export const hireInteriorTechnician = (state: GameState, buildingId: number): Co
   });
 
 export const releaseInteriorTechnician = (state: GameState, buildingId: number): CommandOutcome =>
-  editInterior(state, buildingId, hasProductionInterior, (_factory, interior) => {
+  editInterior(state, buildingId, hasFloorEngine, (_factory, interior) => {
     const hired = interior.technicians ?? 0;
     if (hired === 0) return { key: 'error.noStaffToRelease' };
     return { interior: { ...interior, technicians: hired - 1 } };

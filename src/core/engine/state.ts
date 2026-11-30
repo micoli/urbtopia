@@ -2,6 +2,7 @@ import type { INTERIOR_ROLES_ALL } from '../venues/venueVocabulary';
 import type { PirateShowTitle } from '../tourism/pirateShows';
 import type { ClubData } from '../clubs/clubTypes';
 import type { ChallengeClaim, ChallengeProgress } from '../challenges/types';
+import type { PuzzleClaim } from '../dailyPuzzle/reward';
 import type { TradeLedgerEntry } from '../trade/types';
 import type { FleetVehicleId } from '../transit/transitVehicleTypes.generated';
 import type { BuildingId } from '../buildings/buildingTypes.generated';
@@ -359,6 +360,7 @@ export interface GameState {
   politics?: PoliticsState;
   challenge?: ChallengeProgress;
   challengeClaims?: ChallengeClaim[];
+  puzzleClaims?: PuzzleClaim[];
   seed: string;
   rngState: number;
   casinoRng?: number;

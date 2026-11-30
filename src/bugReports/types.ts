@@ -48,7 +48,8 @@ export class BugReportError extends Error {
   constructor(
     readonly kind: BugReportErrorKind,
     readonly retryAfterSeconds: number | null = null,
+    cause?: unknown,
   ) {
-    super(`bug-report-${kind}`);
+    super(`bug-report-${kind}`, { cause });
   }
 }

@@ -226,7 +226,7 @@ export function interiorBenefitsOf(allFixtures: readonly VenueFixture[], fixture
     coolsMachines: new Set(vatMotors.flatMap(motor => [...(context.drive.served.get(motor.id)?.handed ?? [])].filter(id => context.linked.has(id)))).size,
     doubled: spec.coolant !== undefined && context.heated(fixture),
     heatsVats: circuit.length,
-    variety: spec.venue === 'packhouse' || spec.venue === 'workshop' ? 0 : interiorBalance.varietyYield * Math.max(0, kindsOf(context.machines) - 1),
+    variety: spec.venue === 'packhouse' || spec.venue === 'workshop' || spec.venue === 'taxOffice' ? 0 : interiorBalance.varietyYield * Math.max(0, kindsOf(context.machines) - 1),
     powerSaving: spec.heat ? interiorBalance.boilerPowerSaving : 0,
   };
 }
