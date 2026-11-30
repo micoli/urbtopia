@@ -8,6 +8,7 @@ export const CATALOG = {
   'demo.invitation.description': ['Guided demonstrations explain how this interior works, step by step. Would you like to explore them?', 'Des démonstrations guidées expliquent le fonctionnement de cet intérieur, étape par étape. Veux-tu les découvrir ?'],
   'demo.invitation.hide': ['Don’t show again for this interior type', 'Ne plus afficher pour ce type d’intérieur'],
   'demo.invitation.skip': ['Skip for now', 'Passer pour le moment'],
+  'demo.invitation.closeForGood': ['Close and don’t offer again', 'Fermer et ne plus présenter'],
   'demo.open': ['Demonstrations', 'Démonstrations'],
   'demo.back': ['Back to demonstrations', 'Retour aux démonstrations'],
   'demo.choose': ['Choose a demonstration', 'Choisir une démonstration'],
