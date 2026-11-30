@@ -9,7 +9,7 @@ import { useNavActions } from './useNavActions';
 
 export function ModernLayout({ mode }: { mode: Exclude<InterfaceMode, 'legacy'> }) {
   const navigation = useStore(prefsStore, (store) => store.interfaceNavigation);
-  const actions = useNavActions();
+  const actions = useNavActions({ separateEvents: true });
   const menuActions = actions.filter((action) => action.id !== 'settings');
 
   return (

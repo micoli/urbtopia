@@ -104,7 +104,8 @@ export interface UiStore {
   pendingSaleId: number | null;
   evaluation: Evaluation | null;
   openFlyout: (flyout: Flyout) => void;
-  toggleMarket: () => void;
+  openMarket: (destination?: MarketTab) => void;
+  toggleMarket: (destination?: MarketTab) => void;
   toggleSettings: () => void;
   chooseTool: (tool: Tool) => void;
   cancelTool: () => void;
@@ -360,11 +361,16 @@ export const uiStore = createStore<UiStore>((set, get) => {
       if (opening) get().cancelTool();
       set(opening ? { ...WINDOWS_CLOSED, settingsOpen: true, settingsTab: 'game', signInFromSocial: false } : { settingsOpen: false, signInFromSocial: false });
     },
-    toggleMarket: () => {
+    openMarket: (destination) => {
       if (!gameStore.getState().state.marketUnlocked) return toastStore.getState().show('error.marketLocked');
       leaveParcelMode();
-      const opening = !get().marketOpen;
-      set(opening ? { ...NO_WINDOW_OPEN, marketOpen: true, flyout: null } : { marketOpen: false, flyout: null });
+      set({ ...NO_WINDOW_OPEN, marketOpen: true, marketTab: destination ?? get().marketTab, flyout: null });
+    },
+    toggleMarket: (destination) => {
+      const { marketOpen, marketTab } = get();
+      const closing = marketOpen && (destination === undefined || destination === marketTab);
+      if (!closing) return get().openMarket(destination);
+      set({ marketOpen: false, flyout: null });
     },
     chooseTool: (tool) => {
       // A tool of another Level takes the player to that Level first.

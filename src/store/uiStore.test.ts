@@ -488,6 +488,17 @@ describe('settings window', () => {
   });
 });
 
+describe('openMarket', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('keeps the market open when it is already on the requested tab', () => {
+    vi.spyOn(gameStore, 'getState').mockReturnValue({ ...gameStore.getState(), state: { ...gameStore.getState().state, marketUnlocked: true } });
+    uiStore.setState({ marketOpen: true, marketTab: 'market' });
+    uiStore.getState().openMarket('market');
+    expect(uiStore.getState()).toMatchObject({ marketOpen: true, marketTab: 'market' });
+  });
+});
+
 describe('one window at a time', () => {
   const none = { statsOpen: false, politicsOpen: false, socialOpen: false, marketOpen: false, settingsOpen: false, flyout: null };
 

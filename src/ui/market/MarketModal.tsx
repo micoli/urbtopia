@@ -1,3 +1,5 @@
+import { useCallback } from 'react';
+import { OpenAnnualEvents } from './OpenAnnualEvents';
 import { useStore } from 'zustand';
 import { prefsStore } from '../../i18n/prefsStore';
 import { ModernMarketContent } from './ModernMarketContent';
@@ -21,18 +23,25 @@ function MarketModalDialog() {
   const snapshot = useChallenges((store) => store.snapshot);
   const seen = useChallenges((store) => store.seen);
   const eventsPending = pendingChallengesCount(state, snapshot, seen);
-  const dialog = useModalFocus(open, toggle);
-  const backdrop = useBackdropClose(toggle);
+  const close = useCallback(() => toggle(), [toggle]);
+  const dialog = useModalFocus(open, close);
+  const backdrop = useBackdropClose(close);
+  const modern = mode !== 'legacy';
+  const eventWindow = modern && tab === 'events';
+  const title = t(eventWindow ? 'market.tab.events' : 'dock.market');
   if (!open) return null;
   return (
     <div className="dialog-backdrop window-backdrop" {...backdrop}>
-      <div className="dialog market-dialog" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('dock.market')}>
-        <PanelHeader title={t('dock.market')} onClose={toggle} />
-        {mode !== 'legacy' ? <ModernMarketContent sideBySide={mode === 'control-center'} /> : <>
-        <MarketTabs tab={tab} eventsPending={tab === 'events' ? 0 : eventsPending} onSelect={setTab} />
-        <div id="market-panel" role="tabpanel" aria-labelledby={`market-tab-${tab}`}>
-          {tab === 'events' ? <EventsContent /> : <MarketContent />}
-        </div>
+      <div className="dialog market-dialog" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title}>
+        <PanelHeader title={title} onClose={close} />
+        {modern ? (
+          eventWindow ? <><EventsContent /><OpenAnnualEvents /></>
+            : <ModernMarketContent sideBySide={mode === 'control-center'} />
+        ) : <>
+          <MarketTabs tab={tab} eventsPending={tab === 'events' ? 0 : eventsPending} onSelect={setTab} />
+          <div id="market-panel" role="tabpanel" aria-labelledby={'market-tab-' + tab}>
+            {tab === 'events' ? <EventsContent /> : <MarketContent />}
+          </div>
         </>}
       </div>
     </div>
