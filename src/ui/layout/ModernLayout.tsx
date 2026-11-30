@@ -4,7 +4,7 @@ import { Flyout } from './Flyout';
 import { ModernCityHud } from './ModernCityHud';
 import { ModernRadialMenu } from './ModernRadialMenu';
 import { ModernRail } from './ModernRail';
-import { SidePanel } from './SidePanel';
+import { ModernSelection } from './ModernSelection';
 import { useNavActions } from './useNavActions';
 
 export function ModernLayout({ mode }: { mode: Exclude<InterfaceMode, 'legacy'> }) {
@@ -17,7 +17,7 @@ export function ModernLayout({ mode }: { mode: Exclude<InterfaceMode, 'legacy'> 
       <ModernCityHud />
       {navigation === 'rail' ? <ModernRail actions={menuActions} /> : <ModernRadialMenu actions={menuActions} wheel={mode === 'belvedere'} />}
       <Flyout />
-      <SidePanel />
+      <ModernSelection mode={mode} />
     </>
   );
 }

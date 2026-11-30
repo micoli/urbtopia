@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { t } from '../../i18n/t';
 import { gameStore } from '../../store/gameStore';
 import { ActionButton } from '../common/ActionButton';
@@ -8,7 +9,7 @@ import { PanelHeader } from '../common/PanelHeader';
 import { PanelSection } from './PanelSection';
 import { useSelectedAccess } from './useSelectedAccess';
 
-export function AccessPanel() {
+export function AccessPanel({ headerActions }: { headerActions?: ReactNode } = {}) {
   const access = useSelectedAccess();
   const moveAccess = useUi((store) => store.moveSelectedAccess);
   const select = useUi((store) => store.select);
@@ -21,7 +22,7 @@ export function AccessPanel() {
   };
   return (
     <>
-      <PanelHeader icon={<Icon name="map" />} title={t('access.title')} onClose={() => select(null)} debugNode={access} />
+      <PanelHeader icon={<Icon name="map" />} title={t('access.title')} onClose={() => select(null)} debugNode={access} actions={headerActions} />
       <p>{t('access.help')}</p>
       <PanelSection id="modifications" title={t('panel.section.modifications')}>
         <ButtonRow align="stretch" spaced className="side-panel-actions">

@@ -104,3 +104,34 @@
   .modern-city-hud { font-size: var(--font-size-xs); }
   .modern-city-hud__row { padding-inline: var(--space-4); }
 }
+
+.modern-selection,
+.modern-selection-mini {
+  right: calc(var(--modern-rail-width) + 2 * var(--modern-rail-inset));
+  border-radius: var(--interface-panel-radius);
+}
+
+.modern-selection {
+  top: var(--modern-rail-inset);
+  bottom: auto;
+  width: min(var(--interface-detail-width), 55vw);
+  max-height: calc(100dvh - var(--modern-command-clearance) - var(--space-12));
+  background: var(--color-surface-solid);
+  backdrop-filter: none;
+  border: var(--surface-edge);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 655px) {
+  .modern-selection,
+  .modern-selection-mini {
+    right: var(--modern-rail-inset);
+    bottom: var(--modern-command-clearance);
+  }
+  .modern-selection {
+    top: auto;
+    width: min(var(--interface-detail-width), calc(100vw - 2 * var(--modern-rail-inset)));
+    max-height: min(57dvh, 30rem);
+  }
+}
+.modern-selection-mini small { display: block; font-size: var(--font-size-xs); color: var(--color-text-muted); }
