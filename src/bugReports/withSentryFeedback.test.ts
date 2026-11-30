@@ -29,4 +29,17 @@ describe('withSentryFeedback', () => {
     });
     await expect(client.send(report)).resolves.toBe(7);
   });
+
+  it('keeps the methods of a client that is a class instance', async () => {
+    class Instance implements BugReportClient {
+      async send() { return 1; }
+      async list() { return []; }
+      async get(): Promise<never> { throw new Error('none'); }
+      async reply() {}
+    }
+    const client = withSentryFeedback(new Instance(), vi.fn());
+    await expect(client.list()).resolves.toEqual([]);
+    await expect(client.get(1)).rejects.toThrow('none');
+    await expect(client.reply(1, 'hi')).resolves.toBeUndefined();
+  });
 });
