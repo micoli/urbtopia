@@ -1,9 +1,7 @@
 import { Fragment, lazy, Suspense, useEffect } from 'react';
 import { useStore } from 'zustand';
 import { prefsStore } from '../../i18n/prefsStore';
-import { LayoutBottomMenu } from './LayoutBottomMenu.tsx';
-import { LayoutRadial } from './LayoutRadial.tsx';
-import { LayoutLeftMenu } from './LayoutLeftMenu.tsx';
+import { LegacyLayout } from './LegacyLayout';
 import { Overlays } from './Overlays';
 import { SceneCanvas } from './SceneCanvas';
 import { isDevelopmentHost } from '../../devtools/isDevelopmentHost';
@@ -19,20 +17,24 @@ export function App() {
   useBugReportInboxPolling();
   const language = useStore(prefsStore, (store) => store.language);
   const layout = useStore(prefsStore, (store) => store.layout);
+  const interfaceMode = useStore(prefsStore, (store) => store.interfaceMode);
+  const interfaceTheme = useStore(prefsStore, (store) => store.interfaceTheme);
   const streetView = useStore(uiStore, (store) => store.streetView);
   const analytics = useStore(uiStore, (store) => store.analyticsLayer !== null);
 
   useEffect(() => {
     document.documentElement.dataset.layout = layout;
+    document.documentElement.dataset.interfaceMode = interfaceMode;
+    document.documentElement.dataset.interfaceTheme = interfaceTheme;
     document.documentElement.lang = language;
-  }, [layout, language]);
+  }, [layout, language, interfaceMode, interfaceTheme]);
   return (
     <>
       <SceneCanvas />
       {DevTools && isDevelopmentHost(window.location.hostname) ? <Suspense fallback={null}><DevTools /></Suspense> : null}
       <Fragment key={language}>
         <Overlays />
-        {streetView ? <StreetViewHud /> : analytics ? null : layout === 'A' ? <LayoutBottomMenu /> : layout === 'B' ? <LayoutRadial /> : <LayoutLeftMenu />}
+        {streetView ? <StreetViewHud /> : analytics ? null : <LegacyLayout layout={layout} />}
       </Fragment>
     </>
   );
