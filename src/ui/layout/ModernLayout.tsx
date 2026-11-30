@@ -1,6 +1,6 @@
 import { useStore } from 'zustand';
 import { prefsStore, type InterfaceMode } from '../../i18n/prefsStore';
-import { Flyout } from './Flyout';
+import { ModernFlyout } from './ModernFlyout';
 import { ModernCityHud } from './ModernCityHud';
 import { ModernRadialMenu } from './ModernRadialMenu';
 import { ModernRail } from './ModernRail';
@@ -16,7 +16,7 @@ export function ModernLayout({ mode }: { mode: Exclude<InterfaceMode, 'legacy'> 
     <>
       <ModernCityHud />
       {navigation === 'rail' ? <ModernRail actions={menuActions} /> : <ModernRadialMenu actions={menuActions} wheel={mode === 'belvedere'} />}
-      <Flyout />
+      <ModernFlyout />
       <ModernSelection mode={mode} />
     </>
   );
