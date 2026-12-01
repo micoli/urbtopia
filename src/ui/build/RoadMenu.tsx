@@ -11,9 +11,10 @@ import { UrbsAmount } from '../common/UrbsAmount';
 import { guideOf } from '../tutorial/tutorialGuide';
 import { useCodexManifest } from '../codex/useCodexManifest';
 import { FlyoutItem } from '../layout/FlyoutItem';
-import { BridgeTools } from './BridgeTools';
+import { useBridgeItems } from './BridgeTools';
 import { SectionDemolishButton } from './SectionDemolishButton';
-import { WaterTools } from './WaterTools';
+import { useWaterItem } from './WaterTools';
+import { ToolCatalog, type CatalogGroup, type CatalogItem } from './ToolCatalog';
 
 type RoadSection = 'road' | 'pedestrian' | 'brt' | 'rail' | 'water' | 'maritimeBridges' | 'roadBridges' | 'underground';
 
@@ -42,7 +43,7 @@ const constructionItem = (id: 'pedestrianWay' | 'brt' | 'rail'): RoadItem => {
   return { label: t(construction.name), cost: `${construction.cost} ${t('tool.perTile')}`, tool: construction.tool, codexId: construction.id };
 };
 
-export function RoadMenu() {
+export function RoadMenu({ catalog = false }: { catalog?: boolean } = {}) {
   const citizens = useGame(store => totalCitizens(store.state));
   const hasWater = useGame(store => (store.state.waterTiles ?? []).length > 0);
   const hasBridge = useGame(store => (store.state.bridges ?? []).length > 0);
@@ -54,6 +55,8 @@ export function RoadMenu() {
   const guide = guideOf(useGame(store => store.state.tutorial));
   const [openSection, setOpenSection] = useState<RoadSection | null>('road');
   const { manifest } = useCodexManifest();
+  const bridgeItems = useBridgeItems();
+  const waterItem = useWaterItem();
   const previewOf = (id: CodexId) => {
     const image = manifest?.images[codexImageKey(id, 1, undefined)];
     return image ? `${import.meta.env.BASE_URL}codex/${image}` : undefined;
@@ -72,15 +75,15 @@ export function RoadMenu() {
     ...(undergroundOpen ? [roadItem(ROAD_CONSTRUCTIONS.find(item => item.id === 'pedestrianAccess')!)] : []),
     { label: t('tool.upgradePedestrianWay'), cost: `${Math.round(ROAD_TIER_COSTS[1]! * 0.9)}–${Math.round(ROAD_TIER_COSTS[2]! * 0.9)} ${t('tool.perTile')}`, tool: { kind: 'upgradePedestrianWay', start: null, horizontalFirst: true } },
   ];
-  const sections: { id: RoadSection; items?: RoadItem[]; content?: ReactNode; demolish?: { label: string; tool: Tool } }[] = [
+  const sections: { id: RoadSection; items?: RoadItem[]; content?: CatalogItem[]; demolish?: { label: string; tool: Tool } }[] = [
     { id: 'road', items: roadItems, demolish: { label: t('tool.demolishRoad'), tool: demolishRoad() } },
-    { id: 'pedestrian', items: pedestrianItems, content: <BridgeTools variant="footbridge" />, demolish: { label: t('tool.demolishPedestrianWay'), tool: { kind: 'demolishPedestrianWay', start: null, horizontalFirst: true } } },
+    { id: 'pedestrian', items: pedestrianItems, content: bridgeItems('footbridge', catalog), demolish: { label: t('tool.demolishPedestrianWay'), tool: { kind: 'demolishPedestrianWay', start: null, horizontalFirst: true } } },
     ...(citizens >= TRANSIT.brt.unlock ? [{ id: 'brt' as const, items: [constructionItem('brt')], demolish: { label: t('tool.demolishBrt'), tool: demolishRoad('brt') } }] : []),
     ...(citizens >= TRANSIT.rail.unlock ? [{ id: 'rail' as const, items: [constructionItem('rail')], demolish: { label: t('tool.demolishRail'), tool: demolishRoad('rail') } }] : []),
-    ...(citizens >= WATER.unlockCitizens ? [{ id: 'water' as const, content: <WaterTools />, demolish: hasWater ? { label: t('water.remove'), tool: { kind: 'brush', action: 'removeWater', tiles: [] } as Tool } : undefined }] : []),
+    ...(citizens >= WATER.unlockCitizens ? [{ id: 'water' as const, content: [waterItem], demolish: hasWater ? { label: t('water.remove'), tool: { kind: 'brush', action: 'removeWater', tiles: [] } as Tool } : undefined }] : []),
     ...(citizens >= BRIDGES.unlockCitizens || hasBridge ? [
-      { id: 'maritimeBridges' as const, content: <BridgeTools variant="maritime" />, demolish: removeBridge },
-      { id: 'roadBridges' as const, content: <BridgeTools variant="road" />, demolish: removeBridge },
+      { id: 'maritimeBridges' as const, content: bridgeItems('maritime', catalog), demolish: removeBridge },
+      { id: 'roadBridges' as const, content: bridgeItems('road', catalog), demolish: removeBridge },
     ] : []),
   ];
   const metroOpen = useGame(store => levelUnlocked(store.state, -2));
@@ -95,9 +98,32 @@ export function RoadMenu() {
   const visibleSections: typeof sections = level === SURFACE ? [...sections, ...undergroundSection] : undergroundSection;
   const activeSection = openSection === null || visibleSections.some(section => section.id === openSection) ? openSection : visibleSections[0]?.id ?? null;
 
+  const asCatalogItem = (item: RoadItem): CatalogItem => ({
+    id: item.codexId ?? item.tool.kind,
+    label: item.label,
+    cost: item.cost,
+    guided: guide.road && item.tool.kind === 'road',
+    disabled: toolLevel(item.tool) !== level,
+    onChoose: () => chooseTool(item.tool),
+    codexId: item.codexId,
+    preview: item.codexId && previewOf(item.codexId),
+    onInfo: item.codexId ? () => openCodex(item.codexId!) : undefined,
+  });
+  const streetView = { id: 'street-view', label: t('dock.streetView'), icon: 'street-view.svg', onChoose: pickStreetView };
+  if (catalog) {
+    const groups: CatalogGroup[] = visibleSections.map(({ id, items = [], content = [], demolish }) => ({
+      id,
+      label: t(SECTION_TITLES[id]),
+      items: [...items.map(asCatalogItem), ...content, ...(demolish ? [asCatalogItem(demolish)] : [])]
+        .map(item => ({ ...item, id: `${id}:${item.id}` })),
+    }));
+    if (level === SURFACE) groups.push({ id: 'tools', label: t('catalog.tools'), items: [streetView] });
+    return <ToolCatalog groups={groups} />;
+  }
+
   return (
     <>
-      {level === SURFACE ? <FlyoutItem label={t('dock.streetView')} icon="street-view.svg" onChoose={pickStreetView} /> : null}
+      {level === SURFACE ? <FlyoutItem {...streetView} /> : null}
       {visibleSections.map(({ id, items, content, demolish }) => (
         <AccordionSection
           key={id}
@@ -111,10 +137,8 @@ export function RoadMenu() {
           onToggle={() => setOpenSection(activeSection === id ? null : id)}
           headerAction={demolish ? <SectionDemolishButton label={demolish.label} onChoose={() => chooseTool(demolish.tool)} /> : undefined}
         >
-          {items?.map(item => (
-            <FlyoutItem key={item.label} label={item.label} cost={item.cost} guided={guide.road && item.tool.kind === 'road'} disabled={toolLevel(item.tool) !== level} onChoose={() => chooseTool(item.tool)} codexId={item.codexId} preview={item.codexId ? previewOf(item.codexId) : undefined} onInfo={item.codexId ? () => openCodex(item.codexId!) : undefined} />
-          ))}
-          {content}
+          {items?.map(item => <FlyoutItem key={item.label} {...asCatalogItem(item)} />)}
+          {content?.map(item => <FlyoutItem key={item.id} {...item} />)}
         </AccordionSection>
       ))}
     </>

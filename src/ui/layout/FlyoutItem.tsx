@@ -4,7 +4,7 @@ import { useSingleOrDoubleClick } from './useSingleOrDoubleClick';
 import type { CodexId } from '../../codex/catalog';
 import { Icon } from '../common/Icon';
 
-interface FlyoutItemProps {
+export interface FlyoutItemProps {
   label: string;
   labelTone?: 'gold';
   badge?: ReactNode;

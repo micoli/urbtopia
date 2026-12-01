@@ -3,26 +3,29 @@ import { t } from '../../i18n/t';
 import { useGame, useUi } from '../common/hooks';
 import { UrbsAmount } from '../common/UrbsAmount';
 import { FlyoutItem } from '../layout/FlyoutItem';
+import type { CatalogItem } from './ToolCatalog';
 
-// The plans drawn in an Architect office, built like any Home.
-export function HousePlanItems() {
+export function useHousePlanItems(): CatalogItem[] {
   const plans = useGame(store => store.state.housePlans);
   const chooseTool = useUi(store => store.chooseTool);
-  if (!plans?.length) return null;
+  return (plans ?? []).map(({ id, name, plan }) => {
+    const design = { name, plan, planId: id };
+    return {
+      id: 'house-plan-' + id,
+      label: name,
+      cost: <UrbsAmount value={designCostOf(design)} />,
+      onChoose: () => chooseTool({ kind: 'building', buildingType: housePlanTypeOf(plan) as BuildingType, design }),
+    };
+  });
+}
+
+export function HousePlanItems() {
+  const items = useHousePlanItems();
+  if (items.length === 0) return null;
   return (
     <>
       <h4 className="build-category">{t('architect.build.plans')}</h4>
-      {plans.map(({ id, name, plan }) => {
-        const design = { name, plan, planId: id };
-        return (
-          <FlyoutItem
-            key={id}
-            label={name}
-            cost={<UrbsAmount value={designCostOf(design)} />}
-            onChoose={() => chooseTool({ kind: 'building', buildingType: housePlanTypeOf(plan) as BuildingType, design })}
-          />
-        );
-      })}
+      {items.map(item => <FlyoutItem key={item.id} {...item} />)}
     </>
   );
 }

@@ -189,6 +189,80 @@ for (const mobile of [false, true]) {
       await expect(management.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
     });
 
+    test('filters the three map catalogs and activates items only on confirmation', async ({ page }) => {
+      test.setTimeout(60_000);
+      await start(page);
+      const settings = await displaySettings(page);
+      await settings.getByRole('radio', { name: mobile ? 'Centre de contrôle' : 'Belvédère' }).click();
+      await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
+
+      const rail = page.getByRole('navigation', { name: 'Navigation' });
+      const openCatalog = async (name: string) => {
+        const direct = rail.getByRole('button', { name, exact: true });
+        if (await direct.count()) await direct.click();
+        else {
+          await rail.getByRole('button', { name: 'Plus' }).click();
+          await page.getByRole('dialog', { name: 'Plus' }).getByRole('button', { name, exact: true }).click();
+        }
+        return page.getByRole('complementary', { name });
+      };
+      const chooseCategory = async (menu: ReturnType<Page['getByRole']>, name: string) => {
+        await menu.getByRole('combobox', { name: 'Catégorie' }).click();
+        await menu.getByRole('listbox', { name: 'Catégorie' }).getByRole('option', { name, exact: true }).click();
+      };
+      const mapState = () => page.evaluate(async () => {
+        const { uiStore } = await import('../src/store/uiStore.ts');
+        const { tool, analyticsLayer } = uiStore.getState();
+        return { tool: tool?.kind ?? null, analyticsLayer };
+      });
+
+      await page.evaluate(async () => (await import('../src/store/uiStore.ts')).uiStore.getState().select(50));
+      const selection = page.locator('.modern-selection');
+      await expect(selection).toContainText('Entrepôt');
+      const build = await openCatalog('Construire');
+      await expect(selection).toBeHidden();
+      await build.getByRole('button', { name: 'Fermer' }).click();
+      await expect(selection).toBeVisible();
+      await openCatalog('Construire');
+      const search = build.getByRole('searchbox', { name: 'Rechercher' });
+      const category = build.getByRole('combobox', { name: 'Catégorie' });
+      await category.press('ArrowDown');
+      await expect(build.getByRole('listbox', { name: 'Catégorie' })).toBeVisible();
+      await category.press('Escape');
+      await expect(build.getByRole('listbox', { name: 'Catégorie' })).toHaveCount(0);
+      await chooseCategory(build, 'Logements');
+      await search.fill('zzzzzzzzzz');
+      await expect(build.getByRole('status')).toHaveText('0 résultats');
+      await search.fill('Logement');
+      await build.getByRole('button', { name: 'Logement', exact: true }).click();
+      await expect(build.getByRole('status')).toHaveText(/^[1-9]\d* résultats?$/);
+      expect(await mapState()).toEqual({ tool: null, analyticsLayer: null });
+      await build.getByRole('button', { name: 'Placer sur la carte' }).click();
+      await expect(build).toHaveCount(0);
+      expect(await mapState()).toEqual({ tool: 'building', analyticsLayer: null });
+
+      const networks = await openCatalog('Reseaux');
+      await chooseCategory(networks, 'Routes');
+      await networks.getByRole('searchbox').fill('Route');
+      await networks.getByRole('button', { name: 'Route', exact: true }).click();
+      expect(await mapState()).toEqual({ tool: 'building', analyticsLayer: null });
+      await networks.getByRole('button', { name: 'Placer sur la carte' }).click();
+      expect(await mapState()).toEqual({ tool: 'road', analyticsLayer: null });
+
+      const land = await openCatalog('Terrain');
+      await chooseCategory(land, 'Calques de données');
+      await land.getByRole('searchbox').fill('Valeur du terrain');
+      await expect(land.getByRole('status')).toHaveText('1 résultat');
+      await land.getByRole('button', { name: 'Valeur du terrain', exact: true }).click();
+      expect(await mapState()).toEqual({ tool: 'road', analyticsLayer: null });
+      await land.getByRole('searchbox').fill('zzzzzzzzzz');
+      await expect(land.getByRole('button', { name: 'Afficher sur la carte' })).toHaveCount(0);
+      await land.getByRole('searchbox').fill('Valeur du terrain');
+      await land.getByRole('button', { name: 'Valeur du terrain', exact: true }).click();
+      await land.getByRole('button', { name: 'Afficher sur la carte' }).click();
+      expect(await mapState()).toEqual({ tool: null, analyticsLayer: 'data.landValue' });
+    });
+
     test('separates Urbs collection from building search in the modern city HUD', async ({ page }) => {
       test.setTimeout(60_000);
       await start(page);

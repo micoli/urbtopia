@@ -29,7 +29,7 @@ export function ModernFlyout() {
     }}>
       <PanelHeader title={t(titles[flyout])} onClose={close} />
       <div id={id} className="modern-flyout__content">
-        <BuildMenuContent />
+        <BuildMenuContent key={flyout} catalog />
       </div>
     </aside>
   );
