@@ -64,7 +64,6 @@ export function MobileRail({ actions }: { actions: NavAction[] }) {
               </IconButton>
               <CloseButton onClick={close} />
             </header>
-            <p className="modern-pin-count" aria-live="polite">{t('interface.pins.count').replace('{count}', String(pins.length))}</p>
             <ul className="modern-more-list">
               {(editing ? actions : overflow).map((action) => {
                 const pinned = pins.some((pin) => pin === action.id);
@@ -84,6 +83,7 @@ export function MobileRail({ actions }: { actions: NavAction[] }) {
                 );
               })}
             </ul>
+            <p className="modern-pin-count" aria-live="polite">{t('interface.pins.count').replace('{count}', String(pins.length))}</p>
           </RadixDialog.Content>
         </RadixDialog.Overlay>
       )}

@@ -38,6 +38,12 @@ async function expectWindowPlacement(dialog: Locator, bounds: { right: number; w
   })).toMatchObject(bounds);
 }
 
+async function expectRoundedExpandedWindow(dialog: Locator, gutter: number) {
+  const width = dialog.page().viewportSize()!.width - 2 * gutter;
+  await expectWindowPlacement(dialog, { right: gutter, top: gutter, bottom: gutter, width });
+  await expect(dialog).toHaveCSS('border-radius', /^[1-9]\d*px$/);
+}
+
 async function scrollPanelToBottom(page: Page, body: Locator, touch: CDPSession | null, startX?: number) {
   const bounds = (await body.boundingBox())!;
   const x = Math.round(startX ?? bounds.x + bounds.width / 2);
@@ -114,6 +120,7 @@ for (const mobile of [false, true]) {
       const expand = settings.getByRole('button', { name: 'Agrandir la fenêtre' });
       await expand.click();
       await expect(page.locator('[data-expanded-window="true"]')).toBeVisible();
+      await expectRoundedExpandedWindow(settings, mobile ? 3 : 12);
       await expect(settings.locator('header').first()).toHaveCSS('background-color', 'rgb(23, 43, 38)');
       await page.keyboard.press('Escape');
       await expect(expand).toBeFocused();
@@ -634,6 +641,8 @@ for (const mobile of [false, true]) {
       await expect(management).toBeVisible();
       await expect(management.locator('.eco-header')).toHaveCSS('background-color', mobile ? 'rgb(23, 43, 38)' : 'rgb(34, 43, 36)');
       await expect(search).toHaveCount(0);
+      await management.getByRole('button', { name: 'Agrandir la fenêtre' }).click();
+      await expectRoundedExpandedWindow(management, mobile ? 3 : 12);
     });
   });
 }
@@ -686,6 +695,7 @@ test('replaces the rail with radial navigation and warns before adding a fifth m
   await codexButton.click();
   const codex = page.getByRole('dialog', { name: 'Codex' });
   await codex.getByRole('button', { name: 'Agrandir la fenêtre' }).click();
+  await expectRoundedExpandedWindow(codex.locator('.codex-dialog'), 3);
   await page.keyboard.press('Escape');
   await expect(codex.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
   await expect(codex).toBeVisible();

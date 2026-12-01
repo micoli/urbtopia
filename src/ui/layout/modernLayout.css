@@ -437,20 +437,32 @@
   border-color: var(--modern-line);
 }
 
-.window-backdrop[data-expanded-window='true'] {
+:is(.window-backdrop, .codex-backdrop)[data-expanded-window='true'] {
+  --expanded-window-gutter: var(--space-12);
   inset: 0;
-  padding: 0;
+  height: 100dvh;
+  padding:
+    max(var(--expanded-window-gutter), env(safe-area-inset-top))
+    max(var(--expanded-window-gutter), env(safe-area-inset-right))
+    max(var(--expanded-window-gutter), env(safe-area-inset-bottom))
+    max(var(--expanded-window-gutter), env(safe-area-inset-left));
+}
+
+@media (max-width: 655px) {
+  :is(.window-backdrop, .codex-backdrop)[data-expanded-window='true'] {
+    --expanded-window-gutter: 3px;
+  }
 }
 
 .window-backdrop[data-expanded-window='true'] > [role='dialog'],
 .codex-backdrop[data-expanded-window='true'] .codex-dialog {
   box-sizing: border-box;
   width: 100%;
-  height: 100dvh;
+  height: 100%;
   max-width: none;
   max-height: none;
   margin: 0;
-  border-radius: 0;
+  border-radius: var(--interface-panel-radius);
   background: var(--modern-window-background, var(--color-surface-solid));
 }
 
