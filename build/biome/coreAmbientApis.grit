@@ -1,0 +1,9 @@
+language js;
+
+or {
+  `Math.random` where { register_diagnostic(span=$match, message="Use the seeded PRNG.", severity="error") },
+  `Date.now` where { register_diagnostic(span=$match, message="Receive `now` from the caller.", severity="error") },
+  `Date.parse` where { register_diagnostic(span=$match, message="Parse dates outside the core.", severity="error") },
+  `Date.UTC` where { register_diagnostic(span=$match, message="Compute dates outside the core.", severity="error") },
+  `new Date()` where { register_diagnostic(span=$match, message="Receive `now` from the caller.", severity="error") }
+}

@@ -1,0 +1,11 @@
+language js;
+
+or {
+  `<progress $props>$children</progress>` where { register_diagnostic(span=$match, message="Use ProgressBar from ui/common.", severity="error") },
+  `<progress $props />` where { register_diagnostic(span=$match, message="Use ProgressBar from ui/common.", severity="error") },
+  `role="tablist"` where { register_diagnostic(span=$match, message="Use Tabs from ui/common.", severity="error") },
+  `style={{ $props }}` where {
+    $props <: contains `$k: $v` where { $v <: or { string(), number(), `true`, `false`, `null` } },
+    register_diagnostic(span=$match, message="Static inline style: put it in the stylesheet with the tokens.", severity="error")
+  }
+}

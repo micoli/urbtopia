@@ -1,0 +1,166 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "src/**/*.{js,jsx,ts,tsx,mjs,cjs}",
+      "build/**/*.{js,jsx,ts,tsx,mjs,cjs}",
+      "scripts/**/*.{js,jsx,ts,tsx,mjs,cjs}",
+      "tools/**/*.{js,jsx,ts,tsx,mjs,cjs}",
+      "!**/dist",
+      "!**/node_modules",
+      "!prototypes"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "error",
+        "noUnusedImports": "error",
+        "noConstAssign": "error",
+        "noUndeclaredVariables": "off",
+        "noUnreachable": "error",
+        "noInvalidConstructorSuper": "error",
+        "noSelfAssign": "error",
+        "noSwitchDeclarations": "error",
+        "noUnsafeFinally": "error",
+        "noUnsafeOptionalChaining": "error",
+        "noEmptyPattern": "error",
+        "noGlobalObjectCalls": "error",
+        "noInvalidBuiltinInstantiation": "error",
+        "noConstructorReturn": "error",
+        "noPrecisionLoss": "error",
+        "noSetterReturn": "error",
+        "noInnerDeclarations": "error",
+        "useValidForDirection": "error",
+        "useValidTypeof": "error",
+        "useIsNan": "error"
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noAssignInExpressions": "off",
+        "noCatchAssign": "error",
+        "noClassAssign": "error",
+        "noCompareNegZero": "error",
+        "noControlCharactersInRegex": "error",
+        "noDebugger": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateClassMembers": "error",
+        "noDuplicateElseIf": "error",
+        "noDuplicateParameters": "error",
+        "noEmptyBlockStatements": "off",
+        "noFallthroughSwitchClause": "error",
+        "noFunctionAssign": "error",
+        "noGlobalAssign": "error",
+        "noImportAssign": "error",
+        "noMisleadingCharacterClass": "error",
+        "noPrototypeBuiltins": "error",
+        "noRedeclare": "error",
+        "noSelfCompare": "error",
+        "noSparseArray": "error",
+        "noUnsafeNegation": "error",
+        "noWith": "error",
+        "noExtraNonNullAssertion": "error",
+        "noNonNullAssertedOptionalChain": "error",
+        "noMisleadingInstantiator": "error",
+        "noEmptyInterface": "error",
+        "noConfusingVoidType": "off",
+        "noTsIgnore": "error",
+        "useGetterReturn": "error",
+        "useNamespaceKeyword": "error",
+        "noUselessRegexBackrefs": "error"
+      },
+      "complexity": {
+        "noUselessCatch": "error",
+        "noUselessEscapeInRegex": "error",
+        "noUselessThisAlias": "error",
+        "noBannedTypes": "error",
+        "noExtraBooleanCast": "error",
+        "noUselessTypeConstraint": "error",
+        "noCommaOperator": "off"
+      },
+      "style": {},
+      "performance": {},
+      "preset": "none"
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "src/core/**/*.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "three",
+                      "three/*",
+                      "react",
+                      "react/*",
+                      "react-dom",
+                      "react-dom/*",
+                      "zustand",
+                      "zustand/*"
+                    ],
+                    "message": "The core must not import UI or rendering libraries."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "window": "The core must not touch DOM, timers or ambient time.",
+                  "document": "The core must not touch DOM, timers or ambient time.",
+                  "navigator": "The core must not touch DOM, timers or ambient time.",
+                  "localStorage": "The core must not touch DOM, timers or ambient time.",
+                  "sessionStorage": "The core must not touch DOM, timers or ambient time.",
+                  "indexedDB": "The core must not touch DOM, timers or ambient time.",
+                  "fetch": "The core must not touch DOM, timers or ambient time.",
+                  "performance": "The core must not touch DOM, timers or ambient time.",
+                  "crypto": "The core must not touch DOM, timers or ambient time.",
+                  "Worker": "The core must not touch DOM, timers or ambient time.",
+                  "HTMLElement": "The core must not touch DOM, timers or ambient time.",
+                  "requestAnimationFrame": "The core must not touch DOM, timers or ambient time.",
+                  "setTimeout": "The core must not touch DOM, timers or ambient time.",
+                  "setInterval": "The core must not touch DOM, timers or ambient time."
+                }
+              }
+            }
+          }
+        }
+      },
+      "plugins": [
+        "./build/biome/coreAmbientApis.grit"
+      ]
+    },
+    {
+      "includes": [
+        "src/ui/**/*.tsx",
+        "!src/ui/common/**",
+        "!**/*.stories.tsx"
+      ],
+      "plugins": [
+        "./build/biome/uiSharedComponents.grit"
+      ]
+    }
+  ]
+}
