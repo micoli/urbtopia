@@ -101,6 +101,15 @@
   max-height: calc(100dvh - 8.5rem - var(--modern-command-clearance));
 }
 
+.modern-city-hud__row:first-child { flex-wrap: nowrap; }
+.modern-city-hud__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .modern-city-hud__row + .modern-city-hud__row { border-top: 1px solid var(--tab-divider); }
 .modern-city-hud__row > div { white-space: nowrap; }
 .modern-city-hud .dock-stat {

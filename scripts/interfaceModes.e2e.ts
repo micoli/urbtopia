@@ -70,6 +70,21 @@ for (const mobile of [false, true]) {
       await expect(page.locator('.modern-city-hud__row')).toHaveCount(3);
       await expect(page.locator('.scene-canvas')).toHaveAttribute('data-test-kept', 'yes');
 
+      const name = page.locator('.modern-city-hud__name');
+      const setCityName = (value: string) => page.evaluate(async (newName) => {
+        const { liveCityLifecycle } = await import('../src/persistence/liveCityLifecycle.ts');
+        const { openCityId } = await import('../src/persistence/instance.ts');
+        return liveCityLifecycle.rename(openCityId(), newName).ok;
+      }, value);
+      const shortName = '12345678901234567890';
+      const longName = shortName + 'abc';
+      await expect(name).toHaveAttribute('title', /.+/);
+      expect(await setCityName(shortName)).toBe(true);
+      await expect(name.locator('[aria-hidden]')).toHaveText(shortName);
+      expect(await setCityName(longName)).toBe(true);
+      await expect(name.locator('[aria-hidden]')).toHaveText(shortName + '…');
+      await expect(name).toHaveAttribute('title', longName);
+
       await page.reload();
       await expect(page.locator('#splash')).toHaveCount(0, { timeout: 30_000 });
       await expect(root).toHaveAttribute('data-interface-mode', 'control-center');

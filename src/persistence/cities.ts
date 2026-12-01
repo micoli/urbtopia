@@ -70,8 +70,18 @@ export function readRegistry(store: SaveStore): CityRegistry | null {
   }
 }
 
+const registryChanges = new WeakMap<SaveStore, EventTarget>();
+
+export function subscribeCityRegistry(store: SaveStore, onChange: () => void): () => void {
+  const events = registryChanges.get(store) ?? new EventTarget();
+  registryChanges.set(store, events);
+  events.addEventListener('change', onChange);
+  return () => events.removeEventListener('change', onChange);
+}
+
 export function writeRegistry(store: SaveStore, registry: CityRegistry): void {
   store.put(REGISTRY_KEY, JSON.stringify(registry));
+  registryChanges.get(store)?.dispatchEvent(new Event('change'));
 }
 
 export function cityKeys(): string[] {
