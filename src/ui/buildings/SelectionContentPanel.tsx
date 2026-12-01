@@ -32,14 +32,12 @@ export function SelectionContentPanel({ layout = 'legacy', headerActions }: { la
   if (modern) return (
     <>
       {header}
-      <div key={building.id} className="building-panel-body" role="region" aria-label={title} tabIndex={0}>
-        {building.construction ? (
-          <>
-            <ConstructionSitePanel key={building.id} building={building} modern />
-            <BuildingHelp building={building} modern />
-          </>
-        ) : <BuildingSelectionSections key={building.id} building={building} debugInfo={debugInfo} />}
-      </div>
+      {building.construction ? (
+        <div key={building.id} className="building-panel-body" role="region" aria-label={title} tabIndex={0}>
+          <ConstructionSitePanel building={building} modern />
+          <BuildingHelp building={building} modern />
+        </div>
+      ) : <BuildingSelectionSections key={building.id} building={building} debugInfo={debugInfo} />}
     </>
   );
 

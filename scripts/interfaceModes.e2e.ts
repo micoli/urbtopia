@@ -398,20 +398,13 @@ for (const mobile of [false, true]) {
         await expect(market.getByRole('tab', { name: 'Stocks', selected: true })).toBeVisible();
         await market.getByRole('button', { name: 'Fermer' }).click();
 
-        if (mode === 'belvedere') {
-          await expect(panel.getByRole('tablist')).toHaveCount(0);
-          await panel.getByRole('button', { name: 'Modifications', exact: true }).click();
-          await expect(panel.getByRole('region', { name: 'Modifications' })).toBeFocused();
-        } else {
-          await panel.getByRole('tab', { name: 'Modifications' }).click();
-          await expect(panel.getByRole('tabpanel', { name: 'Modifications' })).toBeVisible();
-        }
+        await panel.getByRole('tab', { name: 'Modifications' }).click();
+        await expect(panel.getByRole('tabpanel', { name: 'Modifications' })).toBeVisible();
         await expect(panel.getByText('Remboursement', { exact: true })).toBeVisible();
         await expect(panel.getByRole('button', { name: 'Vendre', exact: true })).toBeVisible();
         await expect(panel.getByRole('heading', { name: 'Stock plein' })).toHaveCount(0);
 
-        if (mode === 'belvedere') await panel.getByRole('button', { name: 'Retour à l’aperçu' }).click();
-        else await panel.getByRole('tab', { name: 'Aperçu' }).click();
+        await panel.getByRole('tab', { name: 'Aperçu' }).click();
         await expect(panel.getByRole('heading', { name: 'Stock plein' })).toBeVisible();
 
         await select(52);
@@ -447,6 +440,8 @@ for (const mobile of [false, true]) {
       const touch = mobile ? await page.context().newCDPSession(page) : null;
       const panel = page.locator('.modern-selection');
       const body = panel.locator('.building-panel-body');
+      const tabList = panel.getByRole('tablist');
+      const tabContent = panel.getByRole('tabpanel');
       const close = panel.getByRole('button', { name: 'Fermer', exact: true });
 
       for (const mode of ['belvedere', 'control-center'] as const) {
@@ -457,13 +452,22 @@ for (const mobile of [false, true]) {
             prefsStore.getState().setInterfaceMode(mode);
             uiStore.getState().select(buildingId);
           }, { mode, buildingId });
-          const lastAction = body.locator('.building-panel-section').getByRole('button').last();
+          const lastAction = tabContent.locator('.building-panel-section').getByRole('button').last();
           await expect(lastAction).not.toBeInViewport();
           const headerY = (await close.boundingBox())!.y;
-          await scrollPanelToBottom(page, body, touch);
+          const tabsY = (await tabList.boundingBox())!.y;
+          const contentHeight = (await tabContent.boundingBox())!.height;
+          await scrollPanelToBottom(page, tabContent, touch);
           await expect(lastAction).toBeInViewport({ ratio: 0.99 });
-          await expect.poll(() => body.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+          await expect.poll(() => tabContent.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+          expect(await body.evaluate(element => element.scrollTop)).toBe(0);
           await expect.poll(async () => (await close.boundingBox())!.y).toBeCloseTo(headerY, 1);
+          await expect.poll(async () => (await tabList.boundingBox())!.y).toBeCloseTo(tabsY, 1);
+          await tabList.getByRole('tab', { name: 'Modifications' }).press('Enter');
+          await expect(tabContent).toHaveAccessibleName('Modifications');
+          await expect.poll(async () => (await tabContent.boundingBox())!.height).toBeCloseTo(contentHeight, 1);
+          await tabList.getByRole('tab', { name: 'Aperçu' }).press('Enter');
+          await expect.poll(() => tabContent.evaluate(element => element.scrollTop)).toBe(0);
         }
       }
 

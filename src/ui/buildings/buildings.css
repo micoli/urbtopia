@@ -192,6 +192,8 @@
   border-bottom: 1px solid var(--modern-line);
 }
 
+.modern-selection:has(> .building-panel-body--tabbed) { height: 100%; }
+
 .modern-selection > .side-panel-header h2 { overflow-wrap: anywhere; }
 .modern-selection > .side-panel-header .side-panel-header__actions { gap: var(--space-2); }
 .modern-selection > .side-panel-header .side-panel-header__icon-frame {
@@ -209,10 +211,29 @@
   touch-action: pan-y;
   padding: 0 var(--building-panel-padding) var(--building-panel-padding);
 }
-.building-panel-body:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.building-panel-body--tabbed {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: clip;
+  padding-bottom: 0;
+}
+
+.building-panel-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  padding-bottom: var(--building-panel-padding);
+}
+
+:is(.building-panel-body, .building-panel-page):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
 /* Native disabled buttons can swallow the start of a touch scroll. */
 .building-panel-body .action-button:disabled { pointer-events: none; }
-.building-panel-page { outline: none; }
 .building-panel-page > :first-child { margin-top: var(--space-12); }
 .building-panel-page > .action-button { margin-top: var(--space-12); }
 .building-panel-section { margin-top: var(--space-12); }
