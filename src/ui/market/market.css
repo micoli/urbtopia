@@ -107,8 +107,6 @@
   touch-action: pan-y;
 }
 
-:root[data-interface-mode]:not([data-interface-mode='legacy']) .market-dialog { width: min(42rem, calc(100vw - var(--space-24))); }
-
 .market-stocks[data-side-by-side='true'] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

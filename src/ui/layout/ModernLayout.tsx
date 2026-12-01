@@ -16,7 +16,7 @@ export function ModernLayout({ mode }: { mode: Exclude<InterfaceMode, 'legacy'> 
     <>
       <ModernCityHud />
       {navigation === 'rail' ? <ModernRail actions={menuActions} /> : <ModernRadialMenu actions={menuActions} wheel={mode === 'belvedere'} />}
-      <ModernFlyout />
+      <ModernFlyout actions={menuActions} />
       <ModernSelection mode={mode} />
     </>
   );

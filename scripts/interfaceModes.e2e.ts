@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 async function seedCity(page: Page) {
   await page.evaluate(async () => {
@@ -31,6 +31,13 @@ async function displaySettings(page: Page) {
   return dialog;
 }
 
+async function expectWindowPlacement(dialog: Locator, bounds: { right: number; width: number; top?: number; bottom?: number }) {
+  await expect.poll(() => dialog.evaluate((windowElement) => {
+    const rect = windowElement.getBoundingClientRect();
+    return { top: rect.top, right: innerWidth - rect.right, bottom: innerHeight - rect.bottom, width: rect.width };
+  })).toMatchObject(bounds);
+}
+
 for (const mobile of [false, true]) {
   test.describe(mobile ? 'interface modes on a phone' : 'interface modes on a desktop', () => {
     test.use({ viewport: mobile ? { width: 320, height: 800 } : { width: 1280, height: 900 }, hasTouch: mobile, isMobile: mobile });
@@ -59,16 +66,28 @@ for (const mobile of [false, true]) {
       await settings.getByRole('radio', { name: 'Centre de contrôle' }).click();
       await expect(root).toHaveAttribute('data-interface-mode', 'control-center');
       await expect(root).toHaveAttribute('data-interface-theme', 'dark');
+      if (mobile) await expectWindowPlacement(settings, { right: 8, bottom: 72, width: 304 });
       const expand = settings.getByRole('button', { name: 'Agrandir la fenêtre' });
       await expand.click();
       await expect(page.locator('[data-expanded-window="true"]')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(expand).toBeFocused();
+      if (mobile) await expectWindowPlacement(settings, { right: 8, bottom: 72, width: 304 });
       await expect(settings.getByRole('tab', { name: 'Affichage', selected: true })).toBeVisible();
       await settings.getByRole('radio', { name: 'Clair' }).click();
       await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
       await expect(page.locator('.modern-city-hud__row')).toHaveCount(3);
       await expect(page.locator('.scene-canvas')).toHaveAttribute('data-test-kept', 'yes');
+
+      if (!mobile) {
+        const rail = page.getByRole('navigation', { name: 'Navigation' });
+        for (const title of ['Marché', 'Événements']) {
+          await rail.getByRole('button', { name: title, exact: true }).click();
+          const dialog = page.getByRole('dialog', { name: title, exact: true });
+          await expectWindowPlacement(dialog, { top: 16, right: 112, width: 548 });
+          await dialog.getByRole('button', { name: 'Fermer' }).click();
+        }
+      }
 
       const name = page.locator('.modern-city-hud__name');
       const setCityName = (value: string) => page.evaluate(async (newName) => {
@@ -113,6 +132,8 @@ for (const mobile of [false, true]) {
 
       await rail.getByRole('button', { name: 'Marché', exact: true }).click();
       const market = page.getByRole('dialog', { name: 'Marché', exact: true });
+      const placement = mobile ? { right: 8, bottom: 72, width: 304 } : { top: 16, right: 112, width: 436 };
+      await expectWindowPlacement(market, placement);
       const stocks = market.getByRole('tab', { name: 'Stocks', selected: true });
       await expect(stocks).toBeVisible();
       await market.getByRole('button', { name: 'Vendre', exact: true }).click();
@@ -130,6 +151,7 @@ for (const mobile of [false, true]) {
 
       await rail.getByRole('button', { name: 'Événements', exact: true }).click();
       const events = page.getByRole('dialog', { name: 'Événements', exact: true });
+      await expectWindowPlacement(events, placement);
       await expect(events.getByRole('button', { name: 'Facile', exact: true })).toBeVisible();
       await events.getByRole('button', { name: 'Fermer', exact: true }).click();
 
@@ -197,14 +219,22 @@ for (const mobile of [false, true]) {
       await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
 
       const rail = page.getByRole('navigation', { name: 'Navigation' });
-      const openCatalog = async (name: string) => {
+      const openCatalog = async (name: string, subtitle: string) => {
         const direct = rail.getByRole('button', { name, exact: true });
         if (await direct.count()) await direct.click();
         else {
           await rail.getByRole('button', { name: 'Plus' }).click();
           await page.getByRole('dialog', { name: 'Plus' }).getByRole('button', { name, exact: true }).click();
         }
-        return page.getByRole('complementary', { name });
+        const menu = page.getByRole('complementary', { name });
+        const header = menu.locator('.side-panel-header');
+        await expect(header.getByRole('heading', { name, exact: true })).toBeVisible();
+        await expect(header.getByText(subtitle, { exact: true })).toBeVisible();
+        await expect(header.locator('.nav-icon')).toBeVisible();
+        await expect(header).toHaveCSS('border-bottom-width', '1px');
+        await expect(menu.locator('.tool-catalog__toolbar')).toHaveCSS('border-bottom-width', '1px');
+        await expect(menu.locator('.tool-catalog__tile').first()).toHaveCSS('border-top-width', '1px');
+        return menu;
       };
       const chooseCategory = async (menu: ReturnType<Page['getByRole']>, name: string) => {
         await menu.getByRole('combobox', { name: 'Catégorie' }).click();
@@ -219,11 +249,11 @@ for (const mobile of [false, true]) {
       await page.evaluate(async () => (await import('../src/store/uiStore.ts')).uiStore.getState().select(50));
       const selection = page.locator('.modern-selection');
       await expect(selection).toContainText('Entrepôt');
-      const build = await openCatalog('Construire');
+      const build = await openCatalog('Construire', 'Catalogue des bâtiments');
       await expect(selection).toBeHidden();
       await build.getByRole('button', { name: 'Fermer' }).click();
       await expect(selection).toBeVisible();
-      await openCatalog('Construire');
+      await openCatalog('Construire', 'Catalogue des bâtiments');
       const search = build.getByRole('searchbox', { name: 'Rechercher' });
       const category = build.getByRole('combobox', { name: 'Catégorie' });
       await category.press('ArrowDown');
@@ -241,7 +271,7 @@ for (const mobile of [false, true]) {
       await expect(build).toHaveCount(0);
       expect(await mapState()).toEqual({ tool: 'building', analyticsLayer: null });
 
-      const networks = await openCatalog('Reseaux');
+      const networks = await openCatalog('Reseaux', 'Infrastructures et accès');
       await chooseCategory(networks, 'Routes');
       await networks.getByRole('searchbox').fill('Route');
       await networks.getByRole('button', { name: 'Route', exact: true }).click();
@@ -249,7 +279,7 @@ for (const mobile of [false, true]) {
       await networks.getByRole('button', { name: 'Placer sur la carte' }).click();
       expect(await mapState()).toEqual({ tool: 'road', analyticsLayer: null });
 
-      const land = await openCatalog('Terrain');
+      const land = await openCatalog('Terrain', 'Parcelles et calques de la carte');
       await chooseCategory(land, 'Calques de données');
       await land.getByRole('searchbox').fill('Valeur du terrain');
       await expect(land.getByRole('status')).toHaveText('1 résultat');

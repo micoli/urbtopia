@@ -15,15 +15,13 @@ interface PanelHeaderProps {
 export function PanelHeader({ icon, title, subtitle, onClose, debugNode, actions }: PanelHeaderProps) {
     return (
         <header className="side-panel-header">
-            <h2>
+            <div className="side-panel-header__identity">
                 {icon}
-                <span>
-                    {title}
-                    <span className="side-panel-header__tier">
-                        &nbsp;{subtitle}
-                    </span>
-                </span>
-            </h2>
+                <div>
+                    <h2>{title}</h2>
+                    {subtitle && <p className="side-panel-header__subtitle">{subtitle}</p>}
+                </div>
+            </div>
             <div className="side-panel-header__actions">
                 {debugNode === undefined ? null : <CopyJsonButton node={debugNode} />}
                 {actions}

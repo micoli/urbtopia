@@ -32,7 +32,7 @@ function MarketModalDialog() {
   const title = t(eventWindow ? 'market.tab.events' : marketTitle);
   if (!open) return null;
   return (
-    <div className="dialog-backdrop window-backdrop" {...backdrop}>
+    <div className="dialog-backdrop window-backdrop market-window-backdrop" {...backdrop}>
       <div className="dialog market-dialog" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title}>
         <PanelHeader title={title} onClose={close} />
         {modern ? (

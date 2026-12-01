@@ -219,11 +219,13 @@
 :root[data-interface-mode='belvedere'] {
   --interface-panel-radius: var(--radius-lg);
   --interface-detail-width: 24rem;
+  --market-window-width: 27.25rem;
 }
 
 :root[data-interface-mode='control-center'] {
   --interface-panel-radius: var(--radius-md);
   --interface-detail-width: 26rem;
+  --market-window-width: 34.25rem;
 }
 
 :root[data-interface-mode]:not([data-interface-mode='legacy']) {

@@ -185,12 +185,27 @@
   display: flex;
   flex-direction: column;
   width: min(36rem, calc(100vw - var(--modern-rail-width) - 16rem));
-  padding: var(--space-12);
   background: var(--color-surface-solid);
   color: var(--color-text);
   border: var(--surface-edge);
   border-radius: var(--interface-panel-radius);
   box-shadow: var(--shadow-md);
+}
+
+.modern-flyout > .side-panel-header {
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-bottom: 1px solid var(--tab-divider);
+}
+
+.modern-flyout__stamp {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--white-a07);
 }
 
 .modern-flyout ~ :is(.modern-selection, .modern-selection-mini) { display: none; }
@@ -203,12 +218,12 @@
   min-height: 0;
 }
 
-.tool-catalog { gap: var(--space-8); }
-
 .tool-catalog__toolbar {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: var(--space-8);
+  padding: var(--space-12);
+  border-bottom: 1px solid var(--tab-divider);
 }
 
 .tool-catalog__toolbar label,
@@ -220,23 +235,29 @@
   font-size: var(--font-size-sm);
 }
 
-.tool-catalog__toolbar input,
-.tool-catalog__category .dropdown { color: var(--color-text); }
+.tool-catalog__toolbar :is(.search-field, .dropdown-trigger) {
+  background: var(--white-a07);
+  border-color: var(--tab-divider);
+  color: var(--color-text);
+}
 
-.tool-catalog__category .dropdown { min-width: 0; }
+.tool-catalog__category .dropdown {
+  min-width: 0;
+  color: var(--color-text);
+}
 .tool-catalog__category .dropdown-list {
   box-sizing: border-box;
   width: 100%;
   overscroll-behavior: contain;
   touch-action: pan-y;
 }
-.tool-catalog__count { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.tool-catalog__count { margin: 0; padding: var(--space-8) var(--space-12) 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
 
 .tool-catalog__results {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: var(--space-4);
+  padding: var(--space-8) var(--space-12);
   overscroll-behavior: contain;
   touch-action: pan-y;
 }
@@ -256,8 +277,16 @@
   list-style: none;
 }
 
-.tool-catalog__tile { display: flex; align-items: center; gap: var(--space-4); }
-.tool-catalog__tile .flyout-item { display: flex; flex: 1; align-items: center; gap: var(--space-8); min-width: 0; }
+.tool-catalog__tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border: 1px solid var(--tab-divider);
+  border-radius: var(--radius-lg);
+}
+
+.tool-catalog__tile > .icon-button { margin-inline-end: var(--space-4); }
+.tool-catalog__tile .flyout-item { flex: 1; min-width: 0; background: none; }
 .tool-catalog__tile img { flex: none; object-fit: contain; }
 .tool-catalog__label { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: start; }
 
@@ -277,7 +306,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-8);
-  padding-top: var(--space-8);
+  padding: var(--space-8) var(--space-12) var(--space-12);
   border-top: 1px solid var(--tab-divider);
 }
 
@@ -329,5 +358,41 @@
 @media (min-width: 656px) {
   :root[data-interface-mode]:not([data-interface-mode='legacy']):has(.modern-rail) .window-backdrop:not([data-expanded-window='true']) {
     right: calc(var(--modern-rail-width) + 2 * var(--modern-rail-inset));
+  }
+}
+
+@media (min-width: 656px) {
+  :root[data-layout='modern'] .market-window-backdrop {
+    justify-content: flex-end;
+    padding: var(--space-16);
+  }
+
+  :root[data-layout='modern']:has(.modern-rail) .market-window-backdrop {
+    padding-right: var(--space-4);
+  }
+
+  :root[data-layout='modern'] .market-window-backdrop > .market-dialog {
+    width: var(--market-window-width);
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+@media (656px <= width <= 965px) {
+  :root[data-layout='modern'] .market-window-backdrop { padding-top: 7rem; }
+}
+
+@media (max-width: 655px) {
+  :root[data-layout='modern'] :is(.market-window-backdrop, .settings-window-backdrop):not([data-expanded-window='true']) {
+    bottom: calc(var(--modern-command-clearance) + env(safe-area-inset-bottom, 0px));
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding-inline: max(var(--space-8), env(safe-area-inset-left, 0px)) max(var(--space-8), env(safe-area-inset-right, 0px));
+  }
+
+  :root[data-layout='modern'] :is(.market-window-backdrop, .settings-window-backdrop):not([data-expanded-window='true']) > .dialog {
+    width: min(100%, 22.125rem);
+    max-width: 100%;
+    max-height: 100%;
   }
 }

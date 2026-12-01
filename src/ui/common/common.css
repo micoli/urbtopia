@@ -33,16 +33,23 @@
   gap: var(--space-8);
 }
 
-.side-panel-header__tier {
-  opacity: 0.5;
-}
-
-.side-panel-header h2 {
+.side-panel-header__identity {
   display: flex;
   align-items: center;
   gap: var(--space-8);
+  min-width: 0;
+}
+
+.side-panel-header h2 {
   margin: 0;
   font-size: var(--font-size-xl);
+}
+
+.side-panel-header__subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
 }
 
 .side-panel-header__icon-frame {
