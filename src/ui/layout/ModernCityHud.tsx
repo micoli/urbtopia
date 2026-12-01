@@ -10,12 +10,15 @@ import { useCityHudStats, utilityStatus } from '../stats/useCityHudStats';
 export function ModernCityHud() {
   const { citizens, powerDemand, powerCapacity, waterDemand, waterCapacity } = useCityHudStats();
   const temperature = useGame((store) => climateStats(store.state).temperature).toFixed(1) + ' °C';
-  const toggleSearch = useUi((store) => store.toggleBuildingSearch);
+  const openSearch = useUi((store) => store.openBuildingSearch);
   const toggleStats = useUi((store) => store.toggleStats);
   const power = powerDemand + '/' + powerCapacity;
   const water = waterDemand + '/' + waterCapacity;
   return (
-    <header className="modern-city-hud">
+    <header className="modern-city-hud" onClick={(event) => {
+      if (!(event.target instanceof Element) || event.target.closest('.dock-stat, button')) return;
+      openSearch();
+    }}>
       <div className="modern-city-hud__row">
         <GameClock />
         <button type="button" className="modern-city-hud__shortcut" aria-label={t('eco.title')} onClick={toggleStats}>
@@ -24,7 +27,7 @@ export function ModernCityHud() {
       </div>
       <div className="modern-city-hud__row">
         <UrbsStat />
-        <button type="button" className="modern-city-hud__shortcut" aria-label={t('stat.citizens') + ': ' + citizens} onClick={toggleSearch}>
+        <button type="button" className="modern-city-hud__shortcut" aria-label={t('stat.citizens') + ': ' + citizens} title={t('search.title')} onClick={openSearch}>
           <Icon name="citizens" /> {citizens}
         </button>
       </div>

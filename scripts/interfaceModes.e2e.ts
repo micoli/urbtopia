@@ -121,10 +121,50 @@ for (const mobile of [false, true]) {
       await page.evaluate(async () => (await import('../src/store/uiStore.ts')).uiStore.getState().select(50));
       const selection = page.locator('.modern-selection');
       await expect(selection).toContainText('Entrepôt');
+      await expect.poll(() => selection.evaluate((panel) => {
+        const rect = panel.getBoundingClientRect();
+        const hud = document.querySelector('.modern-city-hud')!;
+        const rail = document.querySelector('.modern-rail')!;
+        return {
+          aboveHud: Number(getComputedStyle(panel).zIndex) > Number(getComputedStyle(hud).zIndex),
+          aboveRail: Number(getComputedStyle(panel).zIndex) > Number(getComputedStyle(rail).zIndex),
+          leftMargin: rect.left,
+          rightMargin: window.innerWidth - rect.right,
+        };
+      })).toMatchObject({
+        aboveHud: true,
+        aboveRail: true,
+        ...(mobile ? { leftMargin: 8, rightMargin: 8 } : {}),
+      });
       await selection.getByRole('button', { name: 'Replier le panneau' }).click();
-      await expect(page.locator('.modern-selection-mini')).toContainText('Entrepôt');
-      await page.locator('.modern-selection-mini').getByRole('button').click();
+      const summary = page.locator('.modern-selection-mini');
+      await expect(summary).toContainText('Entrepôt');
+      await expect(summary).toContainText(/Produits : 17\/\d+/);
+      await summary.getByRole('button').click();
       await expect(selection).toContainText('Entrepôt');
+
+      await page.evaluate(async () => {
+        const { gameStore } = await import('../src/store/gameStore.ts');
+        const { uiStore } = await import('../src/store/uiStore.ts');
+        const { prefsStore } = await import('../src/i18n/prefsStore.ts');
+        const { createBuilding, storageCapacity } = await import('../src/core/index.ts');
+        const state = gameStore.getState().state;
+        const bakery = {
+          ...createBuilding(51, 'bakery', 70, 64, 0),
+          queue: [{ item: 'bread' as const, done: true, duration: 1_000, startedAt: null, quantity: 2 }],
+        };
+        const city = { ...state, nextId: 52, buildings: [...state.buildings, bakery] };
+        gameStore.getState().replaceState({ ...city, storage: { ...city.storage, goods: { bread: storageCapacity(city).goods } } });
+        prefsStore.getState().setAutoOpenSelection(false);
+        uiStore.getState().select(bakery.id);
+      });
+      await expect(summary).toContainText('Stock plein · Pain × 2');
+      await page.evaluate(async () => {
+        const { gameStore } = await import('../src/store/gameStore.ts');
+        const state = gameStore.getState().state;
+        gameStore.getState().replaceState({ ...state, storage: { ...state.storage, goods: {} } });
+      });
+      await expect(summary).toContainText('Prêt à récupérer · Pain × 2');
 
       await page.locator('.modern-city-hud').getByRole('button', { name: 'Gestion de la ville' }).click();
       const management = page.getByRole('dialog', { name: 'Gestion de la ville' });
@@ -132,6 +172,46 @@ for (const mobile of [false, true]) {
       await expect(page.locator('[data-expanded-window="true"]')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(management.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
+    });
+
+    test('separates Urbs collection from building search in the modern city HUD', async ({ page }) => {
+      test.setTimeout(60_000);
+      await start(page);
+      const settings = await displaySettings(page);
+      await settings.getByRole('radio', { name: mobile ? 'Centre de contrôle' : 'Belvédère' }).click();
+      await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
+
+      await page.evaluate(async () => {
+        const { gameStore } = await import('../src/store/gameStore.ts');
+        const { createBuilding } = await import('../src/core/index.ts');
+        const state = gameStore.getState().state;
+        const home = { ...createBuilding(51, 'home', 66, 64, 0), taxCitizenMs: 36_000_000 };
+        gameStore.getState().replaceState({ ...state, nextId: 52, buildings: [...state.buildings, home] });
+      });
+
+      const hud = page.locator('.modern-city-hud');
+      const pending = hud.locator('.dock-stat-pending');
+      const search = page.getByRole('region', { name: 'Trouver un bâtiment' });
+      const closeSearch = search.getByRole('button', { name: 'Fermer la recherche de bâtiments' });
+      await expect(pending).not.toHaveText('+0');
+      if (mobile) {
+        await pending.tap();
+        await pending.tap();
+      } else {
+        await pending.dblclick();
+      }
+      await expect(pending).toHaveText('+0');
+      await expect(search).toHaveCount(0);
+
+      await hud.getByLabel(/^Électricité/).dblclick();
+      await expect(search).toBeVisible();
+      await closeSearch.click();
+      await hud.getByRole('button', { name: /^Habitants/ }).click();
+      await expect(search).toBeVisible();
+      await closeSearch.click();
+      await hud.getByRole('button', { name: 'Gestion de la ville' }).click();
+      await expect(page.getByRole('dialog', { name: 'Gestion de la ville' })).toBeVisible();
+      await expect(search).toHaveCount(0);
     });
   });
 }

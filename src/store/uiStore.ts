@@ -59,6 +59,7 @@ export interface UiStore {
   closeServiceCoverage: () => void;
   locator: LocatorPosition | null;
   buildingSearchOpen: boolean;
+  openBuildingSearch: () => void;
   toggleBuildingSearch: () => void;
   closeBuildingSearch: () => void;
   socialOpen: boolean;
@@ -246,9 +247,10 @@ export const uiStore = createStore<UiStore>((set, get) => {
     closeServiceCoverage: () => set({ serviceCoverageOpen: false }),
     locator: null,
     buildingSearchOpen: false,
+    openBuildingSearch: () => set({ buildingSearchOpen: true, flyout: null }),
     toggleBuildingSearch: () => {
-      const opening = !get().buildingSearchOpen;
-      set(opening ? { buildingSearchOpen: true, flyout: null } : { buildingSearchOpen: false });
+      if (get().buildingSearchOpen) return get().closeBuildingSearch();
+      get().openBuildingSearch();
     },
     closeBuildingSearch: () => set({ buildingSearchOpen: false }),
     toggleStats: () => {

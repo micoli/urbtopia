@@ -1,5 +1,3 @@
-import { isProductionType } from '../../core';
-import { PowerShortageNote } from '../buildings/PowerShortageNote';
 import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { prefsStore, type InterfaceMode } from '../../i18n/prefsStore';
@@ -26,7 +24,7 @@ export function ModernSelection({ mode }: { mode: Exclude<InterfaceMode, 'legacy
   if (!key) return null;
   if (!expanded || collapsedKey === key) {
     return <div className="side-panel-mini modern-selection-mini">
-      <SelectionMiniBar summary={building && isProductionType(building.type) ? <PowerShortageNote inline /> : undefined} onExpand={() => { setCollapsedKey(null); expand(); }} />
+      <SelectionMiniBar showSummary onExpand={() => { setCollapsedKey(null); expand(); }} />
     </div>;
   }
   return (

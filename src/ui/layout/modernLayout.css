@@ -4,6 +4,10 @@
   --modern-command-clearance: 4.5rem;
 }
 
+:root[data-interface-mode]:not([data-interface-mode='legacy']) .action-button {
+  box-shadow: inset 0 0 0 1px var(--tab-divider);
+}
+
 .modern-rail {
   position: fixed;
   inset: var(--modern-rail-inset) var(--modern-rail-inset) auto auto;
@@ -78,6 +82,7 @@
   box-shadow: var(--shadow-md);
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
 
 .modern-city-hud__row {
@@ -89,9 +94,22 @@
   padding: var(--space-4) var(--space-8);
 }
 
+:root[data-layout='modern'] .building-search-panel {
+  top: 8.5rem;
+  left: var(--modern-rail-inset);
+  width: min(20rem, calc(100vw - var(--modern-rail-width) - 3 * var(--modern-rail-inset)));
+  max-height: calc(100dvh - 8.5rem - var(--modern-command-clearance));
+}
+
 .modern-city-hud__row + .modern-city-hud__row { border-top: 1px solid var(--tab-divider); }
 .modern-city-hud__row > div { white-space: nowrap; }
-.modern-city-hud .dock-stat { display: flex; padding: 0; background: none; gap: var(--space-2); }
+.modern-city-hud .dock-stat {
+  flex-direction: row;
+  align-items: baseline;
+  padding: 0;
+  background: none;
+  gap: var(--space-2);
+}
 .modern-city-hud .dock-stat-value { font-size: inherit; }
 .modern-city-hud__shortcut {
   display: inline-flex; align-items: center; gap: var(--space-4);
@@ -116,6 +134,8 @@
 }
 
 .modern-selection {
+  z-index: 14;
+  box-sizing: border-box;
   top: var(--modern-rail-inset);
   bottom: auto;
   width: min(var(--interface-detail-width), 55vw);
@@ -134,11 +154,20 @@
   }
   .modern-selection {
     top: auto;
-    width: min(var(--interface-detail-width), calc(100vw - 2 * var(--modern-rail-inset)));
+    left: max(var(--space-8), env(safe-area-inset-left, 0px));
+    right: max(var(--space-8), env(safe-area-inset-right, 0px));
+    width: auto;
     max-height: min(57dvh, 30rem);
   }
 }
-.modern-selection-mini small { display: block; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.modern-selection-mini { max-width: min(24rem, calc(100vw - 2 * var(--modern-rail-inset))); }
+.modern-selection-mini small {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
 .modern-flyout {
   position: fixed;
