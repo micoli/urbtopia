@@ -7,7 +7,7 @@ import { advanceOffice } from './offices';
 import { isShopType, saleIntervalOf, sellsInParallel } from './shops';
 import type { GameEvent } from '../engine/events';
 import { GOODS } from './items';
-import { durationOf, valueOf, type ItemId } from './items';
+import { durationOf, itemValue, type ItemId } from './items';
 import type { Building, GameState, QueueEntry, ShopStack } from '../engine/state';
 import { productionTierOf } from './tiers';
 import { isHomeType } from '../buildings/buildingDefinitions';
@@ -46,7 +46,7 @@ export function runningEntry(building: Building): QueueEntry | undefined {
 export function rushPrice(entry: QueueEntry, now: number): number {
   if (entry.startedAt === null) return 0;
   const remaining = clamp01((entry.startedAt + entry.duration - now) / entry.duration);
-  return Math.max(RUSH.minPrice, Math.ceil(RUSH.priceFactor * valueOf(entry.item) * entry.quantity * remaining));
+  return Math.max(RUSH.minPrice, Math.ceil(RUSH.priceFactor * itemValue(entry.item) * entry.quantity * remaining));
 }
 
 export function rushRunningProduction(building: Building, now: number): Building {

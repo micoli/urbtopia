@@ -1,6 +1,6 @@
 import {
   Anchor, Maximize2, Minimize2, ArrowDown, ArrowLeft, ArrowRight, ArrowLeftRight, ArrowUp, Bell, BookOpen, Briefcase, Bug, Building2, Bus, BusFront, CalendarDays, Car, ChartColumn, Check, ChevronDown, ChevronUp, Circle, ChevronRight, ClipboardList, Clock, Cloud, Clapperboard,
-  Coins, Droplet, Ellipsis, Gamepad2, HardDrive, Info, Factory, Footprints, Globe, Hammer, HeartPulse, Lock, Luggage, Map, Medal, Menu, MessageSquare, Monitor, Move, Moon, Pencil, PanelBottom, Pin, Puzzle, HandHeart, Snowflake, Boxes, RotateCcw, RotateCw, Route, Save,
+  Coins, Droplet, Ellipsis, Gamepad2, HardDrive, Info, Factory, Footprints, Globe, Hammer, HeartPulse, Lock, Luggage, Map as MapIcon, Medal, Menu, MessageSquare, Monitor, Move, Moon, Pencil, PanelBottom, Pin, Puzzle, HandHeart, Snowflake, Boxes, RotateCcw, RotateCw, Route, Save,
   Settings, Shield, SlidersHorizontal, Smartphone, Snail, Sparkles, Square, Store, Sun, Sunrise, Sunset, Thermometer, Trash2, Trees, TrainFront, TramFront, TrendingUp, TriangleAlert, Trophy, PaintRoller, Layers,
   Crosshair, Pause, Play, RefreshCw, SkipBack, SkipForward, Repeat, Music, Star, Ticket, Truck, Undo2, User, UserPlus, Users, UsersRound, Utensils, Wheat, Wrench, X, Zap, type LucideIcon,
 } from 'lucide-react';
@@ -51,7 +51,7 @@ export const ICONS = {
   walk: Footprints,
   nature: Trees,
   services: HeartPulse,
-  map: Map,
+  map: MapIcon,
   transport: ArrowLeftRight,
   production: Factory,
   yield: Wheat,

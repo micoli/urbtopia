@@ -108,7 +108,7 @@ export function durationOf(item: ItemId): number {
   return isMaterial(item) ? MATERIALS[item].durationMs : GOODS[item].durationMs;
 }
 
-export function valueOf(item: ItemId): number {
+export function itemValue(item: ItemId): number {
   return isMaterial(item) ? MATERIALS[item].value : GOODS[item].value;
 }
 

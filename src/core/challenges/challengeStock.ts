@@ -1,4 +1,4 @@
-import { GOODS, MATERIALS, valueOf, type ItemId } from '../economy/items';
+import { GOODS, MATERIALS, itemValue, type ItemId } from '../economy/items';
 import type { ErrorKey } from '../engine/commands';
 import type { GameState } from '../engine/state';
 import { debitStorage, isValidLot } from '../trade/tradeLedger';
@@ -59,7 +59,7 @@ export function clearChallenge(state: GameState): GameState {
 
 // Twice the value of the units of the goal.
 export function challengeReward(goal: readonly TradeLine[]): number {
-  return CHALLENGE_REWARD_MULTIPLIER * goal.reduce((sum, line) => sum + line.quantity * valueOf(line.item as ItemId), 0);
+  return CHALLENGE_REWARD_MULTIPLIER * goal.reduce((sum, line) => sum + line.quantity * itemValue(line.item as ItemId), 0);
 }
 
 export function findChallengeClaim(state: GameState, id: string): ChallengeClaim | undefined {

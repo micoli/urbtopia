@@ -80,7 +80,9 @@
         "noTsIgnore": "error",
         "useGetterReturn": "error",
         "useNamespaceKeyword": "error",
-        "noUselessRegexBackrefs": "error"
+        "noUselessRegexBackrefs": "error",
+        "noDuplicateObjectKeys": "error",
+        "noShadowRestrictedNames": "error"
       },
       "complexity": {
         "noUselessCatch": "error",

@@ -5,7 +5,7 @@ const PERCENT = 100;
 
 const percent = (share: number): string => String(Math.round(share * PERCENT));
 
-function valueOf(effect: OrdinanceEffect): string {
+function effectValueText(effect: OrdinanceEffect): string {
   switch (effect.kind) {
     case 'taxMultiplier': return String(effect.multiplier);
     case 'wasteSorting': return percent(effect.reduction);
@@ -19,5 +19,5 @@ function valueOf(effect: OrdinanceEffect): string {
 
 // What an Ordinance does, in the player's words, from the values of its data.
 export function ordinanceEffectText(effect: OrdinanceEffect): string {
-  return t(`codex.politics.effect.${effect.kind}`).replace('{value}', valueOf(effect));
+  return t(`codex.politics.effect.${effect.kind}`).replace('{value}', effectValueText(effect));
 }
