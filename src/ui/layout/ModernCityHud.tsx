@@ -38,13 +38,13 @@ export function ModernCityHud() {
           <Icon name="stats" />
         </button>
       </div>
-      <div className="modern-city-hud__row">
-        <UrbsStat />
+      <div className="modern-city-hud__row modern-city-hud__row--metrics">
+        <UrbsStat split />
         <button type="button" className="modern-city-hud__shortcut" aria-label={t('stat.citizens') + ': ' + citizens} title={t('search.title')} onClick={openSearch}>
           <Icon name="citizens" /> {citizens}
         </button>
       </div>
-      <div className="modern-city-hud__row">
+      <div className="modern-city-hud__row modern-city-hud__row--metrics">
         <StatChip icon="power" value={power} title={t('stat.power') + ': ' + power} tone={utilityStatus(powerDemand, powerCapacity)} labelled />
         <StatChip icon="water" value={water} title={t('stat.water') + ': ' + water} tone={utilityStatus(waterDemand, waterCapacity)} labelled />
         <StatChip icon="temperature" value={temperature} title={t('eco.temperature') + ': ' + temperature} labelled />

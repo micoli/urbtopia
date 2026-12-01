@@ -38,9 +38,9 @@ async function expectWindowPlacement(dialog: Locator, bounds: { right: number; w
   })).toMatchObject(bounds);
 }
 
-async function scrollPanelToBottom(page: Page, body: Locator, touch: CDPSession | null) {
+async function scrollPanelToBottom(page: Page, body: Locator, touch: CDPSession | null, startX?: number) {
   const bounds = (await body.boundingBox())!;
-  const x = Math.round(bounds.x + bounds.width / 2);
+  const x = Math.round(startX ?? bounds.x + bounds.width / 2);
   const startY = Math.round(bounds.y + bounds.height - 16);
   const distance = Math.round(bounds.height - 32);
   if (!touch) {
@@ -457,7 +457,8 @@ for (const mobile of [false, true]) {
           const headerY = (await close.boundingBox())!.y;
           const tabsY = (await tabList.boundingBox())!.y;
           const contentHeight = (await tabContent.boundingBox())!.height;
-          await scrollPanelToBottom(page, tabContent, touch);
+          const swipeX = mobile ? (await panel.boundingBox())!.x + 5 : undefined;
+          await scrollPanelToBottom(page, tabContent, touch, swipeX);
           await expect(lastAction).toBeInViewport({ ratio: 0.99 });
           await expect.poll(() => tabContent.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
           expect(await body.evaluate(element => element.scrollTop)).toBe(0);
@@ -589,9 +590,25 @@ for (const mobile of [false, true]) {
       });
 
       const hud = page.locator('.modern-city-hud');
+      const hudRows = hud.locator('.modern-city-hud__row');
       const pending = hud.locator('.dock-stat-pending');
       const search = page.getByRole('region', { name: 'Trouver un bâtiment' });
       const closeSearch = search.getByRole('button', { name: 'Fermer la recherche de bâtiments' });
+      await expect(hud).toHaveCSS('top', mobile ? '10px' : '16px');
+      await expect(hud).toHaveCSS('left', mobile ? '10px' : '16px');
+      await expect(hudRows).toHaveCount(3);
+      for (const row of await hudRows.all()) {
+        await expect(row).toHaveCSS('padding', mobile ? '6px 8px' : '8px 10px');
+      }
+      const urbsColumns = hud.locator('.dock-stat__column');
+      await expect(urbsColumns).toHaveCount(2);
+      const balanceColumn = (await urbsColumns.first().boundingBox())!;
+      const pendingColumn = (await urbsColumns.last().boundingBox())!;
+      const citizens = hud.getByRole('button', { name: /^Habitants/ });
+      const citizensColumn = (await citizens.boundingBox())!;
+      expect(balanceColumn.x + balanceColumn.width).toBeLessThan(pendingColumn.x);
+      expect(pendingColumn.x + pendingColumn.width).toBeLessThan(citizensColumn.x);
+      expect(pendingColumn.y + pendingColumn.height / 2).toBeCloseTo(citizensColumn.y + citizensColumn.height / 2, 0);
       await expect(pending).not.toHaveText('+0');
       if (mobile) {
         await pending.tap();
@@ -604,8 +621,12 @@ for (const mobile of [false, true]) {
 
       await hud.getByLabel(/^Électricité/).dblclick();
       await expect(search).toBeVisible();
+      const hudBounds = (await hud.boundingBox())!;
+      const searchBounds = (await search.boundingBox())!;
+      expect(searchBounds.x).toBe(hudBounds.x);
+      expect(searchBounds.y).toBeGreaterThanOrEqual(hudBounds.y + hudBounds.height);
       await closeSearch.click();
-      await hud.getByRole('button', { name: /^Habitants/ }).click();
+      await citizens.click();
       await expect(search).toBeVisible();
       await closeSearch.click();
       await hud.getByRole('button', { name: 'Gestion de la ville' }).click();

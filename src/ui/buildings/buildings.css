@@ -216,8 +216,10 @@
   flex: 1;
   flex-direction: column;
   overflow: clip;
-  padding-bottom: 0;
+  padding: 0;
 }
+
+.building-panel-body--tabbed > :has(> .tabs) { padding-inline: var(--building-panel-padding); }
 
 .building-panel-page {
   flex: 1;
@@ -225,7 +227,7 @@
   overflow-y: auto;
   overscroll-behavior-y: contain;
   touch-action: pan-y;
-  padding-bottom: var(--building-panel-padding);
+  padding: 0 var(--building-panel-padding) var(--building-panel-padding);
 }
 
 :is(.building-panel-body, .building-panel-page):focus-visible {
