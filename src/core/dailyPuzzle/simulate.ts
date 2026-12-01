@@ -114,7 +114,7 @@ export function runBall(board: Board, parts: PlacedPart[]): Trajectory {
 
   const emit = (kind: BallEvent['kind'], cell: Cell) => events.push({ t: stepIndex * step, kind, cell });
 
-  function collide(entry: (typeof surfaces)[number], surface: Surface, h: number): boolean {
+  function collide(_entry: (typeof surfaces)[number], surface: Surface, h: number): boolean {
     const dx = surface.b.x - surface.a.x;
     const dy = surface.b.y - surface.a.y;
     const length = Math.sqrt(dx * dx + dy * dy);

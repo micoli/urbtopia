@@ -117,7 +117,7 @@ describe('Laying a Desert island or a Sea fort', () => {
   });
 
   describe('Growing a Desert island', () => {
-    const grow = (state: GameState, id: number): Command => ({ type: 'UpgradeBuilding', buildingId: id });
+    const grow = (_state: GameState, id: number): Command => ({ type: 'UpgradeBuilding', buildingId: id });
     const tilesOf = (state: GameState, id: number) => footprintOf('desertIsland', 0, state.buildings.find((building) => building.id === id)!.tier);
 
     it('goes from 2x2 to 2x3 then 3x3 for 400 then 900 Urbs', () => {
