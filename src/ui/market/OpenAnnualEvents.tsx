@@ -5,6 +5,8 @@ import { prefsStore } from '../../i18n/prefsStore';
 import { t } from '../../i18n/t';
 import type { MessageKey } from '../../i18n/messages';
 import { openAnnualEventBuildMenu } from '../build/openAnnualEventBuildMenu';
+import { ActivityCard } from '../common/ActivityCard';
+import { Icon } from '../common/Icon';
 import { ActionButton } from '../common/ActionButton';
 import { useReadOnly, useUi } from '../common/hooks';
 import { useForcedAnnualEventDay } from '../common/useForcedAnnualEventDay';
@@ -19,15 +21,15 @@ export function OpenAnnualEvents() {
   const withItems = annualEventsWithItems();
   const events = openAnnualEvents(now).filter(({ id }) => withItems.has(id));
   if (events.length === 0) return null;
-  return (
-    <ul className="challenge-list">
-      {events.map(({ id, window }) => (
-        <li key={id} className="challenge-card">
-          <p>{t('annualEvent.notice').replace('{event}', t('annualEvent.' + id as MessageKey))
-            .replace('{date}', formatDay(window.endDay, language))}</p>
-          <div><ActionButton disabled={!surface || readOnly} onClick={openAnnualEventBuildMenu}>{t('annualEvent.notice.see')}</ActionButton></div>
-        </li>
-      ))}
-    </ul>
-  );
+  return events.map(({ id, window }) => (
+    <ActivityCard key={id} icon={id === 'winter' || id === 'winterHolidays' ? 'snowflake' : 'calendar'}
+      title={t(`annualEvent.${id}` as MessageKey)} caption={t('activity.seasonal')}
+      meta={t('activity.until').replace('{date}', formatDay(window.endDay, language))}>
+      <div className="activity-card__footer">
+        <ActionButton disabled={!surface || readOnly} onClick={openAnnualEventBuildMenu}>
+          {t('activity.constructions')} <Icon name="arrowRight" />
+        </ActionButton>
+      </div>
+    </ActivityCard>
+  ));
 }

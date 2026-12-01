@@ -1,40 +1,19 @@
-import { useSyncExternalStore } from 'react';
 import { climateStats } from '../../core';
 import { t } from '../../i18n/t';
-import { cityNameFromSeed, readRegistry, REGISTRY_KEY, subscribeCityRegistry } from '../../persistence/cities';
-import { openCityId, rawSaveStore } from '../../persistence/instance';
-import { useGame, useShowcase, useUi } from '../common/hooks';
+import { useGame, useUi } from '../common/hooks';
 import { Icon } from '../common/Icon';
 import { StatChip } from '../common/StatChip';
 import { UrbsStat } from '../common/UrbsStat';
 import { GameClock } from '../stats/GameClock';
 import { useCityHudStats, utilityStatus } from '../stats/useCityHudStats';
 import {formatCompactAmount} from "../common/formatCompactAmount.ts";
+import { useDisplayCityName } from './useDisplayCityName';
 
 const CITY_NAME_LIMIT = 20;
 const characterSegmenter = new Intl.Segmenter();
 
-function readOpenCityName() {
-  return readRegistry(rawSaveStore)?.cities.find((city) => city.id === openCityId())?.name ?? null;
-}
-
-function subscribeOpenCityName(onChange: () => void) {
-  const unsubscribe = subscribeCityRegistry(rawSaveStore, onChange);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === REGISTRY_KEY || event.key === null) onChange();
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    unsubscribe();
-    window.removeEventListener('storage', onStorage);
-  };
-}
-
 export function ModernCityHud() {
-  const openCityName = useSyncExternalStore(subscribeOpenCityName, readOpenCityName, readOpenCityName);
-  const visitedCityName = useShowcase(({ visit }) => visit.kind === 'visiting' ? visit.cityName : null);
-  const seed = useGame((store) => store.state.seed);
-  const cityName = visitedCityName ?? openCityName ?? cityNameFromSeed(seed);
+  const cityName = useDisplayCityName();
   const characters = Array.from(characterSegmenter.segment(cityName), ({ segment }) => segment);
   const displayName = characters.length > CITY_NAME_LIMIT ? characters.slice(0, CITY_NAME_LIMIT).join('') + '…' : cityName;
   const { citizens, powerDemand, powerCapacity, waterDemand, waterCapacity } = useCityHudStats();

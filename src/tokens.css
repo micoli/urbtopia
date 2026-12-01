@@ -161,6 +161,10 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
+  --action-button-primary-weight: var(--font-weight-bold);
+  --modern-window-title-size: 23px;
+  --modern-section-title-size: 15px;
+  --modern-mobile-rail-label-size: 9px;
 
   /* Radii */
   --radius-xs: 2px;
@@ -220,12 +224,38 @@
   --interface-panel-radius: var(--radius-lg);
   --interface-detail-width: 24rem;
   --market-window-width: 27.25rem;
+  --modern-paper: #222b24;
+  --modern-ink: #fff8e9;
+  --modern-muted: #d0d5c6;
+  --modern-soft: #313e33;
+  --modern-line: #47564a;
 }
 
 :root[data-interface-mode='control-center'] {
   --interface-panel-radius: var(--radius-md);
   --interface-detail-width: 26rem;
   --market-window-width: 34.25rem;
+  --modern-paper: #172b26;
+  --modern-ink: #f0f5e9;
+  --modern-muted: #b6cbbf;
+  --modern-soft: #243b33;
+  --modern-line: #3c5148;
+}
+
+:root[data-interface-mode='belvedere'][data-interface-theme='light'] {
+  --modern-paper: #fffaf0;
+  --modern-ink: #27352c;
+  --modern-muted: #536157;
+  --modern-soft: #f1ede1;
+  --modern-line: #dedbd0;
+}
+
+:root[data-interface-mode='control-center'][data-interface-theme='light'] {
+  --modern-paper: #f0f5f2;
+  --modern-ink: #213b35;
+  --modern-muted: #4b625b;
+  --modern-soft: #e1ebe4;
+  --modern-line: #cbd9d1;
 }
 
 :root[data-interface-mode]:not([data-interface-mode='legacy']) {

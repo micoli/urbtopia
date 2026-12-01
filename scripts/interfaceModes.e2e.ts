@@ -61,15 +61,28 @@ for (const mobile of [false, true]) {
       await settings.getByRole('radio', { name: 'Belvédère' }).click();
       await expect(root).toHaveAttribute('data-interface-mode', 'belvedere');
       await expect(root).toHaveAttribute('data-interface-theme', 'light');
+      await expect(settings).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      const settingsTitle = settings.getByRole('heading', { name: 'Réglages' });
+      await expect(settingsTitle).toHaveCSS('font-size', mobile ? '20px' : '23px');
+      await expect(settingsTitle).toHaveCSS('font-weight', '720');
+      await expect(settingsTitle).toHaveCSS('color', 'rgb(39, 53, 44)');
+      const displayTab = settings.getByRole('tab', { name: 'Affichage' });
+      await expect(displayTab).toHaveCSS('font-size', '13px');
+      await expect(displayTab).toHaveCSS('color', 'rgb(17, 17, 17)');
       await settings.getByRole('radio', { name: 'Sombre' }).click();
       await expect(root).toHaveAttribute('data-interface-theme', 'dark');
+      await expect(settings).toHaveCSS('background-color', 'rgb(34, 43, 36)');
+      await expect(settingsTitle).toHaveCSS('color', 'rgb(255, 248, 233)');
       await settings.getByRole('radio', { name: 'Centre de contrôle' }).click();
       await expect(root).toHaveAttribute('data-interface-mode', 'control-center');
       await expect(root).toHaveAttribute('data-interface-theme', 'dark');
+      await expect(settings).toHaveCSS('background-color', 'rgb(23, 43, 38)');
+      await expect(settingsTitle).toHaveCSS('color', 'rgb(240, 245, 233)');
       if (mobile) await expectWindowPlacement(settings, { right: 8, bottom: 72, width: 304 });
       const expand = settings.getByRole('button', { name: 'Agrandir la fenêtre' });
       await expand.click();
       await expect(page.locator('[data-expanded-window="true"]')).toBeVisible();
+      await expect(settings.locator('header').first()).toHaveCSS('background-color', 'rgb(23, 43, 38)');
       await page.keyboard.press('Escape');
       await expect(expand).toBeFocused();
       if (mobile) await expectWindowPlacement(settings, { right: 8, bottom: 72, width: 304 });
@@ -78,6 +91,14 @@ for (const mobile of [false, true]) {
       await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
       await expect(page.locator('.modern-city-hud__row')).toHaveCount(3);
       await expect(page.locator('.scene-canvas')).toHaveAttribute('data-test-kept', 'yes');
+      await page.getByRole('navigation', { name: 'Navigation' }).getByRole('button', { name: 'Construire', exact: true }).click();
+      const catalog = page.getByRole('complementary', { name: 'Construire' });
+      await expect(catalog).toHaveCSS('background-color', 'rgb(240, 245, 242)');
+      await expect(catalog.getByRole('heading', { name: 'Construire' })).toHaveCSS('color', 'rgb(33, 59, 53)');
+      const field = catalog.locator('.search-field');
+      await expect(field).toHaveCSS('background-color', 'rgb(225, 235, 228)');
+      await expect(field).toHaveCSS('font-size', mobile ? '16px' : '14px');
+      await catalog.getByRole('button', { name: 'Fermer', exact: true }).click();
 
       if (!mobile) {
         const rail = page.getByRole('navigation', { name: 'Navigation' });
@@ -85,6 +106,7 @@ for (const mobile of [false, true]) {
           await rail.getByRole('button', { name: title, exact: true }).click();
           const dialog = page.getByRole('dialog', { name: title, exact: true });
           await expectWindowPlacement(dialog, { top: 16, right: 112, width: 548 });
+          await expect(dialog).toHaveCSS('background-color', title === 'Marché' ? 'rgb(255, 255, 255)' : 'rgb(240, 245, 242)');
           await dialog.getByRole('button', { name: 'Fermer' }).click();
         }
       }
@@ -132,27 +154,121 @@ for (const mobile of [false, true]) {
 
       await rail.getByRole('button', { name: 'Marché', exact: true }).click();
       const market = page.getByRole('dialog', { name: 'Marché', exact: true });
+      const cityName = await page.locator('.modern-city-hud__name').getAttribute('title');
+      const marketHeader = market.locator('.side-panel-header');
+      const marketSubtitle = marketHeader.getByText('Stocks de ' + cityName, { exact: true });
+      await expect(marketSubtitle).toBeVisible();
+      await expect(marketSubtitle).toHaveCSS('color', mobile ? 'rgb(182, 203, 191)' : 'rgb(208, 213, 198)');
+      await expect(marketHeader.locator('img')).toHaveAttribute('src', /\/market\.png$/);
+      await expect(marketHeader).toHaveCSS('border-bottom-width', '1px');
       const placement = mobile ? { right: 8, bottom: 72, width: 304 } : { top: 16, right: 112, width: 436 };
       await expectWindowPlacement(market, placement);
       const stocks = market.getByRole('tab', { name: 'Stocks', selected: true });
       await expect(stocks).toBeVisible();
-      await market.getByRole('button', { name: 'Vendre', exact: true }).click();
-      await market.getByRole('spinbutton', { name: 'Quantité à vendre' }).fill('3');
-      await expect(market.getByText('Total estimé', { exact: false })).toBeVisible();
-      await market.getByRole('button', { name: 'Confirmer la vente', exact: true }).click();
-      await expect(market.getByText(/× 17/)).toBeVisible();
+      const tools = market.locator('.market-inventory-row').filter({ hasText: 'Outils' });
+      await expect(tools.getByText('20 en stock')).toBeVisible();
+      await expect(tools.locator('.market-inventory-price')).toBeVisible();
+      const sell = tools.getByRole('button', { name: 'Vendre', exact: true });
+      await expect(sell).toHaveCSS('font-size', '13px');
+      await expect(sell).toHaveCSS('font-weight', '650');
+      await sell.click();
+      const sale = market.getByRole('form', { name: 'Vendre · Outils' });
+      const quantity = sale.getByRole('spinbutton', { name: 'Quantité à vendre' });
+      await expect(quantity).toHaveValue('10');
+      await quantity.fill('3');
+      await expect(sale.getByText('Total estimé', { exact: true })).toBeVisible();
+      await sale.getByRole('button', { name: 'Confirmer la vente', exact: true }).click();
+      await expect(tools.getByText('17 en stock')).toBeVisible();
+      await expect(market.getByRole('status')).toContainText('Vente confirmée · 3 × Outils');
+      const wood = market.locator('.market-inventory-row').filter({ hasText: 'Bois' });
+      const chooseDonation = () => wood.getByRole('button', { name: 'Donner', exact: true }).click();
+      const form = market.getByRole('form', { name: 'Donner · Bois' });
+      if (!mobile) {
+        await market.getByRole('tab', { name: 'Solidarité' }).click();
+        await chooseDonation();
+        await expect(wood.getByRole('form', { name: 'Donner · Bois' })).toBeVisible();
+        await market.getByRole('button', { name: 'Fermer', exact: true }).click();
+        const appearance = await displaySettings(page);
+        await appearance.getByRole('radio', { name: 'Centre de contrôle' }).click();
+        await appearance.getByRole('button', { name: 'Fermer', exact: true }).click();
+        await rail.getByRole('button', { name: 'Marché', exact: true }).click();
+      }
+
       await market.getByRole('tab', { name: 'Solidarité' }).click();
-      await market.locator('.market-row').filter({ hasText: 'Bois' }).getByRole('button', { name: 'Donner', exact: true }).click();
-      await expect(market.getByText(/Les matériaux comptent pour 25 %/)).toBeVisible();
-      await market.getByRole('button', { name: 'Tous', exact: true }).click();
-      await market.getByRole('button', { name: 'Donner 12 × Bois' }).click();
-      await expect(market.getByText('Bois × 12')).toHaveCount(0);
+      const solidarity = market.getByRole('article', { name: 'Solidarité' });
+      await expect(solidarity.getByRole('progressbar', { name: 'Solidarité' })).toBeVisible();
+      await expect(solidarity.getByText('Ville solidaire')).toBeVisible();
+      await chooseDonation();
+      await expect(form).toBeVisible();
+      if (mobile) {
+        await expect(wood).toHaveCount(0);
+        await expect(solidarity).toHaveCount(0);
+        await form.getByRole('button', { name: 'Annuler', exact: true }).click();
+        await expect(wood).toBeVisible();
+        await expect(solidarity).toBeVisible();
+        await chooseDonation();
+      } else {
+        await expect(wood).toBeVisible();
+        await expect.poll(() => form.evaluate(element => {
+          const list = element.parentElement?.querySelector('.market-list');
+          return list !== null && list !== undefined && list.getBoundingClientRect().right <= element.getBoundingClientRect().left;
+        })).toBe(true);
+      }
+
+      const donation = form.getByRole('spinbutton', { name: 'Quantité à donner' });
+      await expect(donation).toHaveValue('1');
+      await expect(form.getByText(/Les matériaux comptent pour 25 %/)).toBeVisible();
+      await form.getByRole('button', { name: 'Tous', exact: true }).click();
+      await expect(donation).toHaveValue('12');
+      await form.getByRole('button', { name: 'Donner 12 × Bois' }).click();
+      await expect(wood).toHaveCount(0);
+      await expect(market.getByRole('status')).toContainText('Don enregistré · 12 × Bois');
       await market.getByRole('button', { name: 'Fermer', exact: true }).click();
 
+      await page.evaluate(async () => {
+        const { challengeStore } = await import('../src/store/challengeStore.ts');
+        const { gameStore } = await import('../src/store/gameStore.ts');
+        const { dayNumberOf, forceAnnualEventDay } = await import('../src/core/index.ts');
+        const now = Date.now();
+        const active = {
+          id: 'active-delivery', kind: 'daily' as const, difficulty: 'easy' as const, minCitizens: 0,
+          goal: [{ item: 'tools', quantity: 6 }], rewardKind: 'urbs' as const, medalCode: null,
+          nameKeys: { hook: 0, item: 'tools' }, nameFr: 'Livraison d’outils', nameEn: 'Tool delivery',
+          startsAt: now - 60_000, endsAt: now + 86_400_000,
+        };
+        const available = { ...active, id: 'wood-fair', nameFr: 'Foire du bois', kind: 'event' as const,
+          difficulty: null, goal: [{ item: 'wood', quantity: 5 }] };
+        gameStore.getState().send({ type: 'ChallengeStart', id: active.id, goal: active.goal, deadline: now + 3_600_000 });
+        gameStore.getState().send({ type: 'ChallengeSetAside', item: 'tools', quantity: 2 });
+        challengeStore.setState({ enabled: true, status: 'ready', seen: [] });
+        challengeStore.getState().setSnapshot({
+          serverNow: now, challenges: [active, available], accepted: { challengeId: active.id, acceptedAt: now, deadline: now + 3_600_000 },
+          abandoned: [], medals: [],
+        });
+        forceAnnualEventDay(dayNumberOf({ year: 2026, month: 12, day: 25 }));
+      });
       await rail.getByRole('button', { name: 'Événements', exact: true }).click();
       const events = page.getByRole('dialog', { name: 'Événements', exact: true });
-      await expectWindowPlacement(events, placement);
-      await expect(events.getByRole('button', { name: 'Facile', exact: true })).toBeVisible();
+      const eventsHeader = events.locator('.side-panel-header');
+      await expect(eventsHeader.getByText('Activités de ' + cityName, { exact: true })).toBeVisible();
+      await expect(eventsHeader.locator('.modern-header-stamp svg')).toBeVisible();
+      await expectWindowPlacement(events, mobile ? placement : { ...placement, width: 548 });
+      const active = events.getByRole('article', { name: 'Livraison d’outils' });
+      await expect(events.getByRole('article').first()).toHaveAccessibleName('Livraison d’outils');
+      await expect(active.getByRole('progressbar', { name: 'Progression du défi' })).toHaveAttribute('value', '2');
+      await active.getByRole('button', { name: 'Reprendre' }).click();
+      await expect(events.getByText('Impossible d’avancer le temps pendant un défi.')).toBeVisible();
+      await events.getByRole('button', { name: 'Retour aux événements' }).click();
+      await expect(active.getByRole('button', { name: 'Reprendre' })).toBeFocused();
+      const fair = events.getByRole('article', { name: 'Foire du bois' });
+      await expect(fair.getByText('Nouveau défi')).toBeVisible();
+      await fair.getByRole('button', { name: 'Voir', exact: true }).click();
+      await expect(events.getByRole('button', { name: 'Indisponible' })).toBeDisabled();
+      await events.getByRole('button', { name: 'Retour aux événements' }).click();
+      await expect(fair.getByRole('button', { name: 'Voir', exact: true })).toBeFocused();
+      await expect(fair.getByText('Nouveau défi')).toHaveCount(0);
+      await expect(events.getByRole('article', { name: 'Puzzle du jour' }).getByRole('button', { name: 'Facile', exact: true })).toBeVisible();
+      await expect(events.getByRole('button', { name: 'Voir les constructions' }).first()).toBeVisible();
       await events.getByRole('button', { name: 'Fermer', exact: true }).click();
 
       await page.evaluate(async () => (await import('../src/store/uiStore.ts')).uiStore.getState().select(50));
@@ -176,7 +292,7 @@ for (const mobile of [false, true]) {
       await selection.getByRole('button', { name: 'Replier le panneau' }).click();
       const summary = page.locator('.modern-selection-mini');
       await expect(summary).toContainText('Entrepôt');
-      await expect(summary).toContainText(/Produits : 17\/\d+/);
+      await expect(summary).toContainText(/Produits : 15\/\d+/);
       await summary.getByRole('button').click();
       await expect(selection).toContainText('Entrepôt');
 
@@ -267,7 +383,9 @@ for (const mobile of [false, true]) {
       await build.getByRole('button', { name: 'Logement', exact: true }).click();
       await expect(build.getByRole('status')).toHaveText(/^[1-9]\d* résultats?$/);
       expect(await mapState()).toEqual({ tool: null, analyticsLayer: null });
-      await build.getByRole('button', { name: 'Placer sur la carte' }).click();
+      const place = build.getByRole('button', { name: 'Placer sur la carte' });
+      await expect(place).toHaveCSS('font-weight', '650');
+      await place.click();
       await expect(build).toHaveCount(0);
       expect(await mapState()).toEqual({ tool: 'building', analyticsLayer: null });
 
@@ -329,7 +447,9 @@ for (const mobile of [false, true]) {
       await expect(search).toBeVisible();
       await closeSearch.click();
       await hud.getByRole('button', { name: 'Gestion de la ville' }).click();
-      await expect(page.getByRole('dialog', { name: 'Gestion de la ville' })).toBeVisible();
+      const management = page.getByRole('dialog', { name: 'Gestion de la ville' });
+      await expect(management).toBeVisible();
+      await expect(management.locator('.eco-header')).toHaveCSS('background-color', mobile ? 'rgb(23, 43, 38)' : 'rgb(34, 43, 36)');
       await expect(search).toHaveCount(0);
     });
   });

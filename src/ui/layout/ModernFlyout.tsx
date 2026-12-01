@@ -32,7 +32,7 @@ export function ModernFlyout({ actions }: { actions: readonly NavAction[] }) {
       close();
     }}>
       <PanelHeader
-        icon={<span className="modern-flyout__stamp" aria-hidden="true"><NavIcon action={action} /></span>}
+        icon={<span className="modern-header-stamp" aria-hidden="true"><NavIcon action={action} /></span>}
         title={action.label}
         subtitle={t(subtitles[flyout])}
         onClose={close}
