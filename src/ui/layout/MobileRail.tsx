@@ -4,7 +4,6 @@ import { useStore } from 'zustand';
 import { MAX_INTERFACE_PINS, INTERFACE_DESTINATIONS } from '../../i18n/interfacePins';
 import { prefsStore } from '../../i18n/prefsStore';
 import { t } from '../../i18n/t';
-import { ActionButton } from '../common/ActionButton';
 import { CloseButton } from '../common/CloseButton';
 import { Icon } from '../common/Icon';
 import { IconButton } from '../common/IconButton';
@@ -23,6 +22,7 @@ export function MobileRail({ actions }: { actions: NavAction[] }) {
   const direct = pins.flatMap((id) => actions.find((action) => action.id === id) ?? []);
   const overflow = actions.filter((action) => !direct.includes(action));
   const notifications = overflow.reduce((count, action) => count + (action.badge ?? 0), 0);
+  const editLabel = t(editing ? 'interface.pins.done' : 'interface.pins.edit');
 
   const close = () => {
     setOpen(false);
@@ -59,9 +59,9 @@ export function MobileRail({ actions }: { actions: NavAction[] }) {
           <RadixDialog.Content className="dialog modern-more" aria-describedby={undefined}>
             <header className="side-panel-header">
               <RadixDialog.Title asChild><h2>{t('interface.more')}</h2></RadixDialog.Title>
-              <ActionButton aria-pressed={editing} onClick={() => setEditing(!editing)}>
-                {t(editing ? 'interface.pins.done' : 'interface.pins.edit')}
-              </ActionButton>
+              <IconButton label={editLabel} title={editLabel} onClick={() => setEditing(!editing)}>
+                <Icon name={editing ? 'check' : 'edit'} />
+              </IconButton>
               <CloseButton onClick={close} />
             </header>
             <p className="modern-pin-count" aria-live="polite">{t('interface.pins.count').replace('{count}', String(pins.length))}</p>

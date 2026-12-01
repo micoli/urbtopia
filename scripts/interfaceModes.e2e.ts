@@ -664,7 +664,9 @@ test('replaces the rail with radial navigation and warns before adding a fifth m
   const rail = page.getByRole('navigation', { name: 'Navigation' });
   await rail.getByRole('button', { name: 'Plus' }).click();
   const more = page.getByRole('dialog', { name: 'Plus' });
-  await more.getByRole('button', { name: 'Personnaliser' }).click();
+  const customize = more.getByRole('button', { name: 'Personnaliser' });
+  await expect(customize.locator('svg.lucide-pencil')).toBeVisible();
+  await customize.click();
   await more.getByRole('button', { name: 'Épingler Codex' }).click();
   const limit = page.getByRole('alertdialog', { name: 'Quatre accès directs maximum' });
   await expect(limit).toBeVisible();
@@ -672,6 +674,10 @@ test('replaces the rail with radial navigation and warns before adding a fifth m
   await expect(more.getByText('4 sur 4 épinglés')).toBeVisible();
   await more.getByRole('button', { name: 'Désépingler Construire' }).click();
   await more.getByRole('button', { name: 'Épingler Codex' }).click();
+  const done = more.getByRole('button', { name: 'Terminer' });
+  await expect(done.locator('svg.lucide-check')).toBeVisible();
+  await done.click();
+  await expect(customize).toBeVisible();
   await more.getByRole('button', { name: 'Fermer', exact: true }).click();
   await expect(rail.getByRole('button', { name: 'Codex' })).toBeVisible();
   await expect(rail.getByRole('button', { name: 'Construire', exact: true })).toHaveCount(0);
