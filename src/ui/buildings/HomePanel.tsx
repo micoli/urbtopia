@@ -42,10 +42,10 @@ export function HomePanel({ building }: HomePanelProps) {
   const sanction = difficultyOf(state) === 'cozy' ? null : homeSanction(state, building, needsContext(state));
   const sanctioned = sanction?.factor ? sanction : null;
   return <DrawerPanel>
-      <DrawerPanel.LabelValue label={t('home.citizens')} value={<>{citizensOf(homeLevelOf(building))} · {t('home.working')} {Math.round(working)}</>}/>
+      <DrawerPanel.LabelValue icon="citizens" label={t('home.citizens')} value={<>{citizensOf(homeLevelOf(building))} · {t('home.working')} {Math.round(working)}</>}/>
 
       <DrawerPanel.LabelValue label={t('home.demand')} value={<><Icon name="power" /> {homePower(building, energySavingOf(state)).toFixed(1)} · <Icon name="water" /> {spec?.water ?? 0}</>}/>
-      <DrawerPanel.LabelValue label={t('home.tax')} value={<>{due}</>}/>
+      <DrawerPanel.LabelValue icon="money" label={t('home.tax')} value={<>{due}</>}/>
       {sanctioned && <DrawerPanel.LabelValue tone="warn" label={t('home.sanction')} value={<>{t(`needs.factor.${sanctioned.factor}` as MessageKey)} · −{Math.round(100 * (1 - sanctioned.multiplier))}% {t('home.sanction.tax')}</>}/>}
       <DrawerPanel.LabelValue label={t('eco.saved')} value={<>
           {((spec?.power ?? 0) - homePower(building, energySavingOf(state))).toFixed(1)}
@@ -55,9 +55,9 @@ export function HomePanel({ building }: HomePanelProps) {
 
       <HomeComfort building={building} />
       <FurnishButton building={building} />
-      <DrawerPanel.LabelValue label={t('home.knowledge')} value={Math.round(homeKnowledge(state, building, coverage))}/>
+      <DrawerPanel.LabelValue icon="book" label={t('home.knowledge')} value={Math.round(homeKnowledge(state, building, coverage))}/>
 
-      <DrawerPanel.LabelValue label={t('home.services')} value={<>{covered.length ? covered.map(type => coveredLabel(type)).join(', ') : t('home.servicesNone')}</>}/>
+      <DrawerPanel.LabelValue icon="services" label={t('home.services')} value={<>{covered.length ? covered.map(type => coveredLabel(type)).join(', ') : t('home.servicesNone')}</>}/>
 
       {leisure && <DrawerPanel.LabelValue label={t('home.leisure')} value={<>{leisure.length ? leisure.join(', ') : t('home.leisureNone')}</>}/>}
       {missing.length > 0 && <DrawerPanel.LabelValue tone="warn" label={t('home.servicesMissing')} value={<>{missing.map(key => `${serviceName(key)} (${t(`home.reason.${uncoveredReason(state, building, key)}`)})`).join(', ')}{benefits.servicePenalty > 0 && ` · ${t('eco.servicePenalty')}: −${benefits.servicePenalty.toFixed(0)}`}</>}/>}

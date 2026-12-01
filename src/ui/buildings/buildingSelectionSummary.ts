@@ -9,21 +9,26 @@ import type { Language } from '../../i18n/prefsStore';
 import { t } from '../../i18n/t';
 import { collectBadgeLabel } from '../collect/CollectBadge';
 
-function productionSummary(state: GameState, building: Building): string {
+export function productionCollectionStatus(state: GameState, building: Building) {
   const ready = building.queue.filter(entry => entry.done);
-  const output = ready[0];
-  if (output) {
-    const capacity = storageCapacity(state);
-    const used = storageUsed(state.storage);
-    const fits = ready.some(entry => {
-      const compartment = compartmentOf(entry.item);
-      return used[compartment] + entry.quantity <= capacity[compartment];
-    });
-    const status = !hasStorage(state) ? t('interface.selection.noStorage')
-      : fits ? t('interface.selection.ready') : t('interface.selection.stockFull');
-    const quantity = ready.reduce((total, entry) => entry.item === output.item ? total + entry.quantity : total, 0);
-    return status + ' · ' + itemName(output.item) + ' × ' + quantity;
-  }
+  const first = ready[0];
+  if (!first) return null;
+
+  const capacity = storageCapacity(state);
+  const used = storageUsed(state.storage);
+  const collectable = ready.find(entry => {
+    const compartment = compartmentOf(entry.item);
+    return used[compartment] + entry.quantity <= capacity[compartment];
+  });
+  const status = !hasStorage(state) ? 'noStorage' : collectable ? 'ready' : 'stockFull';
+  const item = (status === 'ready' && collectable ? collectable : first).item;
+  const quantity = ready.reduce((total, entry) => entry.item === item ? total + entry.quantity : total, 0);
+  return { status, item, quantity } as const;
+}
+
+function productionSummary(state: GameState, building: Building): string {
+  const collection = productionCollectionStatus(state, building);
+  if (collection) return t(`interface.selection.${collection.status}`) + ' · ' + itemName(collection.item) + ' × ' + collection.quantity;
 
   const running = building.queue.find(entry => entry.startedAt !== null);
   const next = running ?? building.queue[0];

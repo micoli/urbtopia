@@ -8,6 +8,7 @@ import { CropRow } from './CropRow';
 import { ActionButton } from '../common/ActionButton';
 import { ButtonRow } from '../common/ButtonRow';
 import { BlockedReason } from '../common/BlockedReason';
+import { DrawerPanel } from '../common/DrawerPanel';
 import { InteriorButton } from '../factory/InteriorButton';
 
 interface FarmPanelProps {
@@ -27,12 +28,8 @@ export function FarmPanel({ building }: FarmPanelProps) {
   return (
     <section className="farm">
       <InteriorButton building={building} />
-      <p>
-          {t('farm.seeds')}: {seedsUsed}/{seedsCapacity}
-      </p>
-      <p>
-          {t('farm.fields')}: {fieldCount}/{cap}
-      </p>
+      <DrawerPanel.LabelValue icon="yield" label={t('farm.seeds')} value={`${seedsUsed}/${seedsCapacity}`} />
+      <DrawerPanel.LabelValue icon="nature" label={t('farm.fields')} value={`${fieldCount}/${cap}`} />
       <hr/>
       <div className="crops">
         {CROP_IDS.map((crop, index) => (

@@ -229,6 +229,9 @@
   --modern-muted: #d0d5c6;
   --modern-soft: #313e33;
   --modern-line: #47564a;
+  --modern-dark-accent: #a9e3b2;
+  --modern-warning-ink: #ffdc91;
+  --modern-warning-paper: #473824;
 }
 
 :root[data-interface-mode='control-center'] {
@@ -240,6 +243,9 @@
   --modern-muted: #b6cbbf;
   --modern-soft: #243b33;
   --modern-line: #3c5148;
+  --modern-dark-accent: #b8eb94;
+  --modern-warning-ink: #ffe0a3;
+  --modern-warning-paper: #4b3b2b;
 }
 
 :root[data-interface-mode='belvedere'][data-interface-theme='light'] {
@@ -248,6 +254,8 @@
   --modern-muted: #536157;
   --modern-soft: #f1ede1;
   --modern-line: #dedbd0;
+  --modern-warning-ink: #78501e;
+  --modern-warning-paper: #f7e7cc;
 }
 
 :root[data-interface-mode='control-center'][data-interface-theme='light'] {
@@ -256,6 +264,8 @@
   --modern-muted: #4b625b;
   --modern-soft: #e1ebe4;
   --modern-line: #cbd9d1;
+  --modern-warning-ink: #73501f;
+  --modern-warning-paper: #f3e5cd;
 }
 
 :root[data-interface-mode]:not([data-interface-mode='legacy']) {

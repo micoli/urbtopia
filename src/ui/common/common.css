@@ -211,6 +211,9 @@
   opacity: 0.8;
 }
 
+.drawer-metric { margin-block: 1em; }
+.drawer-metric__icon { display: none; }
+
 .slots {
   list-style: none;
   margin: 0;

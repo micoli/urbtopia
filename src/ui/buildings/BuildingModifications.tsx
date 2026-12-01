@@ -1,12 +1,13 @@
 import {
+    buildingSaleRefund,
     canHaveSolarPanels,
     isRepaintableType,
+    maxTierOf,
     natureModelOf,
     type Building,
-    placementCost,
-    GAME_CONFIG
 } from '../../core';
 import { t } from '../../i18n/t';
+import { DrawerPanel } from '../common/DrawerPanel';
 import { UpgradeSection } from '../common/UpgradeSection';
 import { DecorationRotation } from './DecorationRotation';
 import { FrontRotation } from './FrontRotation';
@@ -18,18 +19,22 @@ import {Icon} from "../common/Icon.tsx";
 import {UrbsAmount} from "../common/UrbsAmount.tsx";
 import {useUi} from "../common/hooks.ts";
 
-export function BuildingModifications({ building }: { building: Building }) {
+export function BuildingModifications({ building, modern = false }: { building: Building; modern?: boolean }) {
   const sellSelected = useUi((store) => store.sellSelected);
-  const refund = Math.floor(placementCost(building.type) * GAME_CONFIG.sellRefundRatio);
+  const refund = buildingSaleRefund(building);
   return (
-    <PanelSection id="modifications" title={t('panel.section.modifications')}>
+    <PanelSection id="modifications" title={t('panel.section.modifications')} presentation={modern ? 'plain' : 'accordion'}>
+      {modern && <DrawerPanel>
+        <DrawerPanel.LabelValue icon="layers" label={t('home.tier')} value={`${building.tier} / ${maxTierOf(building.type)}`} />
+        <DrawerPanel.LabelValue icon="money" label={t('panel.refund')} value={<UrbsAmount value={refund} />} />
+      </DrawerPanel>}
       {natureModelOf(building.type)?.[2] === 'decoration' ? <DecorationRotation building={building} /> : null}
       <FrontRotation building={building} />
-      {isRepaintableType(building.type) ? <RepaintRow building={building} /> : null}
+      {isRepaintableType(building.type) ? <RepaintRow building={building} showCurrent={modern} /> : null}
       {canHaveSolarPanels(building.type) ? <SolarPanelsRow building={building} /> : null}
       <UpgradeSection building={building} />
       <ActionButton className="mt-4" onClick={sellSelected}>
-        <Icon name="trash" /> {t('panel.sell')} +<UrbsAmount value={refund} />
+        <Icon name="trash" /> {t('panel.sell')}{!modern && <> +<UrbsAmount value={refund} /></>}
       </ActionButton>
     </PanelSection>
   );

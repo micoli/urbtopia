@@ -7,6 +7,7 @@ import {
     isStadiumType,
     sportRulesOf,
     isFacilityType,
+    isProductionType,
     isTransitStopType,
     isUtilityType,
     kindOf,
@@ -19,6 +20,7 @@ import { ArenaPanel } from './ArenaPanel';
 import { AttractionPanel } from './AttractionPanel';
 import { BuildingAccess } from './BuildingAccess';
 import { BuildingJobs } from './BuildingJobs';
+import { BuildingProductionOverview } from './BuildingProductionOverview';
 import { SportCourtVisitors } from './SportCourtVisitors';
 import { CoalPlantPanel } from './CoalPlantPanel';
 import { EcologicalBuildingPanel } from './EcologicalBuildingPanel';
@@ -35,16 +37,18 @@ import { UtilityPanel } from './UtilityPanel';
 import { TradePortPanel } from './TradePortPanel';
 import {isSportType} from "../../core/leisure/sportVenues.ts";
 
-export function BuildingUsage({ building }: { building: Building }) {
+export function BuildingUsage({ building, modern = false }: { building: Building; modern?: boolean }) {
   const clubs = useFeatureFlag('clubs');
   const kind = kindOf(building.type);
   const KindPanel = kind ? PANEL_BY_KIND[kind] : undefined;
   const isEcologicalBuilding = greenProfileOf(building.type) || ['solar', 'battery', 'backup'].includes(building.type) || isTransitStopType(building.type) || building.solar;
+  const indicators = <><BuildingAccess building={building} /><BuildingJobs building={building} /></>;
   return (
-    <PanelSection id="usage" title={t('panel.section.usage')}>
+    <PanelSection id="usage" title={t('panel.section.usage')} presentation={modern ? 'plain' : 'accordion'}>
+      {modern && isProductionType(building.type) && <BuildingProductionOverview building={building} />}
+      {modern && indicators}
       {KindPanel ? <KindPanel building={building} /> : null}
-      <BuildingAccess building={building} />
-      <BuildingJobs building={building} />
+      {!modern && indicators}
       {isTransitStopType(building.type) ? <StopNameField building={building} /> : null}
       {isTransitStopType(building.type) ? <StopLineButtons building={building} /> : null}
       {isEcologicalBuilding ? <EcologicalBuildingPanel building={building} /> : null}

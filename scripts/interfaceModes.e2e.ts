@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type CDPSession, type Locator, type Page } from '@playwright/test';
 
 async function seedCity(page: Page) {
   await page.evaluate(async () => {
@@ -38,6 +38,29 @@ async function expectWindowPlacement(dialog: Locator, bounds: { right: number; w
   })).toMatchObject(bounds);
 }
 
+async function scrollPanelToBottom(page: Page, body: Locator, touch: CDPSession | null) {
+  const bounds = (await body.boundingBox())!;
+  const x = Math.round(bounds.x + bounds.width / 2);
+  const startY = Math.round(bounds.y + bounds.height - 16);
+  const distance = Math.round(bounds.height - 32);
+  if (!touch) {
+    await page.mouse.move(x, startY);
+    await page.mouse.wheel(0, 2500);
+    return;
+  }
+  for (let swipe = 0; swipe < 6; swipe++) {
+    const remaining = await body.evaluate(element => element.scrollHeight - element.clientHeight - element.scrollTop);
+    if (remaining <= 1) return;
+    await touch.send('Input.synthesizeScrollGesture', {
+      x,
+      y: startY,
+      yDistance: -distance,
+      gestureSourceType: 'touch',
+      preventFling: true,
+    });
+  }
+}
+
 for (const mobile of [false, true]) {
   test.describe(mobile ? 'interface modes on a phone' : 'interface modes on a desktop', () => {
     test.use({ viewport: mobile ? { width: 320, height: 800 } : { width: 1280, height: 900 }, hasTouch: mobile, isMobile: mobile });
@@ -71,11 +94,20 @@ for (const mobile of [false, true]) {
       await expect(displayTab).toHaveCSS('color', 'rgb(17, 17, 17)');
       await settings.getByRole('radio', { name: 'Sombre' }).click();
       await expect(root).toHaveAttribute('data-interface-theme', 'dark');
+      const rail = page.locator('.modern-rail');
+      const hud = page.locator('.modern-city-hud');
+      const buildButton = rail.getByRole('button', { name: 'Construire', exact: true });
+      await expect(rail).toHaveCSS('background-color', 'rgb(34, 43, 36)');
+      await expect(hud).toHaveCSS('background-color', 'rgb(34, 43, 36)');
+      await expect(buildButton).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
       await expect(settings).toHaveCSS('background-color', 'rgb(34, 43, 36)');
       await expect(settingsTitle).toHaveCSS('color', 'rgb(255, 248, 233)');
       await settings.getByRole('radio', { name: 'Centre de contrôle' }).click();
       await expect(root).toHaveAttribute('data-interface-mode', 'control-center');
       await expect(root).toHaveAttribute('data-interface-theme', 'dark');
+      await expect(rail).toHaveCSS('background-color', 'rgb(23, 43, 38)');
+      await expect(hud).toHaveCSS('background-color', 'rgb(23, 43, 38)');
+      await expect(buildButton).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
       await expect(settings).toHaveCSS('background-color', 'rgb(23, 43, 38)');
       await expect(settingsTitle).toHaveCSS('color', 'rgb(240, 245, 233)');
       if (mobile) await expectWindowPlacement(settings, { right: 8, bottom: 72, width: 304 });
@@ -89,6 +121,8 @@ for (const mobile of [false, true]) {
       await expect(settings.getByRole('tab', { name: 'Affichage', selected: true })).toBeVisible();
       await settings.getByRole('radio', { name: 'Clair' }).click();
       await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
+      await expect(rail).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(hud).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       await expect(page.locator('.modern-city-hud__row')).toHaveCount(3);
       await expect(page.locator('.scene-canvas')).toHaveAttribute('data-test-kept', 'yes');
       await page.getByRole('navigation', { name: 'Navigation' }).getByRole('button', { name: 'Construire', exact: true }).click();
@@ -101,7 +135,6 @@ for (const mobile of [false, true]) {
       await catalog.getByRole('button', { name: 'Fermer', exact: true }).click();
 
       if (!mobile) {
-        const rail = page.getByRole('navigation', { name: 'Navigation' });
         for (const title of ['Marché', 'Événements']) {
           await rail.getByRole('button', { name: title, exact: true }).click();
           const dialog = page.getByRole('dialog', { name: title, exact: true });
@@ -325,6 +358,131 @@ for (const mobile of [false, true]) {
       await expect(page.locator('[data-expanded-window="true"]')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(management.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
+    });
+
+    test('shows live building details and navigates modifications in both modern modes', async ({ page }) => {
+      test.setTimeout(60_000);
+      await start(page);
+      const panel = page.locator('.modern-selection');
+      const select = (id: number) => page.evaluate(async (buildingId) => {
+        const { uiStore } = await import('../src/store/uiStore.ts');
+        uiStore.getState().select(buildingId);
+      }, id);
+
+      for (const mode of ['belvedere', 'control-center'] as const) {
+        await page.evaluate(async (interfaceMode) => {
+          const { gameStore } = await import('../src/store/gameStore.ts');
+          const { prefsStore } = await import('../src/i18n/prefsStore.ts');
+          const { createBuilding, storageCapacity } = await import('../src/core/index.ts');
+          const { uiStore } = await import('../src/store/uiStore.ts');
+          const state = gameStore.getState().state;
+          const bakery = {
+            ...createBuilding(51, 'bakery', 70, 64, 0), name: 'Les Pains du Canal',
+            queue: [{ item: 'bread' as const, done: true, duration: 1_000, startedAt: null, quantity: 2 }],
+          };
+          const home = createBuilding(52, 'home', 74, 64, 0);
+          const site = { ...createBuilding(53, 'marketHall', 80, 64, 0), construction: { phase: 0, delivered: {} } };
+          const city = { ...state, nextId: 54, buildings: [...state.buildings.filter(building => building.id === 50), bakery, home, site] };
+          gameStore.getState().replaceState({ ...city, storage: { ...state.storage, goods: { bread: storageCapacity(city).goods } } });
+          prefsStore.getState().setInterfaceMode(interfaceMode);
+          prefsStore.getState().setInterfaceTheme(interfaceMode === 'belvedere' ? 'light' : 'dark');
+          uiStore.getState().select(bakery.id);
+        }, mode);
+
+        await expect(panel.getByText('Les Pains du Canal', { exact: true })).toBeVisible();
+        await expect(panel.getByRole('heading', { name: 'Stock plein' })).toBeVisible();
+        await expect(panel.getByText('Pain en stock', { exact: true })).toBeVisible();
+        const stockLink = panel.getByRole('button', { name: 'Voir le stock' });
+        await stockLink.click();
+        const market = page.getByRole('dialog', { name: 'Marché', exact: true });
+        await expect(market.getByRole('tab', { name: 'Stocks', selected: true })).toBeVisible();
+        await market.getByRole('button', { name: 'Fermer' }).click();
+
+        if (mode === 'belvedere') {
+          await expect(panel.getByRole('tablist')).toHaveCount(0);
+          await panel.getByRole('button', { name: 'Modifications', exact: true }).click();
+          await expect(panel.getByRole('region', { name: 'Modifications' })).toBeFocused();
+        } else {
+          await panel.getByRole('tab', { name: 'Modifications' }).click();
+          await expect(panel.getByRole('tabpanel', { name: 'Modifications' })).toBeVisible();
+        }
+        await expect(panel.getByText('Remboursement', { exact: true })).toBeVisible();
+        await expect(panel.getByRole('button', { name: 'Vendre', exact: true })).toBeVisible();
+        await expect(panel.getByRole('heading', { name: 'Stock plein' })).toHaveCount(0);
+
+        if (mode === 'belvedere') await panel.getByRole('button', { name: 'Retour à l’aperçu' }).click();
+        else await panel.getByRole('tab', { name: 'Aperçu' }).click();
+        await expect(panel.getByRole('heading', { name: 'Stock plein' })).toBeVisible();
+
+        await select(52);
+        await expect(panel.getByText('Habitants', { exact: true })).toBeVisible();
+        await expect(panel.getByRole('heading', { name: 'Stock plein' })).toHaveCount(0);
+        await select(53);
+        await expect(panel.getByRole('heading', { name: 'Phase 1/3' })).toBeVisible();
+        await expect(panel.getByRole('button', { name: 'Abandonner le chantier' })).toBeVisible();
+        await expect(panel.getByRole('tablist')).toHaveCount(0);
+      }
+    });
+
+    test('scrolls long building panels and the casino game on short screens', async ({ page }) => {
+      test.setTimeout(60_000);
+      await page.setViewportSize({ width: mobile ? 320 : 1280, height: mobile ? 600 : 500 });
+      await start(page);
+      await page.evaluate(async () => {
+        const { createBuilding } = await import('../src/core/index.ts');
+        const { gameStore } = await import('../src/store/gameStore.ts');
+        const state = gameStore.getState().state;
+        gameStore.getState().replaceState({
+          ...state,
+          buildings: [
+            ...state.buildings,
+            createBuilding(51, 'hotel', 70, 64, 0),
+            createBuilding(52, 'workshop', 80, 64, 0),
+            createBuilding(53, 'casino', 74, 64, 0),
+          ],
+          nextId: 54,
+        });
+      });
+
+      const touch = mobile ? await page.context().newCDPSession(page) : null;
+      const panel = page.locator('.modern-selection');
+      const body = panel.locator('.building-panel-body');
+      const close = panel.getByRole('button', { name: 'Fermer', exact: true });
+
+      for (const mode of ['belvedere', 'control-center'] as const) {
+        for (const buildingId of [51, 52, 53]) {
+          await page.evaluate(async ({ mode, buildingId }) => {
+            const { prefsStore } = await import('../src/i18n/prefsStore.ts');
+            const { uiStore } = await import('../src/store/uiStore.ts');
+            prefsStore.getState().setInterfaceMode(mode);
+            uiStore.getState().select(buildingId);
+          }, { mode, buildingId });
+          const lastAction = body.locator('.building-panel-section').getByRole('button').last();
+          await expect(lastAction).not.toBeInViewport();
+          const headerY = (await close.boundingBox())!.y;
+          await scrollPanelToBottom(page, body, touch);
+          await expect(lastAction).toBeInViewport({ ratio: 0.99 });
+          await expect.poll(() => body.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+          await expect.poll(async () => (await close.boundingBox())!.y).toBeCloseTo(headerY, 1);
+        }
+      }
+
+      await page.evaluate(async () => {
+        const { gameStore } = await import('../src/store/gameStore.ts');
+        const { uiStore } = await import('../src/store/uiStore.ts');
+        const state = gameStore.getState().state;
+        gameStore.getState().replaceState({ ...state, adaptationUntil: state.lastSeen + 60_000 });
+        uiStore.getState().select(53);
+      });
+      await panel.getByRole('button', { name: 'Machine à sous' }).click();
+      await page.setViewportSize({ width: mobile ? 320 : 1280, height: 265 });
+      const dialog = page.getByRole('dialog', { name: 'Machine à sous' });
+      const game = dialog.locator('.casino-dialog');
+      const spin = dialog.getByRole('button', { name: 'Lancer', exact: true });
+      await expect(spin).not.toBeInViewport({ ratio: 0.99 });
+      await scrollPanelToBottom(page, game, touch);
+      await expect(spin).toBeInViewport({ ratio: 0.99 });
+      await spin.click({ trial: true });
     });
 
     test('filters the three map catalogs and activates items only on confirmation', async ({ page }) => {

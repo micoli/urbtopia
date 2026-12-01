@@ -178,6 +178,33 @@
   border: 0; background: none; color: inherit; cursor: pointer; padding: var(--space-4);
 }
 
+:root[data-interface-theme='dark'] :is(.modern-rail, .modern-city-hud) {
+  background: var(--modern-paper);
+  color: var(--modern-ink);
+  box-shadow: inset 0 0 0 1px var(--modern-line), var(--shadow-md);
+}
+
+:root[data-interface-theme='dark'] .modern-city-hud__row + .modern-city-hud__row {
+  border-color: var(--modern-line);
+}
+
+:root[data-interface-theme='dark'] .modern-rail .dock-button {
+  background: transparent;
+  color: inherit;
+}
+
+:root[data-interface-theme='dark'] .modern-rail .dock-button[aria-pressed='true'] {
+  background: var(--modern-soft);
+  box-shadow: inset 0 0 0 1px var(--modern-dark-accent);
+}
+
+@media (hover: hover) {
+  :root[data-interface-theme='dark'] .modern-rail .dock-button:not(:disabled):hover {
+    background: var(--modern-soft);
+    filter: none;
+  }
+}
+
 :root[data-interface-mode]:not([data-interface-mode='legacy']) .camera-buttons {
   inset: auto var(--modern-rail-inset) var(--modern-rail-inset) auto;
   background: none;

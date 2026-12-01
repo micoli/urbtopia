@@ -20,17 +20,35 @@ export function SelectionContentPanel({ layout = 'legacy', headerActions }: { la
   const select = useUi((store) => store.select);
   const debug = useStore(prefsStore, (store) => store.debug);
   const access = useSelectedAccess();
-  if (!building && access) return <AccessPanel headerActions={headerActions} />;
+  const modern = layout !== 'legacy';
+  if (!building && access) return <AccessPanel headerActions={headerActions} modern={modern} />;
   if (!building) return null;
+
+  const title = t(`building.${building.type}`);
+  const header = <PanelHeader icon={<BuildingIcon building={building} />} title={title} subtitle={modern && building.name !== title ? building.name : undefined}
+    onClose={() => select(null)} debugNode={building} actions={headerActions} />;
+  const debugInfo = debug ? <p className="debug-position"><code>#{building.id} ({building.x},{building.y})</code></p> : null;
+
+  if (modern) return (
+    <>
+      {header}
+      <div key={building.id} className="building-panel-body" role="region" aria-label={title} tabIndex={0}>
+        {building.construction ? (
+          <>
+            <ConstructionSitePanel key={building.id} building={building} modern />
+            <BuildingHelp building={building} modern />
+          </>
+        ) : <BuildingSelectionSections key={building.id} building={building} debugInfo={debugInfo} />}
+      </div>
+    </>
+  );
 
   return (
     <>
-      <PanelHeader icon={<BuildingIcon building={building} />} title={t(`building.${building.type}`)} onClose={() => select(null)} debugNode={building} actions={headerActions} />
-      {debug ? <><p className="debug-position"><code>#{building.id} ({building.x},{building.y})</code></p></> : null}
+      {header}
       {building.construction
         ? <ConstructionSitePanel key={building.id} building={building} />
-        : layout === 'legacy' ? <><BuildingUsage building={building} /><BuildingModifications building={building} /></>
-          : <BuildingSelectionSections key={building.id} building={building} tabbed={layout === 'control-center'} />}
+        : <><BuildingUsage building={building} /><BuildingModifications building={building} /></>}
       <BuildingHelp building={building} />
     </>
   );
