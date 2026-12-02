@@ -94,13 +94,42 @@ export function energyStats(state: GameState, now = state.lastSeen): EnergyStats
 
 function computeEnergyStats(state: GameState, now: number) {
   const transitDemand = transitServices(state, now).reduce((n, line) => n + line.powerDemand, 0);
-  let transitSupplied: number;
   const buildings = [...state.buildings].sort((a, b) => a.id - b.id);
-  const homes = buildings.filter(b => isHomeType(b.type)), casinos = buildings.filter(b => b.type === 'casino'), arcades = buildings.filter(b => isVenueType(b.type)), economic = buildings.filter(b => b.type !== 'casino' && !isVenueType(b.type) && economicPower(b) > 0);
   const factors = factorsAt(state, now);
   const saving = energySavingOf(state);
-  const need = new Map(buildings.map(b => [b.id, isHomeType(b.type) ? homePower(b, saving) : economicPower(b, saving)]));
-  const supplied = new Map(buildings.map(b => [b.id, 0]));
+  const homes: Building[] = [];
+  const casinos: Building[] = [];
+  const arcades: Building[] = [];
+  const economic: Building[] = [];
+  let homeDemand = 0;
+  let casinoDemand = 0;
+  let arcadeDemand = 0;
+  let economicDemand = 0;
+  const need = new Map<number, number>();
+  const supplied = new Map<number, number>();
+  for (const building of buildings) {
+    supplied.set(building.id, 0);
+    if (isHomeType(building.type)) {
+      const demand = homePower(building, saving);
+      need.set(building.id, demand);
+      homes.push(building);
+      homeDemand += demand;
+      continue;
+    }
+    const baseDemand = economicPower(building);
+    const demand = baseDemand * (1 - saving);
+    need.set(building.id, demand);
+    if (building.type === 'casino') {
+      casinos.push(building);
+      casinoDemand += demand;
+    } else if (isVenueType(building.type)) {
+      arcades.push(building);
+      arcadeDemand += demand;
+    } else if (baseDemand > 0) {
+      economic.push(building);
+      economicDemand += demand;
+    }
+  }
   const generation = buildings.filter(b => generatedSourceOf(b) !== null);
   const output = (b: Building) => generatorOutput(state, b, factors);
   const outputOf = (source: EnergySourceId) => generation.filter(b => generatedSourceOf(b) === source).reduce((n, b) => n + output(b), 0);
@@ -124,6 +153,7 @@ function computeEnergyStats(state: GameState, now: number) {
     surplus.set(source.id, available);
   }
   const distribute = (targets: Building[], capacity: number) => {
+    if (capacity === 0) return 0;
     const demand = targets.reduce((sum, b) => sum + (need.get(b.id) ?? 0), 0);
     const used = Math.min(demand, capacity);
     if (demand > 0) for (const b of targets) allocate(b, used * (need.get(b.id) ?? 0) / demand);
@@ -131,7 +161,7 @@ function computeEnergyStats(state: GameState, now: number) {
   };
   let grid = [...surplus.values()].reduce((n, x) => n + x, 0);
   grid -= distribute(homes, grid); grid -= distribute(economic, grid);
-  transitSupplied = Math.min(grid, transitDemand); grid -= transitSupplied;
+  let transitSupplied = Math.min(grid, transitDemand); grid -= transitSupplied;
   grid -= distribute(arcades, grid); grid -= distribute(casinos, grid);
   const beforeGrid = [...surplus.values()].reduce((n, x) => n + x, 0);
   for (const source of generation) surplus.set(source.id, beforeGrid > 0 ? (surplus.get(source.id) ?? 0) * grid / beforeGrid : 0);
@@ -172,8 +202,7 @@ function computeEnergyStats(state: GameState, now: number) {
   const transitBackup = Math.min(backup - backed, transitDemand - transitSupplied);
   transitSupplied += transitBackup; backed += transitBackup;
   backed += distribute(arcades, backup - backed); backed += distribute(casinos, backup - backed);
-  const demand = homes.reduce((n, b) => n + homePower(b, saving), 0) + economic.reduce((n, b) => n + economicPower(b, saving), 0) + arcades.reduce((n, b) => n + economicPower(b, saving), 0) + casinos.reduce((n, b) => n + economicPower(b, saving), 0) + transitDemand;
-  const economicDemand = economic.reduce((n, b) => n + economicPower(b, saving), 0);
+  const demand = homeDemand + economicDemand + arcadeDemand + casinoDemand + transitDemand;
   const economicSupplied = economic.reduce((n, b) => n + (supplied.get(b.id) ?? 0), 0);
   const wind = outputOf('wind'), hydro = outputOf('hydro'), geothermal = outputOf('geothermal'), solar = outputOf('solar');
   return {
