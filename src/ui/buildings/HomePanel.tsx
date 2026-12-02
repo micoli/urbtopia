@@ -12,12 +12,14 @@ import { DrawerPanel } from '../common/DrawerPanel';
 import { FurnishButton } from '../home/FurnishButton';
 import { HomeComfort } from '../home/HomeComfort';
 import { Icon } from '../common/Icon';
+import { SolarProductionRow } from './SolarProductionRow';
 
 interface HomePanelProps {
   building: Building;
+  modern?: boolean;
 }
 
-export function HomePanel({ building }: HomePanelProps) {
+export function HomePanel({ building, modern = false }: HomePanelProps) {
   const state = useGame(s => s.state);
   const coverage = serviceCoverage(state);
   const viaTransit = transitReachLinks(state).get(building.id);
@@ -45,6 +47,7 @@ export function HomePanel({ building }: HomePanelProps) {
       <DrawerPanel.LabelValue icon="citizens" label={t('home.citizens')} value={<>{citizensOf(homeLevelOf(building))} · {t('home.working')} {Math.round(working)}</>}/>
 
       <DrawerPanel.LabelValue label={t('home.demand')} value={<><Icon name="power" /> {homePower(building, energySavingOf(state)).toFixed(1)} · <Icon name="water" /> {spec?.water ?? 0}</>}/>
+      {modern && building.solar && <SolarProductionRow building={building} />}
       <DrawerPanel.LabelValue icon="money" label={t('home.tax')} value={<>{due}</>}/>
       {sanctioned && <DrawerPanel.LabelValue tone="warn" label={t('home.sanction')} value={<>{t(`needs.factor.${sanctioned.factor}` as MessageKey)} · −{Math.round(100 * (1 - sanctioned.multiplier))}% {t('home.sanction.tax')}</>}/>}
       <DrawerPanel.LabelValue label={t('eco.saved')} value={<>

@@ -165,6 +165,10 @@ for (const mobile of [false, true]) {
       const floatingMove = room.locator('.venue-fixture-toolbar').getByRole('button', { name: 'Déplacer' });
       await expect(floatingMove).toBeVisible();
       await floatingMove.click({ trial: true });
+      await detail.getByRole('tab', { name: 'Aide et analyse' }).click();
+      const fixtureHelp = detail.getByRole('tabpanel', { name: 'Aide et analyse' });
+      await expect(fixtureHelp.getByRole('button', { name: 'À propos de Lit simple' })).toBeVisible();
+      await expect(fixtureHelp.getByRole('button', { name: 'Déplacer' })).toHaveCount(0);
       if (mobile) {
         await expect(catalogue).toBeHidden();
         await detail.getByRole('button', { name: 'Revenir au panneau précédent' }).click();
@@ -560,7 +564,7 @@ for (const mobile of [false, true]) {
       await expect(management.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
     });
 
-    test('shows live building details and navigates modifications in both modern modes', async ({ page }) => {
+    test('shows live building details, modifications and help in both modern modes', async ({ page }) => {
       test.setTimeout(60_000);
       await start(page);
       const panel = page.locator('.modern-selection');
@@ -580,7 +584,7 @@ for (const mobile of [false, true]) {
             ...createBuilding(51, 'bakery', 70, 64, 0), name: 'Les Pains du Canal',
             queue: [{ item: 'bread' as const, done: true, duration: 1_000, startedAt: null, quantity: 2 }],
           };
-          const home = createBuilding(52, 'home', 74, 64, 0);
+          const home = { ...createBuilding(52, 'home', 74, 64, 0), solar: true };
           const site = { ...createBuilding(53, 'marketHall', 80, 64, 0), construction: { phase: 0, delivered: {} } };
           const city = { ...state, nextId: 54, buildings: [...state.buildings.filter(building => building.id === 50), bakery, home, site] };
           gameStore.getState().replaceState({ ...city, storage: { ...state.storage, goods: { bread: storageCapacity(city).goods } } });
@@ -604,16 +608,30 @@ for (const mobile of [false, true]) {
         await expect(panel.getByRole('button', { name: 'Vendre', exact: true })).toBeVisible();
         await expect(panel.getByRole('heading', { name: 'Stock plein' })).toHaveCount(0);
 
+        await panel.getByRole('tab', { name: 'Aide et analyse' }).click();
+        const help = panel.getByRole('tabpanel', { name: 'Aide et analyse' });
+        const bakeryCodex = panel.getByRole('button', { name: 'À propos de Boulangerie-pâtisserie', exact: true });
+        await expect(help).toBeVisible();
+        await expect(bakeryCodex).toBeVisible();
+
         await panel.getByRole('tab', { name: 'Aperçu' }).click();
         await expect(panel.getByRole('heading', { name: 'Stock plein' })).toBeVisible();
+        await expect(bakeryCodex).toHaveCount(0);
 
         await select(52);
         await expect(panel.getByText('Habitants', { exact: true })).toBeVisible();
+        const solar = panel.getByText('Solaire', { exact: true });
+        await expect(solar).toHaveCount(1);
+        const metrics = (await panel.locator('.drawer-metric__label').allTextContents()).map(label => label.trim());
+        expect(metrics[metrics.indexOf('Solaire') - 1]).toBe('Demande');
         await expect(panel.getByRole('heading', { name: 'Stock plein' })).toHaveCount(0);
         await select(53);
         await expect(panel.getByRole('heading', { name: 'Phase 1/3' })).toBeVisible();
         await expect(panel.getByRole('button', { name: 'Abandonner le chantier' })).toBeVisible();
-        await expect(panel.getByRole('tablist')).toHaveCount(0);
+        await expect(panel.getByRole('tab', { name: 'Modifications' })).toHaveCount(0);
+        await panel.getByRole('tab', { name: 'Aide et analyse' }).click();
+        await expect(help.getByRole('button', { name: /^À propos de / })).toBeVisible();
+        await expect(help.getByRole('button', { name: 'Abandonner le chantier' })).toHaveCount(0);
       }
     });
 
@@ -652,14 +670,13 @@ for (const mobile of [false, true]) {
             prefsStore.getState().setInterfaceMode(mode);
             uiStore.getState().select(buildingId);
           }, { mode, buildingId });
-          const lastAction = tabContent.locator('.building-panel-section').getByRole('button').last();
-          await expect(lastAction).not.toBeInViewport();
+          await expect.poll(() => tabContent.evaluate(element => element.scrollHeight - element.clientHeight)).toBeGreaterThan(0);
           const headerY = (await close.boundingBox())!.y;
           const tabsY = (await tabList.boundingBox())!.y;
           const contentHeight = (await tabContent.boundingBox())!.height;
           const swipeX = mobile ? (await panel.boundingBox())!.x + 5 : undefined;
           await scrollPanelToBottom(page, tabContent, touch, swipeX);
-          await expect(lastAction).toBeInViewport({ ratio: 0.99 });
+          await expect.poll(() => tabContent.evaluate(element => element.scrollHeight - element.clientHeight - element.scrollTop)).toBeLessThanOrEqual(1);
           await expect.poll(() => tabContent.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
           expect(await body.evaluate(element => element.scrollTop)).toBe(0);
           await expect.poll(async () => (await close.boundingBox())!.y).toBeCloseTo(headerY, 1);

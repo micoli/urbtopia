@@ -5,10 +5,11 @@ import { venueStore } from '../../store/venueStore';
 import { PanelHeader } from '../common/PanelHeader';
 import { fixturePageIdOf } from '../../codex/fixturePages';
 import { CodexLinkButton } from '../buildings/CodexLinkButton';
+import { PanelSection } from '../buildings/PanelSection';
+import { SelectionPanelTabs } from '../buildings/SelectionPanelTabs';
 import { useGame, useUi } from '../common/hooks';
 import { VenueFixtureActions } from './VenueFixtureActions';
 import { VenueFixtureThumbnail } from './VenueFixtureThumbnail';
-import {PanelSection} from "../buildings/PanelSection.tsx";
 
 interface VenueFixturePanelProps {
   venueId: number;
@@ -38,16 +39,7 @@ export function VenueFixturePanel({ venueId, modern = false, returnToPanel = fal
   });
   const name = fixture ? t(`venue.fixture.${fixture.type}`) : t('venue.fixture.panel');
   const footprint = fixture ? fixtureFootprint(fixture.type, fixture.rotation) : null;
-  const body = (
-    <>
-      <VenueFixtureActions venueId={venueId} modern={modern} />
-      {fixture && (
-        <PanelSection id={modern ? 'help' : 'usage'} title={t('panel.section.help')} presentation={modern ? 'heading' : 'accordion'}>
-          <CodexLinkButton title={name} onOpen={() => openCodex(undefined, 'fixtures', fixturePageIdOf(fixture.type))} />
-        </PanelSection>
-      )}
-    </>
-  );
+  const help = fixture && <CodexLinkButton title={name} onOpen={() => openCodex(undefined, 'fixtures', fixturePageIdOf(fixture.type))} />;
   return (
     <>
       <PanelHeader
@@ -58,7 +50,19 @@ export function VenueFixturePanel({ venueId, modern = false, returnToPanel = fal
         onClose={() => { stopMove(); selectPlaced(null); }}
         debugNode={fixture}
       />
-      {modern ? <div className="modern-venue-panel__body">{body}</div> : body}
+      {modern ? (
+        <SelectionPanelTabs label={t('venue.fixture.panel')} initial="overview" tabs={[
+          { id: 'overview', icon: 'info', label: t('interface.selection.overview') },
+          { id: 'help', icon: 'book', label: t('panel.section.help') },
+        ]}>
+          {(section) => section === 'help' ? help : <VenueFixtureActions venueId={venueId} modern />}
+        </SelectionPanelTabs>
+      ) : (
+        <>
+          <VenueFixtureActions venueId={venueId} />
+          {help && <PanelSection id="usage" title={t('panel.section.help')}>{help}</PanelSection>}
+        </>
+      )}
     </>
   );
 }

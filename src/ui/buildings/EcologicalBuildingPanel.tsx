@@ -3,21 +3,19 @@ import {
     greenProfileOf,
     energyStats,
     greenSpaceCoverage,
-    homePower,
-    energySavingOf,
-    solarPanelsCapacity,
     transportStats,
     isTransitStopType,
     type Building, isHomeType } from '../../core';
 import {lineStatusKey} from '../stats/management/transit/lineStatusKey';
 import {t} from '../../i18n/t';
 import {useGame} from '../common/hooks';
-import {factorsAt, productionFactors} from '../../core/environment/energy';
+import {factorsAt} from '../../core/environment/energy';
 import { DrawerPanel } from '../common/DrawerPanel';
 import { Icon } from '../common/Icon';
 import { ReachToggle } from '../common/ReachToggle';
+import { SolarProductionRow } from './SolarProductionRow';
 
-export function EcologicalBuildingPanel({building}: { building: Building; }) {
+export function EcologicalBuildingPanel({ building, showInstalledSolar = true }: { building: Building; showInstalledSolar?: boolean }) {
     const state = useGame(s => s.state);
     const energy = energyStats(state);
     const transport = transportStats(state);
@@ -74,17 +72,6 @@ export function EcologicalBuildingPanel({building}: { building: Building; }) {
             }
         </DrawerPanel.LabelValue>}
 
-        {building.solar && <DrawerPanel.LabelValue
-            label={t('eco.solar')}
-            value={<>{(solarPanelsCapacity(building) * productionFactors(state.lastSeen + (state.timeOffset ?? 0)).solar).toFixed(1)} /
-                h</>}
-        >
-            {isHomeType(building.type) && <p>{t('eco.demand')}: {homePower(building, energySavingOf(state)).toFixed(1)}</p>}
-            {energy.transfers
-                .filter(x => x.from === building.id || x.to === building.id)
-                .map(x => <p key={`${x.from}-${x.to}`}>#{x.from} → #{x.to}: {x.amount.toFixed(2)}</p>)
-            }
-        </DrawerPanel.LabelValue>
-        }
+        {showInstalledSolar && building.solar && <SolarProductionRow building={building} showHomeDemand={isHomeType(building.type)} />}
     </DrawerPanel>;
 }

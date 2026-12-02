@@ -41,17 +41,21 @@ export function BuildingUsage({ building, modern = false }: { building: Building
   const clubs = useFeatureFlag('clubs');
   const kind = kindOf(building.type);
   const KindPanel = kind ? PANEL_BY_KIND[kind] : undefined;
-  const isEcologicalBuilding = greenProfileOf(building.type) || ['solar', 'battery', 'backup'].includes(building.type) || isTransitStopType(building.type) || building.solar;
+  const solarInHomePanel = modern && kind === 'home';
+  const isEcologicalBuilding = greenProfileOf(building.type) || ['solar', 'battery', 'backup'].includes(building.type) || isTransitStopType(building.type) || (building.solar && !solarInHomePanel);
+  const ecology = isEcologicalBuilding ? <EcologicalBuildingPanel building={building} showInstalledSolar={!solarInHomePanel} /> : null;
+  const showEcologyWithIndicators = modern && building.solar;
   const indicators = <><BuildingAccess building={building} /><BuildingJobs building={building} /></>;
   return (
     <PanelSection id="usage" title={t('panel.section.usage')} presentation={modern ? 'plain' : 'accordion'}>
       {modern && isProductionType(building.type) && <BuildingProductionOverview building={building} />}
       {modern && indicators}
-      {KindPanel ? <KindPanel building={building} /> : null}
+      {showEcologyWithIndicators && ecology}
+      {KindPanel ? <KindPanel building={building} modern={modern} /> : null}
       {!modern && indicators}
       {isTransitStopType(building.type) ? <StopNameField building={building} /> : null}
       {isTransitStopType(building.type) ? <StopLineButtons building={building} /> : null}
-      {isEcologicalBuilding ? <EcologicalBuildingPanel building={building} /> : null}
+      {!showEcologyWithIndicators && ecology}
       {isSportType(building) && <SportCourtVisitors building={building} />}
       {isSportVenueType(building.type) ? <ReachToggle /> : null}
       {isAttraction(building) ? <AttractionPanel building={building} /> : null}
