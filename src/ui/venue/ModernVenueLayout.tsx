@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useStore } from 'zustand';
 import { FIXTURES, conditionOf, fixtureFootprint, hasFloorEngine, hasProductionInterior, hasServiceInterior, isHomeType, isVenue, type Building } from '../../core';
-import type { InterfaceMode } from '../../i18n/prefsStore';
+import { prefsStore, type InterfaceMode } from '../../i18n/prefsStore';
 import { t } from '../../i18n/t';
 import { venueStore } from '../../store/venueStore';
 import { PanelHeader } from '../common/PanelHeader';
@@ -26,6 +26,7 @@ interface ModernVenueLayoutProps {
 
 export function ModernVenueLayout({ venue, mode }: ModernVenueLayoutProps) {
   const compact = useCompactInterface();
+  const navigation = useStore(prefsStore, (store) => store.interfaceNavigation);
   const primaryRef = useRef<HTMLElement>(null);
   const inspectorRef = useRef<HTMLElement>(null);
   const panel = useStore(venueStore, (store) => store.panel);
@@ -43,7 +44,6 @@ export function ModernVenueLayout({ venue, mode }: ModernVenueLayoutProps) {
       onClick: () => toggleInteriorBreaker(venue),
     });
   }
-  const directActions = compact ? actions.filter((action) => action.id !== 'back').slice(0, 4).concat(actions.slice(-1)) : actions;
   const panelAction = actions.find((action) => action.id === panel);
   const placing = selectedFixture !== null || movingId !== null;
   const showInspector = !!fixture && fixtureOpen && !placing;
@@ -59,10 +59,11 @@ export function ModernVenueLayout({ venue, mode }: ModernVenueLayoutProps) {
   return (
     <>
       <ModernVenueHud venue={venue} />
-      <nav className="modern-rail modern-venue-rail" aria-label={t('interface.navigation')}>
-        {directActions.map((action) => <NavActionButton key={action.id} action={action} variant="dock" />)}
-      </nav>
-      <ModernRadialMenu actions={actions} wheel={mode === 'belvedere'} />
+      {navigation === 'rail' ? (
+        <nav className="modern-rail modern-venue-rail" aria-label={t('interface.navigation')}>
+          {actions.map((action) => <NavActionButton key={action.id} action={action} variant="dock" />)}
+        </nav>
+      ) : <ModernRadialMenu actions={actions} wheel={mode === 'belvedere'} />}
       {panelAction && (
         <aside ref={primaryRef} className="modern-venue-panel modern-venue-panel--primary" aria-label={panelAction.label} hidden={!showPanel} data-beside={(showInspector || showMini) && sideBySide}>
           <PanelHeader

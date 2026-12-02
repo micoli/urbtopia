@@ -26,11 +26,14 @@
   --venue-top: max(var(--modern-rail-inset), env(safe-area-inset-top));
   --venue-right: max(var(--modern-rail-inset), env(safe-area-inset-right));
   --venue-bottom: max(var(--modern-rail-inset), env(safe-area-inset-bottom));
-  --venue-panel-right: calc(var(--venue-right) + var(--modern-rail-width) + var(--space-8));
+  --venue-navigation-width: 0px;
+  --venue-panel-right: calc(var(--venue-right) + var(--venue-navigation-width));
   --venue-detail-width: 20rem;
   --venue-panel-width: min(var(--venue-detail-width), calc((100vw - var(--venue-panel-right) - clamp(12rem, 25vw, 22rem)) / 2));
   --venue-controls-clearance: calc(var(--venue-bottom) + var(--tap) + var(--space-12));
 }
+
+.modern-venue:has(.modern-venue-rail) { --venue-navigation-width: calc(var(--modern-rail-width) + var(--space-8)); }
 
 :root[data-interface-mode='control-center'] .modern-venue { --venue-detail-width: 21.25rem; }
 
@@ -58,7 +61,6 @@
 }
 
 .modern-venue-rail [data-action='back'] { border-top: 1px solid var(--modern-line); }
-.modern-venue:has(.modern-radial-trigger[aria-expanded='true']) .modern-venue-rail { visibility: hidden; }
 
 .modern-venue .modern-radial-trigger {
   position: absolute;
@@ -75,6 +77,10 @@
 
 .modern-venue .venue-rotate-buttons {
   z-index: 4;
+  inset: auto var(--venue-right) var(--venue-bottom) auto;
+}
+
+.modern-venue:has(.modern-radial-trigger) .venue-rotate-buttons {
   inset: auto calc(var(--venue-right) + var(--tap) + var(--space-8)) var(--venue-bottom) auto;
 }
 
@@ -176,7 +182,7 @@
 }
 
 @media (max-width: 655px) {
-  .modern-venue .modern-venue-hud { max-width: calc(100vw - var(--modern-rail-width) - var(--venue-right) - 2 * var(--modern-hud-inset)); }
+  .modern-venue .modern-venue-hud { max-width: calc(100vw - var(--venue-navigation-width) - var(--venue-right) - var(--modern-hud-inset)); }
   .modern-venue .modern-city-hud__row { padding: var(--space-6) var(--space-8); }
   .modern-venue:has(.modern-venue-panel:not([hidden])) .modern-venue-rail { visibility: hidden; }
   .modern-venue-panel,

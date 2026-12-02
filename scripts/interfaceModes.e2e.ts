@@ -103,8 +103,11 @@ for (const mobile of [false, true]) {
 
       const room = page.getByRole('dialog', { name: 'Gérer', exact: true });
       const rail = room.getByRole('navigation', { name: 'Navigation', exact: true });
+      const radial = room.getByRole('button', { name: 'Ouvrir le menu' });
       await expect(room.locator('.modern-venue-hud').getByRole('heading', { name: 'Hôtel' })).toBeVisible();
       await expect(room.locator('.modern-venue-hud .dock-stat__column')).toHaveCount(2);
+      await expect(radial).toHaveCount(0);
+      await expect(rail.getByRole('button', { name: 'Codex', exact: true })).toBeVisible();
       const build = rail.getByRole('button', { name: 'Construire', exact: true });
       await build.click();
       const catalogue = room.getByRole('complementary', { name: 'Construire' });
@@ -158,9 +161,13 @@ for (const mobile of [false, true]) {
       }
       await expect(search).toHaveValue('lit simple');
 
-      const radial = room.getByRole('button', { name: 'Ouvrir le menu' });
+      await page.evaluate(async () => {
+        const { prefsStore } = await import('../src/i18n/prefsStore.ts');
+        prefsStore.getState().setInterfaceNavigation('radial');
+      });
+      await expect(rail).toHaveCount(0);
+      await expect(radial).toBeVisible();
       await radial.click();
-      await expect(rail).toBeHidden();
       const menu = room.getByRole('navigation', { name: 'Menu radial' });
       const openCodex = menu.getByRole('button', { name: 'Codex' });
       await expect(openCodex).toBeVisible();
