@@ -107,6 +107,7 @@ for (const mobile of [false, true]) {
       await expect(room.locator('.modern-venue-hud').getByRole('heading', { name: 'Hôtel' })).toBeVisible();
       await expect(room.locator('.modern-venue-hud .dock-stat__column')).toHaveCount(2);
       await expect(radial).toHaveCount(0);
+      await expect(rail.getByRole('button', { name: 'Ville', exact: true })).toHaveCSS('border-top-width', '0px');
       await expect(rail.getByRole('button', { name: 'Codex', exact: true })).toBeVisible();
       const build = rail.getByRole('button', { name: 'Construire', exact: true });
       await build.click();
