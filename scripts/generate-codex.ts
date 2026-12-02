@@ -19,7 +19,14 @@ function filesOf(directory: string): string[] {
 
 function fingerprintOf(): string {
   const hash = createHash('sha256');
-  const files = ['package-lock.json', 'scripts/generate-codex.ts', 'scripts/codex-render.ts', 'scripts/codex-render.html', ...['src/core', 'src/codex', 'src/scene', 'src/i18n', 'public/models'].flatMap(filesOf)];
+  const files = [
+    'package-lock.json',
+    'assets/models.json',
+    'scripts/generate-codex.ts',
+    'scripts/codex-render.ts',
+    'scripts/codex-render.html',
+    ...['assets/defs', 'src/core', 'src/codex', 'src/scene', 'src/i18n', 'public/models'].flatMap(filesOf),
+  ];
   for (const file of files) hash.update(file).update(readFileSync(file));
   return hash.digest('hex');
 }
@@ -36,6 +43,7 @@ function cached(fingerprint: string): boolean {
 
 async function generate(): Promise<void> {
   const fingerprint = fingerprintOf();
+  if (process.argv.includes('--print-fingerprint')) return console.log(fingerprint);
   if (cached(fingerprint)) return console.log('✓ Codex previews already generated');
   const server = await createServer({ configFile: false, server: { host: '127.0.0.1', port: 0, watch: null }, logLevel: 'error' });
   let browser;

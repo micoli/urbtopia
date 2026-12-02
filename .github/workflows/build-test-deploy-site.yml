@@ -54,10 +54,14 @@ jobs:
       - name: Lint the code
         run: npm run lint
 
-  unit-tests:
-    name: Unit tests
+  unit-test-shards:
+    name: Unit tests (shard ${{ matrix.shard }})
     needs: find-built-site
     if: needs.find-built-site.outputs.artifact-id == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -74,9 +78,24 @@ jobs:
       - name: Generate the assets
         run: npm run assets
       - name: Run the tests
-        run: npm test
+        env:
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: npm test -- --shard="$SHARD"
       - name: Verify the interior demonstrations
+        if: matrix.shard == 1
         run: npm run demonstrations:verify
+
+  unit-tests:
+    name: Unit tests
+    needs: [find-built-site, unit-test-shards]
+    if: ${{ !cancelled() && needs.find-built-site.outputs.artifact-id == '' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require all test shards to pass
+        env:
+          SHARDS_RESULT: ${{ needs.unit-test-shards.result }}
+        run: test "$SHARDS_RESULT" = success
 
   find-built-site:
     name: Look for a validated site from the merged pull request
@@ -145,8 +164,22 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --ignore-scripts
+      - name: Generate the assets
+        run: npm run assets
+      - name: Compute the Codex previews fingerprint
+        id: codex
+        run: |
+          fingerprint="$(node scripts/generate-codex.ts --print-fingerprint)"
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
+      - name: Cache the Codex previews
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: public/codex
+          key: codex-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/build-test-deploy-site.yml') }}-${{ steps.codex.outputs.fingerprint }}
+      - name: Prepare the site
+        run: npm run build:prepare
       - name: Build the site
-        run: npm run build
+        run: npm run build:site
         env:
           RELEASE_NAME: __URBTOPIA_RELEASE_NAME__
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
