@@ -109,7 +109,6 @@ export function RoadMenu({ catalog = false }: { catalog?: boolean } = {}) {
     preview: item.codexId && previewOf(item.codexId),
     onInfo: item.codexId ? () => openCodex(item.codexId!) : undefined,
   });
-  const streetView = { id: 'street-view', label: t('dock.streetView'), icon: 'street-view.svg', onChoose: pickStreetView };
   if (catalog) {
     const groups: CatalogGroup[] = visibleSections.map(({ id, items = [], content = [], demolish }) => ({
       id,
@@ -117,13 +116,12 @@ export function RoadMenu({ catalog = false }: { catalog?: boolean } = {}) {
       items: [...items.map(asCatalogItem), ...content, ...(demolish ? [asCatalogItem(demolish)] : [])]
         .map(item => ({ ...item, id: `${id}:${item.id}` })),
     }));
-    if (level === SURFACE) groups.push({ id: 'tools', label: t('catalog.tools'), items: [streetView] });
     return <ToolCatalog groups={groups} />;
   }
 
   return (
     <>
-      {level === SURFACE ? <FlyoutItem {...streetView} /> : null}
+      {level === SURFACE ? <FlyoutItem label={t('dock.streetView')} icon="street-view.svg" onChoose={pickStreetView} /> : null}
       {visibleSections.map(({ id, items, content, demolish }) => (
         <AccordionSection
           key={id}

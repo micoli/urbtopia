@@ -564,6 +564,27 @@ for (const mobile of [false, true]) {
       await expect(management.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
     });
 
+    test('opens Street View directly from the Networks header', async ({ page }) => {
+      await page.addInitScript(() => {
+        localStorage.setItem('urbtopia-prefs', JSON.stringify({ language: 'fr', interfaceMode: 'belvedere' }));
+      });
+      await start(page);
+
+      const rail = page.getByRole('navigation', { name: 'Navigation' });
+      await rail.getByRole('button', { name: 'Reseaux', exact: true }).click();
+      const networks = page.getByRole('complementary', { name: 'Reseaux', exact: true });
+      const header = networks.locator('.side-panel-header');
+      const streetView = header.getByRole('button', { name: 'Vue rue', exact: true });
+      const label = streetView.getByText('Vue rue', { exact: true });
+      await expect(label).toBeVisible();
+      const [textBounds, iconBounds] = await Promise.all([label.boundingBox(), streetView.locator('img').boundingBox()]);
+      expect(iconBounds!.y + iconBounds!.height).toBeLessThan(textBounds!.y);
+      await expect(networks.locator('.tool-catalog').getByRole('button', { name: 'Vue rue', exact: true })).toHaveCount(0);
+      await streetView.click();
+      await expect(networks).toBeHidden();
+      await expect(page.getByRole('status').filter({ hasText: 'Touchez la carte pour poser le point de vue' })).toBeVisible();
+    });
+
     test('shows live building details, modifications and help in both modern modes', async ({ page }) => {
       test.setTimeout(60_000);
       await start(page);

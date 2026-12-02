@@ -298,6 +298,12 @@
   border-bottom: 1px solid var(--modern-line);
 }
 
+.modern-flyout__street-view {
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  white-space: nowrap;
+}
+
 .modern-header-stamp {
   display: grid;
   place-items: center;

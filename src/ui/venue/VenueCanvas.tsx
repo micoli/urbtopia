@@ -21,7 +21,7 @@ interface Interior {
 const ATTENDEE_MOOD = 0.7;
 
 // const backgroundOf = (modern: boolean, theme: 'light' | 'dark') => modern ? (theme === 'light' ? 0x647668 : 0x354940) : 0x232838;
-const backgroundOf = (modern: boolean, theme: 'light' | 'dark') => 0x354940;
+const backgroundOf = (_modern: boolean, _theme: 'light' | 'dark') => 0x354940;
 
 const interiorOf = (venueId: number): Interior | undefined => {
   const building = gameStore.getState().state.buildings.find(candidate => candidate.id === venueId);

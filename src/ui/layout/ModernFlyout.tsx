@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { SURFACE } from '../../core';
 import { t } from '../../i18n/t';
 import { BuildMenuContent } from '../build/BuildMenuContent';
 import { useGame, useUi } from '../common/hooks';
@@ -11,6 +12,8 @@ const subtitles = { build: 'catalog.buildSubtitle', roads: 'catalog.networksSubt
 export function ModernFlyout({ actions }: { actions: readonly NavAction[] }) {
   const flyout = useUi((store) => store.flyout);
   const closeFlyout = useUi((store) => store.openFlyout);
+  const level = useUi((store) => store.level);
+  const pickStreetView = useUi((store) => store.pickStreetView);
   const replanning = useGame((store) => store.state.replan !== undefined);
   const id = useId();
   if (!flyout || replanning) return null;
@@ -35,6 +38,12 @@ export function ModernFlyout({ actions }: { actions: readonly NavAction[] }) {
         icon={<span className="modern-header-stamp" aria-hidden="true"><NavIcon action={action} /></span>}
         title={action.label}
         subtitle={t(subtitles[flyout])}
+        actions={flyout === 'roads' && level === SURFACE ? (
+          <button type="button" className="dock-button modern-flyout__street-view" onClick={pickStreetView}>
+            <img className="nav-icon" src={`${import.meta.env.BASE_URL}assets/icons/street-view.svg`} alt="" draggable={false} />
+            <span>{t('dock.streetView')}</span>
+          </button>
+        ) : undefined}
         onClose={close}
       />
       <div id={id} className="modern-flyout__content">
