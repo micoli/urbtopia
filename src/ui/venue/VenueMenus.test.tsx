@@ -46,6 +46,16 @@ describe('Venue main menu', () => {
     expect(venueActionsOf(null, () => {}, () => {}, 'supermarket').map(action => action.id)).toContain('takings');
   });
 
+  it('labels the restaurant Takings panel as Management and keeps its Menu before Events', () => {
+    const toggle = vi.fn();
+    const actions = venueActionsOf('takings', toggle, () => {}, 'restaurant');
+    expect(actions.map(action => action.id)).toEqual(['build', 'staff', 'menu', 'events', 'takings', 'codex', 'back']);
+    const management = actions.find(action => action.pressed);
+    expect(management?.label).toBe(t('venue.management'));
+    management?.onClick();
+    expect(toggle).toHaveBeenCalledWith('takings');
+  });
+
   it('presses the button of the open panel only, and asks for the panel it stands for', () => {
     const toggled: string[] = [];
     const actions = venueActionsOf('staff', panel => toggled.push(panel), () => {});

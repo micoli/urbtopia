@@ -14,7 +14,7 @@ import { InlineConfirm } from '../common/InlineConfirm';
 import { ConstructionSupplyRow } from './ConstructionSupplyRow';
 import { PanelSection } from './PanelSection';
 
-export function ConstructionSitePanel({ building }: { building: Building }) {
+export function ConstructionSitePanel({ building, modern = false }: { building: Building; modern?: boolean }) {
   const storage = useGame(store => store.state.storage);
   const language = useStore(prefsStore, store => store.language);
   const select = useUi(store => store.select);
@@ -32,7 +32,7 @@ export function ConstructionSitePanel({ building }: { building: Building }) {
     send({ type: 'DeliverConstructionSupplies', buildingId: building.id, phase: site.phase, item, quantity });
   };
   return (
-    <PanelSection id="usage" title={phaseLabel}>
+    <PanelSection id="usage" title={phaseLabel} presentation={modern ? 'heading' : 'accordion'}>
       <DrawerPanel>
         <strong>{active.name[language]}</strong>
         {phaseSupplies(active.supplies).map(([item, required]) => (

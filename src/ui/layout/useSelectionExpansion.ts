@@ -6,6 +6,7 @@ import { useSelectedBuilding } from '../buildings/useSelectedBuilding';
 
 interface SelectionExpansion {
   hasSelection: boolean;
+  key: string | null;
   expanded: boolean;
   expand: () => void;
 }
@@ -19,6 +20,7 @@ export function useSelectionExpansion(): SelectionExpansion {
   const key = building ? buildingSelectionKey(building.id) : access ? accessSelectionKey(access.tile) : null;
   return {
     hasSelection: key !== null,
+    key,
     expanded: autoOpenSelection || (key !== null && expandedKey === key),
     expand: () => {
       if (key !== null) selectionExpansionStore.getState().expand(key);

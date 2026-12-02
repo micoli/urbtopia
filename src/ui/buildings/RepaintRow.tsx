@@ -4,6 +4,7 @@ import { t } from '../../i18n/t';
 import { gameStore } from '../../store/gameStore';
 import { useGame } from '../common/hooks';
 import { BlockedReason } from '../common/BlockedReason';
+import { DrawerPanel } from '../common/DrawerPanel';
 import { FirstUseHint } from '../common/FirstUseHint';
 import { RadioChipGroup } from '../common/RadioChipGroup';
 import { UrbsAmount } from '../common/UrbsAmount';
@@ -11,13 +12,16 @@ import { urbsReason } from '../common/urbsReason';
 
 interface RepaintRowProps {
   building: Building;
+  showCurrent?: boolean;
 }
 
-export function RepaintRow({ building }: RepaintRowProps) {
+export function RepaintRow({ building, showCurrent = false }: RepaintRowProps) {
   const urbs = useGame(s => s.state.urbs);
   const cost = ECOLOGY.repaintCost * building.tier;
   const current = building.colorVariant ?? 'default';
+  const paint = showCurrent ? colorChoiceOf(building.type, building.tier, current) : undefined;
   return <div>
+    {paint && <DrawerPanel.LabelValue icon="paint" label={t('interface.selection.paint')} value={t(paint.label)} />}
     <FirstUseHint id="repaint">{t('hint.repaint')}</FirstUseHint>
     <p>{t('eco.repaint')} · <UrbsAmount value={cost} /></p>
     <BlockedReason reason={urbsReason(urbs, cost)} />

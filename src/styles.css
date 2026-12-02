@@ -3,6 +3,7 @@
 @import './tokens.css' layer(legacy);
 @import './ui/base.css' layer(legacy);
 @import './ui/layout/layout.css' layer(legacy);
+@import './ui/layout/modernLayout.css' layer(legacy);
 @import './ui/common/common.css' layer(legacy);
 @import './ui/common/motion.css' layer(legacy);
 @import './ui/build/build.css' layer(legacy);

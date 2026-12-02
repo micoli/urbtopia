@@ -1,4 +1,4 @@
-import { isGood, isMaterial, valueOf, type ItemId } from './items';
+import { isGood, isMaterial, itemValue, type ItemId } from './items';
 import { marketQuote } from './market';
 import type { GameState } from '../engine/state';
 
@@ -26,7 +26,7 @@ export function isExportItem(item: string): item is ItemId {
 
 export function cargoQuote(state: GameState, cargo: ExportCargo, now: number): number {
   const base = cargoLines(cargo).reduce((total, [item, quantity]) => total + (
-    isGood(item) ? marketQuote(state, item, quantity, now).total : valueOf(item) * quantity
+    isGood(item) ? marketQuote(state, item, quantity, now).total : itemValue(item) * quantity
   ), 0);
   return Math.ceil(base * 1.25);
 }

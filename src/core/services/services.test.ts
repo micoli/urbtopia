@@ -3,6 +3,7 @@ import { WALKING } from '../traffic/walking';
 import { FACILITIES, citizensOf, facilityCapacity, uncoveredReason, reachLoad, advance, isWithinReach, categoryCoverageRatio, createBuilding, dispatch, homeBenefits, missingServices, newGame, serviceCoverage, type Building, type Command, type GameState } from '../index';
 import { ECOLOGY } from '../environment/ecology';
 import { withoutKnowledgeEffects } from '../engine/testSupport';
+import { coveredServiceUnits } from './services';
 
 const walkingEnabled = WALKING.enabled;
 withoutKnowledgeEffects();
@@ -153,6 +154,13 @@ describe('Well-being from services', () => {
     expect(education).toBeCloseTo(10);
     const culture = servicesWellbeing(city([home, b(1, 'communityHall', 0), b(3, 'theater', 0, 4)]), home);
     expect(culture).toBeCloseTo(19);
+  });
+
+  it('counts multiple worship facilities as half a unit and excludes supplementary facilities', () => {
+    const coverage = new Map<number, ReadonlySet<keyof typeof FACILITIES>>([
+      [1, new Set(['catholicChurch', 'synagogue', 'library'])],
+    ]);
+    expect(coveredServiceUnits(coverage, 1)).toBe(0.5);
   });
 
   it('penalises each missing required service by 10, capped at 40, outside the Adaptation period', () => {

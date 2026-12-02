@@ -193,16 +193,19 @@ export function coveredCategories(coverage: ServiceCoverage, homeId: number): Se
   return SERVICE_CATEGORIES.filter(category => facilitiesOfCategory(category).some(type => covered.has(type)));
 }
 
-const STACKING_CATEGORIES: readonly ServiceCategory[] = ['culture'];
-
 export function coveredServiceUnits(coverage: ServiceCoverage, homeId: number): number {
   const covered = coverage.get(homeId);
   if (!covered) return 0;
-  const stackingTypes = STACKING_CATEGORIES.flatMap(category => facilitiesOfCategory(category)).filter(type => covered.has(type)).length;
-  const categories = coveredCategories(coverage, homeId);
-  const otherCategories = categories.filter(category => !STACKING_CATEGORIES.includes(category) && category !== 'worship').length;
-  const worship = categories.includes('worship') ? SERVICES.worshipWeight : 0;
-  return otherCategories + stackingTypes + worship;
+  const categories = new Set<ServiceCategory>();
+  let culture = 0;
+  for (const type of covered) {
+    const facility = FACILITIES[type];
+    if (!facility || facility.supplementary) continue;
+    if (facility.category === 'culture') culture++;
+    else categories.add(facility.category);
+  }
+  const worship = categories.delete('worship') ? SERVICES.worshipWeight : 0;
+  return categories.size + culture + worship;
 }
 
 export function categoryCoverageRatio(state: GameState, category: ServiceCategory): number {

@@ -31,7 +31,7 @@ export function NavActionButton({ action, variant, onClick = action.onClick, sty
         return (
             <button {...common} className="dock-button" aria-label={action.label}>
                 <NavIcon action={action} />
-                <span>{action.label}</span>
+                <span>&nbsp;{action.label}</span>
                 <NavBadge count={action.badge} label={action.badgeLabel}/>
             </button>
         );

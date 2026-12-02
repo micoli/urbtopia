@@ -1,4 +1,4 @@
-import { isGood, valueOf, type ItemId } from '../economy/items';
+import { isGood, itemValue, type ItemId } from '../economy/items';
 import { FIXTURES } from './fixtures';
 import { tilesOf, type LayoutHint } from './layout';
 import { clamp01, emptyLayout, serviceRatio, type Evaluate } from './rules';
@@ -66,7 +66,7 @@ export const stockOfIngredient = (storage: Storage, item: ItemId): number => Mat
 export const markupOf = (price: number): number => RESTAURANT.markupPerStep * price;
 
 // A Diner eats one unit of an ingredient: the dish is worth that ingredient, cooked and served.
-export const dishPrice = (item: ItemId, price: number): number => valueOf(item) * (1 + markupOf(price)) * RESTAURANT.dishFactor;
+export const dishPrice = (item: ItemId, price: number): number => itemValue(item) * (1 + markupOf(price)) * RESTAURANT.dishFactor;
 
 // The Menu ingredients the Storehouse still holds.
 export const servedIngredients = (storage: Storage, venue: VenueData): ItemId[] => menuOf(venue).filter(item => stockOfIngredient(storage, item) >= 1);

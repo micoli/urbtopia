@@ -16,7 +16,7 @@ import { StandsPanel } from './StandsPanel';
 import { StoragePanel } from './StoragePanel';
 
 // The panel every building of a kind shows. Facility and utility panels need the building's own type, and the other panels depend on flags rather than on the kind.
-export const PANEL_BY_KIND: Partial<Record<BuildingKind, ComponentType<{ building: Building }>>> = {
+export const PANEL_BY_KIND: Partial<Record<BuildingKind, ComponentType<{ building: Building; modern?: boolean }>>> = {
   production: ProductionPanel,
   farm: FarmPanel,
   home: HomePanel,

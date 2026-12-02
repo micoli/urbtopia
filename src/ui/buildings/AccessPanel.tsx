@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { t } from '../../i18n/t';
 import { gameStore } from '../../store/gameStore';
 import { ActionButton } from '../common/ActionButton';
@@ -8,7 +9,7 @@ import { PanelHeader } from '../common/PanelHeader';
 import { PanelSection } from './PanelSection';
 import { useSelectedAccess } from './useSelectedAccess';
 
-export function AccessPanel() {
+export function AccessPanel({ headerActions, modern = false }: { headerActions?: ReactNode; modern?: boolean } = {}) {
   const access = useSelectedAccess();
   const moveAccess = useUi((store) => store.moveSelectedAccess);
   const select = useUi((store) => store.select);
@@ -19,11 +20,11 @@ export function AccessPanel() {
     gameStore.getState().send({ type: 'DemolishPedestrianAccess', x: tile.x, y: tile.y });
     select(null);
   };
-  return (
+  const icon = <Icon name="map" />;
+  const content = (
     <>
-      <PanelHeader icon={<Icon name="map" />} title={t('access.title')} onClose={() => select(null)} debugNode={access} />
       <p>{t('access.help')}</p>
-      <PanelSection id="modifications" title={t('panel.section.modifications')}>
+      <PanelSection id="modifications" title={t('panel.section.modifications')} presentation={modern ? 'heading' : 'accordion'}>
         <ButtonRow align="stretch" spaced className="side-panel-actions">
           <ActionButton aria-label={t('panel.rotateLeft')} onClick={() => turn(1)}><Icon name="rotateLeft" /></ActionButton>
           <ActionButton aria-label={t('panel.move')} onClick={moveAccess}><Icon name="move" /></ActionButton>
@@ -33,6 +34,13 @@ export function AccessPanel() {
           <Icon name="trash" /> {t('access.demolish')}
         </ActionButton>
       </PanelSection>
+    </>
+  );
+  return (
+    <>
+      <PanelHeader icon={modern ? <span className="modern-header-stamp">{icon}</span> : icon}
+        title={t('access.title')} onClose={() => select(null)} debugNode={access} actions={headerActions} />
+      {modern ? <div key={`${tile.x},${tile.y}`} className="building-panel-body" role="region" aria-label={t('access.title')} tabIndex={0}>{content}</div> : content}
     </>
   );
 }

@@ -389,7 +389,7 @@ function buildMansardPart(plan: Plan, cluster: Rect[], profileOf: Rect, selected
       return [x + sign * (amount(a) * n[0]! + (other ? amount(other) * m[0]! : 0)), y, z + sign * (amount(a) * n[1]! + (other ? amount(other) * m[1]! : 0))];
     };
     const eaveY = () => -slope * OVERHANG;
-    const other = (a: EaveEdge, b: EaveEdge) => (sameDir ? null : b);
+    const other = (_a: EaveEdge, b: EaveEdge) => (sameDir ? null : b);
     const prevEave = point(prev, other(prev, cur), (e) => e.overhang, 0);
     const curEave = point(cur, other(cur, prev), (e) => e.overhang, 0);
     prevEave[1] = eaveY();

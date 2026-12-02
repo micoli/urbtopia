@@ -33,16 +33,23 @@
   gap: var(--space-8);
 }
 
-.side-panel-header__tier {
-  opacity: 0.5;
-}
-
-.side-panel-header h2 {
+.side-panel-header__identity {
   display: flex;
   align-items: center;
   gap: var(--space-8);
+  min-width: 0;
+}
+
+.side-panel-header h2 {
   margin: 0;
   font-size: var(--font-size-xl);
+}
+
+.side-panel-header__subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
 }
 
 .side-panel-header__icon-frame {
@@ -203,6 +210,9 @@
   font-size: var(--font-size-base);
   opacity: 0.8;
 }
+
+.drawer-metric { margin-block: 1em; }
+.drawer-metric__icon { display: none; }
 
 .slots {
   list-style: none;
@@ -650,7 +660,7 @@
   display: flex;
   gap: var(--space-8);
   margin: var(--space-12) 0;
-  box-shadow: inset 0 -1px 0 var(--white-a14);
+  box-shadow: inset 0 -1px 0 var(--tab-divider, var(--white-a14));
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -670,15 +680,26 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.tabs .tabs-tab:hover { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--white-a28); }
+.tabs .tabs-tab:hover { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--tab-hover, var(--white-a28)); }
 .tabs .tabs-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.tabs .tabs-tab[aria-selected='true'] { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.tabs .tabs-tab[aria-selected='true'] { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--tab-active, var(--color-accent)); }
 @media (prefers-reduced-motion: no-preference) {
   .tabs .tabs-tab { transition: color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out); }
 }
 @media (max-width: 900px) {
-  .tabs { justify-content: space-between; gap: var(--space-2); }
-  .tabs .tabs-tab[aria-selected='false'] .tabs-tab__label {
+  :root:is(:not([data-interface-mode]), [data-interface-mode='legacy']) .tabs { justify-content: space-between; gap: var(--space-2); }
+  :root:is(:not([data-interface-mode]), [data-interface-mode='legacy']) .tabs .tabs-tab[aria-selected='false'] .tabs-tab__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 655px) {
+  :root[data-interface-mode]:not([data-interface-mode='legacy']) .tabs { justify-content: space-between; gap: var(--space-2); }
+  :root[data-interface-mode]:not([data-interface-mode='legacy']) .tabs .tabs-tab[aria-selected='false'] .tabs-tab__label {
     position: absolute;
     width: 1px;
     height: 1px;

@@ -8,7 +8,7 @@ import { ECOLOGY, ECOLOGY_UNLOCKS, citizenCount } from '../environment/ecology';
 import { canHaveSolarPanels, solarInstallCostOf, solarPanelsCost, solarPanelsUnlockCitizens } from '../environment/solarPanels';
 import { routeFailure, routeForLine } from '../transit/transport';
 import { nextCopyCost } from '../buildings/buildLimit';
-import { BUILDING_SPECS, createBuilding, emptyStack, footprintOf, stacksOf, placementCost } from '../buildings/buildingSpecs';
+import { BUILDING_SPECS, buildingSaleRefund, createBuilding, emptyStack, footprintOf, stacksOf } from '../buildings/buildingSpecs';
 import { isRetired } from '../buildings/buildingDefinitions';
 import { isProductionType } from '../economy/productionTypes';
 import { advance } from './advance';
@@ -1002,7 +1002,7 @@ function sellBuilding(state: GameState, id: number): CommandOutcome {
   if (building.type === 'marina' && boatsOfMarina(state, building.id).length > 0) return fail('error.marinaInUse');
   if (isPirateCoveInUse(state, building)) return fail('error.pirateCoveInUse');
   if (isStandsType(building.type) && isCoveLocked(state, building.coveId ?? 0)) return fail('error.showLocksCove');
-  const refund = Math.floor((building.design ? designCostOf(building.design) : placementCost(building.type)) * GAME_CONFIG.sellRefundRatio);
+  const refund = buildingSaleRefund(building);
   return {
     state: withoutBrokenLines({ ...state, urbs: state.urbs + refund, buildings: state.buildings.filter((candidate) => candidate !== building) }, id, true),
     events: [{ type: 'BuildingSold', id }],

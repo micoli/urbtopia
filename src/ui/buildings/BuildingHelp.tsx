@@ -9,11 +9,11 @@ import { ManagementLinkButton } from './ManagementLinkButton';
 import { managementSectionsOf } from './managementSectionsOf';
 import { PanelSection } from './PanelSection';
 
-export function BuildingHelp({ building }: { building: Building }) {
+export function BuildingHelp({ building, inTab = false }: { building: Building; inTab?: boolean }) {
   const showBuildingFlows = useUi((store) => store.showBuildingFlows);
   const showManagementSection = useUi((store) => store.showManagementSection);
   return (
-    <PanelSection id="help" title={t('panel.section.help')}>
+    <PanelSection id="help" title={t('panel.section.help')} presentation={inTab ? 'plain' : 'accordion'}>
       <ButtonRow align="stretch" spaced className="side-panel-actions">
         {hasTrips(building) ? <ActionButton variant="success" onClick={() => showBuildingFlows(building.id)}><Icon name="walk" /> {t('panel.flows')}</ActionButton> : null}
         {managementSectionsOf(building).map((section) => <ManagementLinkButton key={section} section={section} onOpen={() => showManagementSection(section)} />)}

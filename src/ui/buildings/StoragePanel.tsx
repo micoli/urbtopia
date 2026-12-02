@@ -34,10 +34,8 @@ export function StoragePanel({ building }: StoragePanelProps) {
       <InteriorButton building={building} />
       <BlockedReason reason={isFull ? t('storage.full') : isEmpty ? t('storage.empty') : null} />
       {compartments.map((compartment) => (
-        <div key={compartment}>
-          <p>
-            {t(`panel.${compartment}`)}: {used[compartment]}/{capacity[compartment]}
-          </p>
+        <div key={compartment} className="storage-compartment">
+          <DrawerPanel.LabelValue icon="stock" label={t(`panel.${compartment}`)} value={`${used[compartment]}/${capacity[compartment]}`} />
           <ul className="storage-tiles">
             {stock[compartment].map(([item, amount]) => (
               <li key={item} className="storage-tile">

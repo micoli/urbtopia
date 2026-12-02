@@ -9,7 +9,7 @@ export type { DispatchResult } from './engine/dispatch';
 export type { Command, CommandError, ErrorKey } from './engine/commands';
 export type { GameEvent } from './engine/events';
 export { buildingAt } from './map/buildingAt';
-export { BUILDING_SPECS, footprintOf, footprintTiles, placementCost } from './buildings/buildingSpecs';
+export { BUILDING_SPECS, buildingSaleRefund, footprintOf, footprintTiles, placementCost } from './buildings/buildingSpecs';
 export { allowedCopies, buildLimitReached, copyThresholds, isRepeatable, maxCopies, nextCopyCitizens, nextCopyCost, ownedCopies } from './buildings/buildLimit';
 export type { BuildingSpec, Footprint } from './buildings/buildingSpecs';
 export { isInsideOwnedParcels, isRoadLike, occupiedTiles, roadExits, roundaboutTiles } from './map/occupancy';

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import { FIXTURES, conditionOf, fixtureRefund, homeFixtureRefund, canAssignStaff, hasFloorEngine, hasServiceInterior, isBroken, isInteriorBuilding, isHomeType, needsRepair, repairCost, WEAR } from '../../core';
+import { FIXTURES, conditionOf, fixtureRefund, homeFixtureRefund, canAssignStaff, hasFloorEngine, hasServiceInterior, isBroken, isHomeType, repairCost, WEAR } from '../../core';
 import { t } from '../../i18n/t';
-import { gameStore } from '../../store/gameStore';
 import { venueStore } from '../../store/venueStore';
 import { ActionButton } from '../common/ActionButton';
 import { ButtonRow } from '../common/ButtonRow';
@@ -20,9 +19,10 @@ import {PanelSection} from "../buildings/PanelSection.tsx";
 
 interface VenueFixtureActionsProps {
   venueId: number;
+  modern?: boolean;
 }
 
-export function VenueFixtureActions({ venueId }: VenueFixtureActionsProps) {
+export function VenueFixtureActions({ venueId, modern = false }: VenueFixtureActionsProps) {
   const placedId = useStore(venueStore, store => store.placedId);
   const movingId = useStore(venueStore, store => store.movingId);
   const fixture = useGame(store => {
@@ -30,38 +30,41 @@ export function VenueFixtureActions({ venueId }: VenueFixtureActionsProps) {
     return (building?.venue?.fixtures ?? building?.interior?.fixtures)?.find(candidate => candidate.id === (movingId ?? placedId));
   });
   const interiorOwner = useGame(store => store.state.buildings.find(candidate => candidate.id === venueId && hasFloorEngine(candidate)));
-  const onFloor = useGame(store => store.state.buildings.some(candidate => candidate.id === venueId && isInteriorBuilding(candidate)));
   const inHome = useGame(store => store.state.buildings.some(candidate => candidate.id === venueId && isHomeType(candidate.type)));
   const inService = useGame(store => store.state.buildings.some(candidate => candidate.id === venueId && hasServiceInterior(candidate)));
   const [confirmingSell, setConfirmingSell] = useState(false);
-  const { rotate, sell } = useFixtureCommands(venueId, fixture);
+  const { rotate, repair, needsRepair, sell } = useFixtureCommands(venueId, fixture);
   const performance = useVenuePerformance(venueId);
   const earnings = fixture ? performance?.earningsByFixture.get(fixture.id) : undefined;
   const hints = fixture ? performance?.layout.hints.get(fixture.id) ?? [] : [];
   if (!fixture) return null;
   const partition = FIXTURES[fixture.type].partition === true || inHome || inService;
   const { startMove, stopMove } = venueStore.getState();
-  const send = gameStore.getState().send;
+  const presentation = modern ? 'heading' : 'accordion';
+  const arrange = movingId === null && (
+    <PanelSection id="arrange" title={t('panel.section.arrange')} presentation={presentation}>
+      <ButtonRow align="stretch" spaced>
+        <ActionButton onClick={() => startMove(fixture.id)}><Icon name="move" /> {t('venue.move')}</ActionButton>
+        {!FIXTURES[fixture.type].wall && <ActionButton onClick={rotate}><Icon name="rotateRight" /> {t('venue.rotate')}</ActionButton>}
+      </ButtonRow>
+    </PanelSection>
+  );
+  const usage = (!modern || !partition || interiorOwner || hints.length > 0) && (
+    <PanelSection id="usage" title={t('panel.section.usage')} presentation={presentation}>
+      {partition ? null : <p><strong>{t('venue.condition')}</strong>: {Math.floor(conditionOf(fixture))} %</p>}
+      {partition ? null : isBroken(fixture) ? <p className="note note--danger">{t('venue.broken')}</p> : conditionOf(fixture) < WEAR.breakdownBelow ? <p className="note note--warn">{t('venue.worn')}</p> : null}
+      {interiorOwner ? <InteriorMachineStatus factory={interiorOwner} fixture={fixture} /> : null}
+      {interiorOwner && movingId === null ? <ExitRestock packhouse={interiorOwner} fixture={fixture} /> : null}
+      {interiorOwner && movingId === null && canAssignStaff(interiorOwner) ? <InteriorAssignment building={interiorOwner} fixture={fixture} /> : null}
+      {hints.map(hint => <p key={hint} className="note note--warn">{t(`venue.hint.${hint}`)}</p>)}
+    </PanelSection>
+  );
   return (
     <section className="venue-build">
-      <h3>{t(`venue.fixture.${fixture.type}`)}</h3>
-      {movingId === null ? (
-        <PanelSection id="arrange" title={t('panel.section.arrange')}>
-          <ButtonRow align="stretch" spaced>
-            <ActionButton onClick={() => startMove(fixture.id)}><Icon name="move" /> {t('venue.move')}</ActionButton>
-            {FIXTURES[fixture.type].wall ? null : <ActionButton onClick={rotate}><Icon name="rotateRight" /> {t('venue.rotate')}</ActionButton>}
-          </ButtonRow>
-        </PanelSection>
-      ) : null}
-      <PanelSection id="usage" title={t('panel.section.usage')}>
-        {partition ? null : <p><strong>{t('venue.condition')}</strong>: {Math.floor(conditionOf(fixture))} %</p>}
-        {partition ? null : isBroken(fixture) ? <p className="note note--danger">{t('venue.broken')}</p> : conditionOf(fixture) < WEAR.breakdownBelow ? <p className="note note--warn">{t('venue.worn')}</p> : null}
-        {interiorOwner ? <InteriorMachineStatus factory={interiorOwner} fixture={fixture} /> : null}
-        {interiorOwner && movingId === null ? <ExitRestock packhouse={interiorOwner} fixture={fixture} /> : null}
-        {interiorOwner && movingId === null && canAssignStaff(interiorOwner) ? <InteriorAssignment building={interiorOwner} fixture={fixture} /> : null}
-        {hints.map(hint => <p key={hint} className="note note--warn">{t(`venue.hint.${hint}`)}</p>)}
-      </PanelSection>
-      <PanelSection id="usage" title={t('panel.section.modifications')}>
+      {!modern && <h3>{t(`venue.fixture.${fixture.type}`)}</h3>}
+      {modern ? usage : arrange}
+      {modern ? arrange : usage}
+      <PanelSection id={modern ? 'modifications' : 'usage'} title={t('panel.section.modifications')} presentation={modern ? 'plain' : 'accordion'}>
         {movingId === null ? <VenueShelfStock venueId={venueId} fixture={fixture} /> : null}
         {earnings !== undefined ? <p><strong>{t('venue.fixtureEarnings')}</strong>: <UrbsAmount value={earnings} /></p> : null}
         {movingId !== null ? (
@@ -71,8 +74,8 @@ export function VenueFixtureActions({ venueId }: VenueFixtureActionsProps) {
           </>
         ) : null}
       </PanelSection>
-      {!inHome && !inService && needsRepair(fixture)
-          ? <ActionButton variant="primary" onClick={() => send({ type: onFloor ? 'RepairInteriorFixture' : 'RepairFixture', buildingId: venueId, fixtureId: fixture.id })}>
+      {needsRepair
+          ? <ActionButton variant="primary" onClick={repair}>
             <Icon name="repair" /> {t('venue.repair')} <UrbsAmount value={repairCost(fixture)} />
           </ActionButton>
           : null

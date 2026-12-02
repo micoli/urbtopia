@@ -19,7 +19,7 @@ export function BuildingJobs({ building }: BuildingJobsProps) {
   const hired = jobsOf(building);
   return (
     <DrawerPanel>
-      <DrawerPanel.LabelValue label={t('panel.jobs')} value={`${oneDecimal(filled)} / ${jobsOf(building)}`} />
+      <DrawerPanel.LabelValue icon="jobs" label={t('panel.jobs')} value={`${oneDecimal(filled)} / ${hired}`} />
       {venueType && (
         <p>{t('panel.venueStaffJobs').replace('{hired}', String(hired)).replace('{filled}', String(oneDecimal(filled))).replace('{posts}', String(postsAtTier(venueType, building.tier)))}</p>
       )}

@@ -4,6 +4,7 @@ import { t } from '../../i18n/t';
 import { RadioChipGroup } from '../common/RadioChipGroup';
 import { SwitchField } from '../common/SwitchField';
 import { FloatingMenuSettings } from './FloatingMenuSettings';
+import { InterfaceAppearanceSettings } from './InterfaceAppearanceSettings';
 import { SettingRow } from './SettingRow';
 import { SettingsSection } from './SettingsSection';
 
@@ -13,6 +14,7 @@ const PEDESTRIAN_MODELS: PedestrianModel[] = ['stickman', 'avatar'];
 
 export function DisplaySettings() {
   const language = useStore(prefsStore, (store) => store.language);
+  const legacy = useStore(prefsStore, (store) => store.interfaceMode === 'legacy');
   const layout = useStore(prefsStore, (store) => store.layout);
   const traffic = useStore(prefsStore, (store) => store.traffic);
   const pedestrians = useStore(prefsStore, (store) => store.pedestrians);
@@ -39,9 +41,10 @@ export function DisplaySettings() {
         <SettingRow stacked label={t('prefs.language')}>
           <RadioChipGroup className="prefs-group" label={t('prefs.language')} options={LANGUAGES.map(code => ({ value: code, label: t(`lang.${code}`) }))} value={language} onChange={setLanguage} />
         </SettingRow>
-        <SettingRow stacked label={t('prefs.layout')}>
+        <InterfaceAppearanceSettings />
+        {legacy && <SettingRow stacked label={t('prefs.layout')}>
           <RadioChipGroup className="prefs-group" label={t('prefs.layout')} options={LAYOUTS.map(code => ({ value: code, label: t(`prefs.layout.${code}`) }))} value={layout} onChange={setLayout} />
-        </SettingRow>
+        </SettingRow>}
         <SwitchField label={t('prefs.managementTabs')} description={t('prefs.managementTabs.description')} checked={managementTabs} onChange={setManagementTabs} />
       </SettingsSection>
       <SettingsSection title={t('settings.section.map')} icon="map">

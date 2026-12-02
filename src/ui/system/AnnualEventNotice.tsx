@@ -4,11 +4,10 @@ import { prefsStore } from '../../i18n/prefsStore';
 import { formatDay } from '../../i18n/formatDay';
 import { isE2eRequested } from '../../store/e2eFlag';
 import { annualEventNoticeStore } from '../../store/annualEventNoticeStore';
-import { uiStore } from '../../store/uiStore';
 import { useGame, useReadOnly } from '../common/hooks';
 import { useForcedAnnualEventDay } from '../common/useForcedAnnualEventDay';
 import { useNow } from '../common/useNow';
-import { writeBuildSection } from '../build/buildMenuSections';
+import { openAnnualEventBuildMenu } from '../build/openAnnualEventBuildMenu';
 import { AnnualEventNoticeBanner } from './AnnualEventNoticeBanner';
 import { nextAnnualEventNotice } from './nextAnnualEventNotice';
 
@@ -22,9 +21,7 @@ export function AnnualEventNotice() {
   if (!notice) return null;
 
   const see = () => {
-    writeBuildSection('build.annualEvents');
-    const ui = uiStore.getState();
-    if (ui.flyout !== 'build') ui.openFlyout('build');
+    openAnnualEventBuildMenu();
     annualEventNoticeStore.getState().dismiss(notice.key);
   };
 

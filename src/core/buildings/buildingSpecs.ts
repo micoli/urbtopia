@@ -1,4 +1,6 @@
 import { BUILDING_ENTRIES, tiersOf, type BuildingEntry } from './buildingDefinitions';
+import { designCostOf } from '../architect/houseDesign';
+import { GAME_CONFIG } from '../engine/config';
 import type { AccessMode } from './buildingDefinition';
 import { isShopType, stackCountOf } from '../economy/shops';
 import { NATURE_FAMILIES } from '../environment/natureFamilies';
@@ -31,6 +33,11 @@ function specOf({ footprint, cost, requiresRoad, accessModes, initialSlots, extr
 }
 
 export const BUILDING_SPECS = Object.fromEntries(BUILDING_ENTRIES.map(entry => [entry.id, specOf(entry)])) as Record<BuildingType, BuildingSpec>;
+
+export function buildingSaleRefund(building: Pick<Building, 'type' | 'design'>): number {
+  const cost = building.design ? designCostOf(building.design) : placementCost(building.type);
+  return Math.floor(cost * GAME_CONFIG.sellRefundRatio);
+}
 
 export function footprintOf(type: BuildingType, rotation: number, tier = 1): Footprint {
   const tierFootprint = tiersOf(type)[tier - 1]?.footprint;

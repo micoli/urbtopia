@@ -92,6 +92,7 @@ export class VenueScene {
   private lastFrame = performance.now();
   private fixturesSignature = '';
   private zoom = 1;
+  private viewportInsets = { top: 0, right: 0, bottom: 0 };
   private pan = { x: 0, z: 0 };
   private yaw = Math.PI / 4;
   private yawTarget = Math.PI / 4;
@@ -798,15 +799,30 @@ export class VenueScene {
   private resize(): void {
     const width = Math.max(1, this.canvas.clientWidth), height = Math.max(1, this.canvas.clientHeight);
     this.renderer.setSize(width, height, false);
-    const aspect = width / height;
-    const halfHeight = Math.max(this.size * 0.55 + 1.2, (this.size * 0.75 + 0.6) / aspect) / this.zoom;
-    this.camera.left = -halfHeight * aspect;
-    this.camera.right = halfHeight * aspect;
-    this.camera.top = halfHeight;
-    this.camera.bottom = -halfHeight;
+    const { top, right, bottom } = this.viewportInsets;
+    const visibleWidth = Math.max(width / 4, width - right);
+    const visibleHeight = Math.max(height / 4, height - top - bottom);
+    // Fit the room between the overlays while rendering and picking across the full canvas.
+    const unitsPerPixel = Math.max((this.size * 0.55 + 1.2) / visibleHeight, (this.size * 0.75 + 0.6) / visibleWidth) / this.zoom;
+    this.camera.left = (right - width) * unitsPerPixel;
+    this.camera.right = (right + width) * unitsPerPixel;
+    this.camera.top = (top - bottom + height) * unitsPerPixel;
+    this.camera.bottom = (top - bottom - height) * unitsPerPixel;
     this.pan = clampPan(this.pan, this.zoom, this.size);
     this.placeCamera();
     this.camera.updateProjectionMatrix();
+    this.dirty = true;
+  }
+
+  setViewportInsets(insets: { top: number; right: number; bottom: number }): void {
+    const { top, right, bottom } = this.viewportInsets;
+    if (top === insets.top && right === insets.right && bottom === insets.bottom) return;
+    this.viewportInsets = insets;
+    this.resize();
+  }
+
+  setBackground(color: number): void {
+    if (this.scene.background instanceof THREE.Color) this.scene.background.setHex(color);
     this.dirty = true;
   }
 

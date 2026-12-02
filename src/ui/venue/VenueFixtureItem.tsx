@@ -4,6 +4,7 @@ import { t } from '../../i18n/t';
 import { openCodexLazily } from '../codex/openCodexLazily';
 import { FlyoutItem } from '../layout/FlyoutItem';
 import { UrbsAmount } from '../common/UrbsAmount';
+import { fixtureAvailability } from './fixtureAvailability';
 import { useFixturePicture } from './useFixturePicture';
 
 interface VenueFixtureItemProps {
@@ -17,15 +18,13 @@ interface VenueFixtureItemProps {
 
 export function VenueFixtureItem({ id, tier, rank, selected, onChoose, limit }: VenueFixtureItemProps) {
   const picture = useFixturePicture(id);
-  const { price, minTier, minRank = 1 } = FIXTURES[id];
-  const lockedByTier = tier < minTier;
-  const full = limit !== undefined && limit.count >= limit.max;
-  const locked = lockedByTier || rank < minRank || full;
+  const { price } = FIXTURES[id];
+  const { locked, badge } = fixtureAvailability(id, tier, rank, limit);
   return (
     <FlyoutItem
       label={t(`venue.fixture.${id}`)}
       choiceId={id}
-      badge={lockedByTier ? `${t('venue.tierNeeded')} ${minTier}` : rank < minRank ? `${t('venue.rankNeeded')} ${minRank}` : limit ? `${limit.count}/${limit.max}` : undefined}
+      badge={badge}
       cost={<UrbsAmount value={price} />}
       preview={picture}
       selected={selected}

@@ -5,14 +5,15 @@ import { UrbsStat } from '../common/UrbsStat';
 
 interface HomeStatsProps {
   home: Building;
+  showUrbs?: boolean;
 }
 
 // What sits at the top of the main menu of a Home interior: the Urbs, the Comfort and the Well-being it adds.
-export function HomeStats({ home }: HomeStatsProps) {
+export function HomeStats({ home, showUrbs = true }: HomeStatsProps) {
   const { comfort, bonus } = useMemo(() => ({ comfort: comfortOf(interiorFixturesOf(home)), bonus: comfortBonusOf({ tier: home.tier, interior: home.interior }) }), [home.tier, home.interior]);
   return (
     <>
-      <UrbsStat />
+      {showUrbs && <UrbsStat />}
       <div className="dock-stat" title={t('home.interior.comfort')}>
         <span className="dock-stat-value">{comfort} %</span>
         <span className="dock-stat-label">{t('home.interior.comfort')}</span>

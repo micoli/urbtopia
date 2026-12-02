@@ -33,7 +33,7 @@ npm run dev      # http://localhost:5173, prepares models and codex previews fir
 | `npm run build` | Type-check and build to `dist/` (service worker stamped per build) |
 | `npm run preview` | Serve the production build |
 | `npm test` | Unit and property tests (Vitest) |
-| `npm run typecheck` / `npm run lint` | TypeScript and ESLint |
+| `npm run typecheck` / `npm run lint` | TypeScript and Biome |
 | `npm run assets` | Install the 3D models into `public/models` (copies the hand-made models, converts the Quaternius ones) |
 | `npm run assets:prototypes` | Copy the models the prototypes load (render-bench, touch-ux) |
 | `npm run assets:editor` | Game editor: edit buildings (`assets/defs/`) and Model definitions (`assets/models.json`) with live validation, browse every model source, import assets |

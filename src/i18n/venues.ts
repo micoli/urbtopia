@@ -227,6 +227,10 @@ type VenueMessageKey =
   | 'venue.fixture.panel'
   | 'venue.back'
   | 'venue.build'
+  | 'venue.catalog.subtitle'
+  | 'venue.catalog.place'
+  | 'venue.catalog.funds'
+  | 'venue.fixture.return'
   | 'venue.takings'
   | 'venue.collect'
   | 'venue.earnings'
@@ -679,6 +683,10 @@ const texts: Record<Exclude<VenueMessageKey, `venue.fixture.${FixtureId}`>, read
   'factory.interior.optional': ['The Factory works without an interior; the Machines only add a bonus, capped by its Tier.', "L'usine fonctionne sans intérieur ; les machines ajoutent seulement un bonus, plafonné par son niveau."],
   'venue.back': ['Back to the city', 'Retour à la ville'],
   'venue.build': ['Build', 'Construire'],
+  'venue.catalog.subtitle': ['Fixture catalogue', 'Catalogue des équipements'],
+  'venue.catalog.place': ['Place in the room', 'Placer dans la pièce'],
+  'venue.catalog.funds': ['Insufficient funds', 'Solde insuffisant'],
+  'venue.fixture.return': ['Return to the previous panel', 'Revenir au panneau précédent'],
   'venue.takings': ['Takings', 'Recettes'],
   'venue.collect': ['Collect', 'Encaisser'],
   'venue.earnings': ['Earnings per hour', 'Gains par heure'],

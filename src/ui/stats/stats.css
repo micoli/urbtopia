@@ -52,6 +52,8 @@ button.city-stats, button.minimal-stats { cursor: pointer; color: var(--color-te
   color-scheme: dark;
 }
 
+:root[data-interface-theme='light'] .eco-dashboard { color-scheme: light; }
+
 .eco-dashboard .eco-header {
   display: flex;
   align-items: center;

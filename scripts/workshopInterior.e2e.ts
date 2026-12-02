@@ -23,8 +23,8 @@ test('the Workshop interior opens from the Workshop panel with the example set-u
   await page.getByRole('button', { name: 'Open the Workshop interior' }).click();
   const room = page.getByRole('dialog', { name: 'Manage' });
   await room.getByRole('button', { name: 'Build' }).click();
-  await room.locator('.build-section-toggle', { hasText: 'Line' }).click();
-  await expect(room.getByText('Storage bin')).toBeVisible();
+  await room.getByRole('button', { name: 'Machines', exact: true }).click();
+  await expect(room.getByRole('region', { name: 'Machines', exact: true }).getByRole('button', { name: /^Storage bin\b/ })).toBeVisible();
   await page.evaluate(async () => {
     const { venueStore } = await import('../src/store/venueStore.ts');
     venueStore.getState().selectPlaced(1);

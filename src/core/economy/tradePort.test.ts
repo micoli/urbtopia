@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseEnvelope, serializeEnvelope } from '../../persistence/envelope';
 import { createBuilding, dispatch, newGame, type Command, type GameState } from '../index';
-import { valueOf } from './items';
+import { itemValue } from './items';
 import { marketQuote } from './market';
 import { SHIP_INTERVAL_MS } from './tradePort';
 
@@ -36,7 +36,7 @@ describe('Trade port exports', () => {
     const loaded = parseEnvelope(serializeEnvelope(draft, now));
     if (!loaded.ok) throw new Error(loaded.reason);
     const departureTime = now + 60_000;
-    const expected = Math.ceil(1.25 * (marketQuote(draft, 'planks', 15, departureTime).total + valueOf('wood') * 10));
+    const expected = Math.ceil(1.25 * (marketQuote(draft, 'planks', 15, departureTime).total + itemValue('wood') * 10));
     const after = apply(loaded.state, depart, departureTime);
     expect(after.urbs - loaded.state.urbs).toBe(expected);
     expect(after.storage).toEqual({ goods: { planks: 285 }, materials: { wood: 15 } });
