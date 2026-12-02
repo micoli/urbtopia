@@ -419,7 +419,7 @@
 .tool-catalog__footer label { display: flex; align-items: center; gap: var(--space-4); }
 
 @media (max-width: 655px) {
-  body:has(.modern-flyout) .modern-rail { visibility: hidden; }
+  body:has(.modern-flyout) .modern-rail:not(.modern-venue-rail) { visibility: hidden; }
   .modern-flyout {
     inset: min(8.5rem, 27dvh) var(--modern-rail-inset) var(--modern-command-clearance);
     width: auto;

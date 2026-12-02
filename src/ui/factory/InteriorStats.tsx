@@ -6,14 +6,15 @@ import { useInteriorIndicators } from './useInteriorIndicators';
 
 interface InteriorStatsProps {
   factory: Building;
+  showUrbs?: boolean;
 }
 
 // What sits at the top of the main menu of a Factory interior: the Urbs, then in one box the Machines that are linked, the levers the building has and the power the Motors draw.
-export function InteriorStats({ factory }: InteriorStatsProps) {
+export function InteriorStats({ factory, showUrbs = true }: InteriorStatsProps) {
   const { machines, linked, power, circuits, effects } = useInteriorIndicators(factory);
   return (
     <>
-      <UrbsStat />
+      {showUrbs && <UrbsStat />}
       <div className="dock-stat dock-stat--rates">
         <span className="dock-rate" title={t(circuits === undefined ? 'factory.interior.linked' : 'factory.interior.circuits')}>
           <Icon name="production" />

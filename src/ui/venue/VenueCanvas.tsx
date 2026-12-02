@@ -20,6 +20,9 @@ interface Interior {
 // Readers and Patients are neither pleased nor annoyed: it only sets how long they stay.
 const ATTENDEE_MOOD = 0.7;
 
+// const backgroundOf = (modern: boolean, theme: 'light' | 'dark') => modern ? (theme === 'light' ? 0x647668 : 0x354940) : 0x232838;
+const backgroundOf = (modern: boolean, theme: 'light' | 'dark') => 0x354940;
+
 const interiorOf = (venueId: number): Interior | undefined => {
   const building = gameStore.getState().state.buildings.find(candidate => candidate.id === venueId);
   if (!building) return undefined;
@@ -53,10 +56,17 @@ const fixtureAt = (venueId: number, cell: Coord, fixtureId: number | null) => {
 interface VenueCanvasProps {
   venueId: number;
   venueType: FixtureVenue;
+  modern?: boolean;
 }
 
-export function VenueCanvas({ venueId, venueType }: VenueCanvasProps) {
+export function VenueCanvas({ venueId, venueType, modern = false }: VenueCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const modernLayout = useRef(modern);
+
+  useEffect(() => {
+    modernLayout.current = modern;
+    venueSceneHandle.current?.setBackground(backgroundOf(modern, prefsStore.getState().interfaceTheme));
+  }, [modern]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -68,11 +78,13 @@ export function VenueCanvas({ venueId, venueType }: VenueCanvasProps) {
     container.append(canvas);
     const scene = new VenueScene(canvas, sizeOf(initial, venueType), initial.building.tier, venueType, venueId);
     venueSceneHandle.current = scene;
+    if (modernLayout.current) scene.setBackground(backgroundOf(true, prefsStore.getState().interfaceTheme));
     scene.setPickMode(prefsStore.getState().pickMode);
     scene.setShadows(prefsStore.getState().sunShadows);
     const unsubscribePrefs = prefsStore.subscribe((prefs, previous) => {
       if (prefs.sunShadows !== previous.sunShadows) scene.setShadows(prefs.sunShadows);
       if (prefs.pickMode !== previous.pickMode) scene.setPickMode(prefs.pickMode);
+      if (modernLayout.current && prefs.interfaceTheme !== previous.interfaceTheme) scene.setBackground(backgroundOf(true, prefs.interfaceTheme));
     });
     let hovered: Coord | null = null;
     // The piece of furniture under a press, and where inside it the press landed.
@@ -187,7 +199,7 @@ export function VenueCanvas({ venueId, venueType }: VenueCanvasProps) {
         return stopMove();
       }
       const tapped = fixtureAt(venueId, cell, fixtureId);
-      selectPlaced(tapped?.id ?? null);
+      selectPlaced(tapped?.id ?? null, modernLayout.current);
       registerSelectionTap(tapped ? fixtureSelectionKey(venueId, tapped.id) : null);
     };
     sync();

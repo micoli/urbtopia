@@ -11,6 +11,7 @@ import type { FlyoutItemProps } from '../layout/FlyoutItem';
 export interface CatalogItem extends FlyoutItemProps {
   id: string;
   detail?: ReactNode;
+  thumbnail?: ReactNode;
 }
 
 export interface CatalogGroup {
@@ -24,10 +25,11 @@ interface ToolCatalogProps {
   groups: CatalogGroup[];
   initialCategory?: string;
   displayOnMap?: boolean;
+  confirmLabel?: string;
   related?: ReactNode;
 }
 
-export function ToolCatalog({ groups, initialCategory = '', displayOnMap = false, related }: ToolCatalogProps) {
+export function ToolCatalog({ groups, initialCategory = '', displayOnMap = false, confirmLabel, related }: ToolCatalogProps) {
   const id = useId();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(initialCategory);
@@ -88,7 +90,7 @@ export function ToolCatalog({ groups, initialCategory = '', displayOnMap = false
                           setSelection(selected?.id === item.id ? null : item.id);
                           setRepeat(false);
                         }}>
-                        {picture && <img src={picture} alt="" width={38} height={32} loading="lazy" />}
+                        {item.thumbnail ?? (picture && <img src={picture} alt="" width={38} height={32} loading="lazy" />)}
                         <span className="tool-catalog__label" data-tone={item.labelTone}>{item.label}</span>
                         {descriptionId && <span className="tool-catalog__details" id={descriptionId}>
                           {item.badge && <small className="flyout-badge">{item.badge}</small>}
@@ -108,17 +110,18 @@ export function ToolCatalog({ groups, initialCategory = '', displayOnMap = false
         ))}
         {count === 0 && <p>{t('catalog.empty')}</p>}
       </div>
-      {selected && <footer className="tool-catalog__footer">
-        <strong>{selected.label}</strong>
-        {selected.onChooseRepeat && <label>
+      {(selected || confirmLabel) && <footer className="tool-catalog__footer">
+        {selected && <strong>{selected.label}</strong>}
+        {selected?.onChooseRepeat && <label>
           <input type="checkbox" checked={repeat} onChange={(event) => setRepeat(event.currentTarget.checked)} />
           {t('catalog.repeat')}
         </label>}
-        <ActionButton variant="primary" onClick={() => {
+        <ActionButton variant="primary" disabled={!selected} onClick={() => {
+          if (!selected) return;
           const action = repeat && selected.onChooseRepeat ? selected.onChooseRepeat : selected.onChoose;
           resetSelection();
           action();
-        }}>{t(displayOnMap ? 'catalog.show' : 'catalog.place')}</ActionButton>
+        }}>{confirmLabel ?? t(displayOnMap ? 'catalog.show' : 'catalog.place')}</ActionButton>
       </footer>}
     </div>
   );

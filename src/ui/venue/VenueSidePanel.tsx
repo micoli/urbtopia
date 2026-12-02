@@ -1,11 +1,8 @@
 import { useStore } from 'zustand';
-import { hasFloorEngine, hasServiceInterior, isVenue, type Building } from '../../core';
+import type { Building } from '../../core';
 import { venueStore } from '../../store/venueStore';
 import { PanelHeader } from '../common/PanelHeader';
 import { VenueFixturePanel } from './VenueFixturePanel';
-import { InteriorManagement } from '../factory/InteriorManagement';
-import { InteriorStaff } from '../factory/InteriorStaff';
-import { InteriorParquet } from './InteriorParquet';
 import { VenuePanelContent } from './VenuePanelContent';
 import { useVenueFixtureExpansion } from './useVenueFixtureExpansion';
 import { VenueFixtureMiniBar } from './VenueFixtureMiniBar';
@@ -40,7 +37,7 @@ export function VenueSidePanel({ venue }: VenueSidePanelProps) {
   return (
     <aside className="side-panel">
       <PanelHeader title={title} onClose={closePanel} debugNode={venue} />
-      {panel === 'management' && !isVenue(venue) ? <InteriorManagement factory={venue} /> : panel === 'parquet' ? <InteriorParquet building={venue} /> : hasFloorEngine(venue) || hasServiceInterior(venue) ? <InteriorStaff factory={venue} /> : <VenuePanelContent venue={venue} />}
+      <VenuePanelContent venue={venue} />
     </aside>
   );
 }

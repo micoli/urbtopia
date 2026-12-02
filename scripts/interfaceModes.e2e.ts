@@ -67,6 +67,173 @@ async function scrollPanelToBottom(page: Page, body: Locator, touch: CDPSession 
   }
 }
 
+async function tapVenueCell(page: Page, mobile: boolean, x: number, y: number) {
+  const point = await page.evaluate(async ({ x, y }) => {
+    const { venueSceneHandle } = await import('../src/store/venueSceneHandle.ts');
+    const scene = venueSceneHandle.current!;
+    await scene.ready;
+    return scene.screenOfCell(x, y);
+  }, { x, y });
+  if (mobile) await page.touchscreen.tap(point.x, point.y);
+  else await page.mouse.click(point.x, point.y);
+}
+
+for (const mobile of [false, true]) {
+  test.describe(mobile ? 'modern interiors on a phone' : 'modern interiors on a desktop', () => {
+    test.use({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: mobile, isMobile: mobile });
+
+    test('places and inspects real hotel fixtures while preserving the catalogue', async ({ page }) => {
+      test.setTimeout(60_000);
+      await page.addInitScript(({ mobile }) => {
+        localStorage.setItem('urbtopia-prefs', JSON.stringify({
+          language: 'fr', interfaceMode: 'control-center', interfaceTheme: mobile ? 'dark' : 'light', pickMode: 'base',
+        }));
+        localStorage.setItem('urbtopia-demonstration-preferences', JSON.stringify({ seenTypes: ['hotel', 'home', 'workshop'], hiddenTypes: [] }));
+      }, { mobile });
+      await start(page);
+      await page.evaluate(async () => {
+        const { gameStore } = await import('../src/store/gameStore.ts');
+        const { venueStore } = await import('../src/store/venueStore.ts');
+        const { newGame, createBuilding } = await import('../src/core/index.ts');
+        const state = newGame({ seed: 'modern-interiors', now: Date.now(), tutorial: false });
+        const hotel = createBuilding(50, 'hotel', 64, 64, 0);
+        gameStore.getState().replaceState({ ...state, urbs: 100_000, buildings: [hotel], nextId: 51 });
+        venueStore.getState().open(50);
+      });
+
+      const room = page.getByRole('dialog', { name: 'Gérer', exact: true });
+      const rail = room.getByRole('navigation', { name: 'Navigation', exact: true });
+      await expect(room.locator('.modern-venue-hud').getByRole('heading', { name: 'Hôtel' })).toBeVisible();
+      await expect(room.locator('.modern-venue-hud .dock-stat__column')).toHaveCount(2);
+      const build = rail.getByRole('button', { name: 'Construire', exact: true });
+      await build.click();
+      const catalogue = room.getByRole('complementary', { name: 'Construire' });
+      const place = catalogue.getByRole('button', { name: 'Placer dans la pièce' });
+      await expect(place).toBeDisabled();
+      await expect(catalogue).toHaveCSS('background-color', mobile ? 'rgb(23, 43, 38)' : 'rgb(240, 245, 242)');
+      if (mobile) {
+        const bounds = await catalogue.boundingBox();
+        expect(bounds!.x).toBeGreaterThan(0);
+        expect(bounds!.x + bounds!.width).toBeLessThan(390);
+        expect(bounds!.y + bounds!.height).toBeLessThan(await room.locator('.venue-rotate-buttons').evaluate(element => element.getBoundingClientRect().top));
+        await expect(rail).toBeHidden();
+        await page.setViewportSize({ width: 320, height: 500 });
+        await expect(catalogue.getByRole('searchbox')).toBeInViewport();
+        await expect(place).toBeInViewport();
+        await page.setViewportSize({ width: 390, height: 844 });
+      }
+
+      const scrollable = catalogue.locator('.tool-catalog__results');
+      expect(await scrollable.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
+      const category = catalogue.getByRole('combobox', { name: 'Catégorie' });
+      await category.click();
+      await catalogue.getByRole('option', { name: 'Lits', exact: true }).click();
+      await expect(catalogue.getByRole('status')).toHaveText('3 résultats');
+      const search = catalogue.getByRole('searchbox', { name: 'Rechercher' });
+      await search.fill('lit simple');
+      await expect(catalogue.getByRole('status')).toHaveText('1 résultat');
+      const singleBed = catalogue.getByRole('button', { name: 'Lit simple', exact: true });
+      await singleBed.click();
+      await expect(singleBed).toHaveAttribute('aria-pressed', 'true');
+      await place.click();
+      await expect(catalogue).toBeHidden();
+      await expect(room.locator('.modern-venue-hint')).toContainText('Lit simple');
+
+      await tapVenueCell(page, mobile, 1, 1);
+      await expect(catalogue).toBeVisible();
+      await expect(search).toHaveValue('lit simple');
+      await expect(place).toBeDisabled();
+      await tapVenueCell(page, mobile, 1, 1);
+      const detail = room.getByRole('complementary', { name: 'Équipement' });
+      await expect(detail.getByRole('heading', { name: 'Lit simple' })).toBeVisible();
+      await expect(detail.getByRole('button', { name: 'Déplacer' })).toBeVisible();
+      if (mobile) {
+        await expect(catalogue).toBeHidden();
+        await detail.getByRole('button', { name: 'Revenir au panneau précédent' }).click();
+      } else {
+        await expect(catalogue).toBeVisible();
+        const [left, right] = await Promise.all([catalogue.boundingBox(), detail.boundingBox()]);
+        expect(left!.x + left!.width).toBeLessThan(right!.x);
+        await detail.getByRole('button', { name: 'Fermer' }).click();
+      }
+      await expect(search).toHaveValue('lit simple');
+
+      const radial = room.getByRole('button', { name: 'Ouvrir le menu' });
+      await radial.click();
+      await expect(rail).toBeHidden();
+      const menu = room.getByRole('navigation', { name: 'Menu radial' });
+      const openCodex = menu.getByRole('button', { name: 'Codex' });
+      await expect(openCodex).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(catalogue).toBeVisible();
+      await radial.click();
+      await openCodex.click();
+      const codex = page.getByRole('dialog', { name: 'Codex', exact: true });
+      await expect(codex).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(codex).toBeHidden();
+      await expect(catalogue).toBeVisible();
+      await radial.click();
+      await menu.getByRole('button', { name: 'Ville', exact: true }).click();
+      await expect(room).toBeHidden();
+    });
+  });
+}
+
+test('Belvédère uses the contextual actions and indicators of each interior', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.addInitScript(() => {
+    localStorage.setItem('urbtopia-prefs', JSON.stringify({ language: 'fr', interfaceMode: 'belvedere', autoOpenSelection: false }));
+    localStorage.setItem('urbtopia-demonstration-preferences', JSON.stringify({ seenTypes: ['home', 'workshop', 'hospital', 'taxOffice'], hiddenTypes: [] }));
+  });
+  await start(page);
+  await page.evaluate(async () => {
+    const { gameStore } = await import('../src/store/gameStore.ts');
+    const { venueStore } = await import('../src/store/venueStore.ts');
+    const { newGame, createBuilding, interiorExampleOf } = await import('../src/core/index.ts');
+    const state = newGame({ seed: 'contextual-interiors', now: Date.now(), tutorial: false });
+    const fixtures = interiorExampleOf('workshop')!.fixtures.map((piece, index) => ({ id: index + 1, ...piece }));
+    const workshop = { ...createBuilding(50, 'workshop', 64, 64, 0), interior: { fixtures, nextFixtureId: fixtures.length + 1 } };
+    const buildings = [workshop, createBuilding(51, 'home', 70, 64, 0), createBuilding(52, 'hospital', 78, 64, 0), createBuilding(53, 'taxOffice', 86, 64, 0)];
+    gameStore.getState().replaceState({ ...state, urbs: 100_000, buildings, nextId: 54 });
+    venueStore.getState().open(50);
+  });
+  const room = page.getByRole('dialog', { name: 'Gérer', exact: true });
+  const rail = room.getByRole('navigation', { name: 'Navigation', exact: true });
+  const hud = room.locator('.modern-venue-hud');
+  await expect(hud.getByRole('heading', { name: 'Atelier' })).toBeVisible();
+  await expect(rail.getByRole('button', { name: 'Événements' })).toHaveCount(0);
+  const breaker = rail.getByRole('button', { name: 'Disjoncteur' });
+  await expect(breaker).toHaveAttribute('aria-pressed', 'true');
+  await breaker.click();
+  await expect(breaker).toHaveAttribute('aria-pressed', 'false');
+  await rail.getByRole('button', { name: 'Construire' }).click();
+  await page.evaluate(async () => {
+    const { venueStore } = await import('../src/store/venueStore.ts');
+    venueStore.getState().selectPlaced(1, true);
+  });
+  const mini = room.locator('.modern-venue-mini');
+  await expect(mini).toBeVisible();
+  await mini.getByRole('button').click();
+  await expect(room.getByRole('complementary', { name: 'Équipement' })).toBeVisible();
+  await expect(room.getByRole('complementary', { name: 'Construire' })).toBeHidden();
+
+  for (const [id, title, stat, hasStaff] of [
+    [51, 'Logement', 'Confort', false],
+    [52, 'Hôpital', 'Qualité', true],
+    [53, 'Hôtel des impôts', 'Prochaine collecte', true],
+  ] as const) {
+    await page.evaluate(async (venueId) => {
+      const { venueStore } = await import('../src/store/venueStore.ts');
+      venueStore.getState().open(venueId);
+    }, id);
+    await expect(hud.getByRole('heading', { name: title })).toBeVisible();
+    await expect(hud.getByText(stat, { exact: false })).toBeVisible();
+    await expect(rail.getByRole('button', { name: 'Personnel' })).toHaveCount(hasStaff ? 1 : 0);
+    await expect(rail.getByRole('button', { name: 'Parquet' })).toBeVisible();
+  }
+});
+
 for (const mobile of [false, true]) {
   test.describe(mobile ? 'interface modes on a phone' : 'interface modes on a desktop', () => {
     test.use({ viewport: mobile ? { width: 320, height: 800 } : { width: 1280, height: 900 }, hasTouch: mobile, isMobile: mobile });

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { CloseButton } from './CloseButton';
 import { CopyJsonButton } from './CopyJsonButton';
+import { Icon } from './Icon';
+import { IconButton } from './IconButton';
 
 interface PanelHeaderProps {
     icon?: ReactNode;
@@ -8,11 +10,12 @@ interface PanelHeaderProps {
     subtitle?: ReactNode;
     onClose: () => void;
     actions?: ReactNode;
+    backLabel?: string;
     // The node the panel shows: with the debug preference on, a button copies it as JSON.
     debugNode?: unknown;
 }
 
-export function PanelHeader({ icon, title, subtitle, onClose, debugNode, actions }: PanelHeaderProps) {
+export function PanelHeader({ icon, title, subtitle, onClose, debugNode, actions, backLabel }: PanelHeaderProps) {
     return (
         <header className="side-panel-header">
             <div className="side-panel-header__identity">
@@ -25,7 +28,9 @@ export function PanelHeader({ icon, title, subtitle, onClose, debugNode, actions
             <div className="side-panel-header__actions">
                 {debugNode === undefined ? null : <CopyJsonButton node={debugNode} />}
                 {actions}
-                <CloseButton onClick={onClose} />
+                {backLabel
+                    ? <IconButton label={backLabel} className="panel-close" onClick={onClose}><Icon name="arrowLeft" /></IconButton>
+                    : <CloseButton onClick={onClose} />}
             </div>
         </header>
     );
