@@ -108,8 +108,19 @@ for (const mobile of [false, true]) {
       await expect(room.locator('.modern-venue-hud .dock-stat__column')).toHaveCount(2);
       await expect(radial).toHaveCount(0);
       await expect(rail.getByRole('button', { name: 'Ville', exact: true })).toHaveCSS('border-top-width', '0px');
-      await expect(rail.getByRole('button', { name: 'Codex', exact: true })).toBeVisible();
+      const railCodex = rail.getByRole('button', { name: 'Codex', exact: true });
+      await expect(railCodex).toBeVisible();
+      await expect(railCodex.locator('img')).toHaveAttribute('src', /\/codex\.png$/);
+      const breaker = rail.getByRole('button', { name: 'Disjoncteur' });
+      await expect(breaker).toHaveAttribute('aria-pressed', 'true');
+      await expect(breaker).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(breaker).toHaveCSS('box-shadow', 'none');
+      await expect(breaker.locator('img')).toHaveAttribute('src', /interior-domestic-switch-on\.png$/);
+      await breaker.click();
+      await expect(breaker.locator('img')).toHaveAttribute('src', /interior-domestic-switch-off\.png$/);
+      await breaker.click();
       const build = rail.getByRole('button', { name: 'Construire', exact: true });
+      await expect(build.locator('img')).toHaveAttribute('src', /interior-build-place\.png$/);
       await build.click();
       const catalogue = room.getByRole('complementary', { name: 'Construire' });
       const place = catalogue.getByRole('button', { name: 'Placer dans la pièce' });
@@ -151,6 +162,9 @@ for (const mobile of [false, true]) {
       const detail = room.getByRole('complementary', { name: 'Équipement' });
       await expect(detail.getByRole('heading', { name: 'Lit simple' })).toBeVisible();
       await expect(detail.getByRole('button', { name: 'Déplacer' })).toBeVisible();
+      const floatingMove = room.locator('.venue-fixture-toolbar').getByRole('button', { name: 'Déplacer' });
+      await expect(floatingMove).toBeVisible();
+      await floatingMove.click({ trial: true });
       if (mobile) {
         await expect(catalogue).toBeHidden();
         await detail.getByRole('button', { name: 'Revenir au panneau précédent' }).click();
@@ -172,6 +186,8 @@ for (const mobile of [false, true]) {
       const menu = room.getByRole('navigation', { name: 'Menu radial' });
       const openCodex = menu.getByRole('button', { name: 'Codex' });
       await expect(openCodex).toBeVisible();
+      await expect(openCodex.locator('img')).toHaveAttribute('src', /\/codex\.png$/);
+      await expect.poll(() => openCodex.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       await page.keyboard.press('Escape');
       await expect(catalogue).toBeVisible();
       await radial.click();
@@ -213,8 +229,10 @@ test('Belvédère uses the contextual actions and indicators of each interior', 
   await expect(rail.getByRole('button', { name: 'Événements' })).toHaveCount(0);
   const breaker = rail.getByRole('button', { name: 'Disjoncteur' });
   await expect(breaker).toHaveAttribute('aria-pressed', 'true');
+  await expect(breaker.locator('img')).toHaveAttribute('src', /interior-industrial-switch-on\.png$/);
   await breaker.click();
   await expect(breaker).toHaveAttribute('aria-pressed', 'false');
+  await expect(breaker.locator('img')).toHaveAttribute('src', /interior-industrial-switch-off\.png$/);
   await rail.getByRole('button', { name: 'Construire' }).click();
   await page.evaluate(async () => {
     const { venueStore } = await import('../src/store/venueStore.ts');

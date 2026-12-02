@@ -60,6 +60,12 @@
   max-height: calc(100dvh - var(--venue-top) - var(--venue-controls-clearance));
 }
 
+.modern-venue .modern-venue-rail .dock-button[data-action='breaker'][aria-pressed='true'] {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
 .modern-venue .modern-radial-trigger {
   position: absolute;
   inset: auto var(--venue-right) var(--venue-bottom) auto;
@@ -119,7 +125,6 @@
 }
 
 .modern-venue-panel[hidden] { display: none; }
-.modern-venue:has(.modern-venue-panel--inspector) .venue-fixture-toolbar { display: none; }
 .modern-venue-panel[data-beside='true'] { width: var(--venue-panel-width); }
 .modern-venue-panel--primary[data-beside='true'] { right: calc(var(--venue-panel-right) + var(--venue-panel-width) + var(--space-8)); }
 .modern-venue-panel > .side-panel-header { padding: var(--space-10); border-bottom: 1px solid var(--modern-line); }

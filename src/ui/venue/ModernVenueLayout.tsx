@@ -15,7 +15,7 @@ import { VenueFixtureMiniBar } from './VenueFixtureMiniBar';
 import { VenueFixturePanel } from './VenueFixturePanel';
 import { VenuePanelContent } from './VenuePanelContent';
 import { VenuePlacementHint } from './VenuePlacementHint';
-import { toggleInteriorBreaker, venueActionsOf } from './venueActions';
+import { interiorBreakerImage, toggleInteriorBreaker, venueActionsOf } from './venueActions';
 import { useVenueFixtureExpansion } from './useVenueFixtureExpansion';
 import { useVenueFraming } from './useVenueFraming';
 
@@ -40,7 +40,7 @@ export function ModernVenueLayout({ venue, mode }: ModernVenueLayoutProps) {
   const actions = venueActionsOf(panel, togglePanel, close, venue.type, kind);
   if (hasProductionInterior(venue) || isVenue(venue)) {
     actions.splice(-2, 0, {
-      id: 'breaker', icon: 'power', label: t('interior.breaker'), pressed: !venue.breakerOff, disabled: false, guided: false,
+      id: 'breaker', icon: 'power', image: interiorBreakerImage(venue), label: t('interior.breaker'), pressed: !venue.breakerOff, disabled: false, guided: false,
       onClick: () => toggleInteriorBreaker(venue),
     });
   }
