@@ -327,7 +327,7 @@ for (const mobile of [false, true]) {
       await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
       await expect(rail).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       await expect(hud).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-      await expect(page.locator('.modern-city-hud__row')).toHaveCount(3);
+      await expect(page.locator('.modern-city-hud__row')).toHaveCount(2);
       await expect(page.locator('.scene-canvas')).toHaveAttribute('data-test-kept', 'yes');
       await page.getByRole('navigation', { name: 'Navigation' }).getByRole('button', { name: 'Construire', exact: true }).click();
       const catalog = page.getByRole('complementary', { name: 'Construire' });
@@ -834,7 +834,7 @@ for (const mobile of [false, true]) {
       const closeSearch = search.getByRole('button', { name: 'Fermer la recherche de bâtiments' });
       await expect(hud).toHaveCSS('top', mobile ? '10px' : '16px');
       await expect(hud).toHaveCSS('left', mobile ? '10px' : '16px');
-      await expect(hudRows).toHaveCount(3);
+      await expect(hudRows).toHaveCount(2);
       for (const row of await hudRows.all()) {
         await expect(row).toHaveCSS('padding', mobile ? '6px 8px' : '8px 10px');
       }
@@ -857,7 +857,7 @@ for (const mobile of [false, true]) {
       await expect(pending).toHaveText('+0');
       await expect(search).toHaveCount(0);
 
-      await hud.getByLabel(/^Électricité/).dblclick();
+      await hud.getByLabel(/°C$/).dblclick();
       await expect(search).toBeVisible();
       const hudBounds = (await hud.boundingBox())!;
       const searchBounds = (await search.boundingBox())!;

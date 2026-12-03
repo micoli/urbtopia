@@ -148,10 +148,10 @@
 }
 
 :root[data-layout='modern'] .building-search-panel {
-  top: 8.5rem;
+  top: 7rem;
   left: max(var(--modern-hud-inset), env(safe-area-inset-left));
   width: min(20rem, calc(100vw - var(--modern-rail-width) - 3 * var(--modern-rail-inset)));
-  max-height: calc(100dvh - 8.5rem - var(--modern-command-clearance));
+  max-height: calc(100dvh - 7rem - var(--modern-command-clearance));
 }
 
 .modern-city-hud__row:first-child { flex-wrap: nowrap; column-gap: var(--space-6); }
@@ -170,7 +170,7 @@
 .modern-city-hud__row > div { white-space: nowrap; }
 .modern-city-hud__row--metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  grid-template-columns: repeat(4, minmax(max-content, 1fr));
 }
 
 .modern-city-hud .dock-stat--split {
