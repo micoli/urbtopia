@@ -412,7 +412,7 @@
   width: 40px;
   height: 24px;
   border-radius: var(--radius-pill);
-  background: var(--white-a20);
+  background: var(--color-switch-off);
 }
 
 .switch-field__track::after {

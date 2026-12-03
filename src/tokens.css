@@ -51,6 +51,8 @@
   --white-a85: rgba(255, 255, 255, 0.85);
   --white-a90: rgba(255, 255, 255, 0.9);
 
+  --color-switch-off: var(--white-a20);
+
   /* Dark overlays */
   --black-a08: rgba(0, 0, 0, 0.08);
   --black-a25: rgba(0, 0, 0, 0.25);
@@ -289,6 +291,7 @@
   --tab-divider: #d7dddb;
   --tab-hover: #9db8ab;
   --tab-active: #148052;
+  --color-switch-off: var(--black-a45);
   --white-a07: var(--black-a08);
   --white-a14: var(--black-a08);
   --white-a18: var(--black-a25);
