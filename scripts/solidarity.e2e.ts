@@ -18,9 +18,12 @@ for (const mobile of [false, true]) {
       });
       const row = page.locator('.market-row');
       await row.getByRole('button', { name: 'Donner', exact: true }).click();
-      await expect(row.locator('input, select')).toHaveCount(0);
       const quantity = row.getByRole('group', { name: 'Quantité à donner' });
       await expect(quantity.getByRole('button', { name: 'Quantité à donner −' })).toBeDisabled();
+      const typed = quantity.getByRole('spinbutton', { name: 'Quantité à donner' });
+      await typed.fill('50');
+      await expect(typed).toHaveValue('20');
+      await typed.fill('1');
       await quantity.getByRole('button', { name: 'Quantité à donner +' }).click();
       await expect(row).toContainText('Valeur du don : 160');
       await expect(row).toContainText('Solidarité ajoutée : 19:12:00');
