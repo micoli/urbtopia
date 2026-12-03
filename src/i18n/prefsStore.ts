@@ -11,6 +11,8 @@ export const INTERFACE_THEMES = ['light', 'dark'] as const;
 export type InterfaceTheme = (typeof INTERFACE_THEMES)[number];
 export const INTERFACE_NAVIGATIONS = ['rail', 'radial'] as const;
 export type InterfaceNavigation = (typeof INTERFACE_NAVIGATIONS)[number];
+export const INTERFACE_HANDS = ['right', 'left'] as const;
+export type InterfaceHand = (typeof INTERFACE_HANDS)[number];
 // How the pedestrians of the map are drawn: as stick figures, or as the avatars of the players.
 export type PedestrianModel = 'stickman' | 'avatar';
 
@@ -23,6 +25,7 @@ export interface Prefs {
   interfaceMode: InterfaceMode;
   interfaceTheme: InterfaceTheme;
   interfaceNavigation: InterfaceNavigation;
+  interfaceHand: InterfaceHand;
   interfacePins: InterfaceDestination[];
   traffic: boolean;
   pedestrians: boolean;
@@ -89,7 +92,7 @@ export function defaultLanguage(browserLanguage: string | undefined): Language {
 }
 
 export function parsePrefs(raw: string | null, browserLanguage?: string): Prefs {
-  const fallback: Prefs = { language: defaultLanguage(browserLanguage), layout: 'C', interfaceMode: 'legacy', interfaceTheme: 'dark', interfaceNavigation: 'rail', interfacePins: interfacePinsOf(undefined), traffic: true, pedestrians: true, pedestrianModel: 'stickman', trafficDensity: 'normal', pedestrianDensity: 'normal', confirmSale: true, showReach: true, autoOpenSelection: true, floatingMenu: true, floatingMove: true, floatingRotate: true, floatingRepair: true, floatingSell: true, floatingSellBuilding: true, floatingCollect: true, floatingInterior: true, floatingRadial: false, floatingShowDisabled: false, showProductionPreview: true, showRecipeStock: false, showAutoProductionBadge: false, showTaxBadges: true, taxBadgeThreshold: 20, managementTabs: true, debug: false, pickMode: '3d', debugOffsetX: 0, debugOffsetY: 0, alwaysDay: false, fineRotation: false, sunShadows: true, shinyModels: true, objectShadows: false, signInPrompt: true, advisor: false, advisorSuggestionsOpen: true, advisorContextLevel: DEFAULT_CONTEXT_LEVEL, serviceCoverageType: 'school', matchSpeed: 1, codexFavorites: [] };
+  const fallback: Prefs = { language: defaultLanguage(browserLanguage), layout: 'C', interfaceMode: 'legacy', interfaceTheme: 'dark', interfaceNavigation: 'rail', interfaceHand: 'right', interfacePins: interfacePinsOf(undefined), traffic: true, pedestrians: true, pedestrianModel: 'stickman', trafficDensity: 'normal', pedestrianDensity: 'normal', confirmSale: true, showReach: true, autoOpenSelection: true, floatingMenu: true, floatingMove: true, floatingRotate: true, floatingRepair: true, floatingSell: true, floatingSellBuilding: true, floatingCollect: true, floatingInterior: true, floatingRadial: false, floatingShowDisabled: false, showProductionPreview: true, showRecipeStock: false, showAutoProductionBadge: false, showTaxBadges: true, taxBadgeThreshold: 20, managementTabs: true, debug: false, pickMode: '3d', debugOffsetX: 0, debugOffsetY: 0, alwaysDay: false, fineRotation: false, sunShadows: true, shinyModels: true, objectShadows: false, signInPrompt: true, advisor: false, advisorSuggestionsOpen: true, advisorContextLevel: DEFAULT_CONTEXT_LEVEL, serviceCoverageType: 'school', matchSpeed: 1, codexFavorites: [] };
   if (raw === null) return fallback;
   try {
     const parsed = JSON.parse(raw) as Partial<Prefs>;
@@ -99,6 +102,7 @@ export function parsePrefs(raw: string | null, browserLanguage?: string): Prefs 
       interfaceMode: INTERFACE_MODES.find(mode => mode === parsed.interfaceMode) ?? fallback.interfaceMode,
       interfaceTheme: INTERFACE_THEMES.find(theme => theme === parsed.interfaceTheme) ?? fallback.interfaceTheme,
       interfaceNavigation: INTERFACE_NAVIGATIONS.find(mode => mode === parsed.interfaceNavigation) ?? fallback.interfaceNavigation,
+      interfaceHand: INTERFACE_HANDS.find(hand => hand === parsed.interfaceHand) ?? fallback.interfaceHand,
       interfacePins: interfacePinsOf(parsed.interfacePins),
       traffic: typeof parsed.traffic === 'boolean' ? parsed.traffic : fallback.traffic,
       pedestrians: typeof parsed.pedestrians === 'boolean' ? parsed.pedestrians : fallback.pedestrians,
@@ -158,16 +162,16 @@ function readStored(): string | null {
   }
 }
 
-function writeStored({ language, layout, interfaceMode, interfaceTheme, interfaceNavigation, interfacePins, traffic, pedestrians, pedestrianModel, trafficDensity, pedestrianDensity, confirmSale, showReach, autoOpenSelection, floatingMenu, floatingMove, floatingRotate, floatingRepair, floatingSell, floatingSellBuilding, floatingCollect, floatingInterior, floatingRadial, floatingShowDisabled, showProductionPreview, showRecipeStock, showAutoProductionBadge, showTaxBadges, taxBadgeThreshold, managementTabs, debug, pickMode, debugOffsetX, debugOffsetY, alwaysDay, fineRotation, sunShadows, shinyModels, objectShadows, signInPrompt, advisor, advisorSuggestionsOpen, advisorContextLevel, serviceCoverageType, matchSpeed, codexFavorites }: Prefs): void {
+function writeStored({ language, layout, interfaceMode, interfaceTheme, interfaceNavigation, interfaceHand, interfacePins, traffic, pedestrians, pedestrianModel, trafficDensity, pedestrianDensity, confirmSale, showReach, autoOpenSelection, floatingMenu, floatingMove, floatingRotate, floatingRepair, floatingSell, floatingSellBuilding, floatingCollect, floatingInterior, floatingRadial, floatingShowDisabled, showProductionPreview, showRecipeStock, showAutoProductionBadge, showTaxBadges, taxBadgeThreshold, managementTabs, debug, pickMode, debugOffsetX, debugOffsetY, alwaysDay, fineRotation, sunShadows, shinyModels, objectShadows, signInPrompt, advisor, advisorSuggestionsOpen, advisorContextLevel, serviceCoverageType, matchSpeed, codexFavorites }: Prefs): void {
   try {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({ language, layout, interfaceMode, interfaceTheme, interfaceNavigation, interfacePins, traffic, pedestrians, pedestrianModel, trafficDensity, pedestrianDensity, confirmSale, showReach, autoOpenSelection, floatingMenu, floatingMove, floatingRotate, floatingRepair, floatingSell, floatingSellBuilding, floatingCollect, floatingInterior, floatingRadial, floatingShowDisabled, showProductionPreview, showRecipeStock, showAutoProductionBadge, showTaxBadges, taxBadgeThreshold, managementTabs, debug, pickMode, debugOffsetX, debugOffsetY, alwaysDay, fineRotation, sunShadows, shinyModels, objectShadows, signInPrompt, advisor, advisorSuggestionsOpen, advisorContextLevel, serviceCoverageType, matchSpeed, codexFavorites }));
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ language, layout, interfaceMode, interfaceTheme, interfaceNavigation, interfaceHand, interfacePins, traffic, pedestrians, pedestrianModel, trafficDensity, pedestrianDensity, confirmSale, showReach, autoOpenSelection, floatingMenu, floatingMove, floatingRotate, floatingRepair, floatingSell, floatingSellBuilding, floatingCollect, floatingInterior, floatingRadial, floatingShowDisabled, showProductionPreview, showRecipeStock, showAutoProductionBadge, showTaxBadges, taxBadgeThreshold, managementTabs, debug, pickMode, debugOffsetX, debugOffsetY, alwaysDay, fineRotation, sunShadows, shinyModels, objectShadows, signInPrompt, advisor, advisorSuggestionsOpen, advisorContextLevel, serviceCoverageType, matchSpeed, codexFavorites }));
   } catch {
     // Preferences are a convenience: the game works without storing them.
   }
 }
 
 // Preferences that describe the device (screen layout, graphics quality, crowd, pointer calibration): they stay on it and never ride in the save.
-export const DEVICE_PREF_KEYS = ['layout', 'interfaceMode', 'interfaceTheme', 'interfaceNavigation', 'interfacePins', 'traffic', 'pedestrians', 'trafficDensity', 'pedestrianDensity', 'sunShadows', 'shinyModels', 'objectShadows', 'pickMode', 'debug', 'debugOffsetX', 'debugOffsetY'] as const satisfies readonly (keyof Prefs)[];
+export const DEVICE_PREF_KEYS = ['layout', 'interfaceMode', 'interfaceTheme', 'interfaceNavigation', 'interfaceHand', 'interfacePins', 'traffic', 'pedestrians', 'trafficDensity', 'pedestrianDensity', 'sunShadows', 'shinyModels', 'objectShadows', 'pickMode', 'debug', 'debugOffsetX', 'debugOffsetY'] as const satisfies readonly (keyof Prefs)[];
 
 export function isDevicePref(key: string): boolean {
   return (DEVICE_PREF_KEYS as readonly string[]).includes(key);
@@ -185,6 +189,7 @@ export interface PrefsStore extends Prefs {
   setInterfaceMode: (mode: InterfaceMode) => void;
   setInterfaceTheme: (theme: InterfaceTheme) => void;
   setInterfaceNavigation: (navigation: InterfaceNavigation) => void;
+  setInterfaceHand: (hand: InterfaceHand) => void;
   setInterfacePins: (pins: InterfaceDestination[]) => void;
   setTraffic: (traffic: boolean) => void;
   setPedestrians: (pedestrians: boolean) => void;
@@ -256,6 +261,10 @@ export const prefsStore = createStore<PrefsStore>((set, get) => ({
   },
   setInterfaceNavigation: (interfaceNavigation) => {
     set({ interfaceNavigation });
+    writeStored(get());
+  },
+  setInterfaceHand: (interfaceHand) => {
+    set({ interfaceHand });
     writeStored(get());
   },
   setInterfacePins: (pins) => {
