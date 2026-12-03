@@ -259,7 +259,7 @@
 }
 .challenge-line .item-icon { width: 32px; height: 32px; }
 .item-label { display: inline-flex; align-items: center; gap: var(--space-8); min-width: 0; }
-.item-label .item-icon { width: 28px; height: 28px; }
+.item-label .item-icon { flex: none; width: 28px; height: 28px; }
 
 .note--warn {
   color: var(--color-warning);
@@ -456,6 +456,8 @@
 
 .dropdown { position: relative; display: inline-block; min-width: 180px; max-width: 100%; }
 .dropdown-trigger > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown-trigger .item-label { max-width: 100%; vertical-align: middle; }
+.dropdown-trigger .item-label > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dropdown--fill { display: block; }
 .dropdown-trigger {
   display: flex;
@@ -476,6 +478,7 @@
 .dropdown-trigger:disabled { opacity: 0.45; cursor: not-allowed; }
 .dropdown-trigger:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 .dropdown-list {
+  box-sizing: border-box;
   position: absolute;
   z-index: 5;
   top: calc(100% + 4px);
