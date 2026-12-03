@@ -449,7 +449,8 @@
 .eco-header .panel-close { flex-shrink: 0; }
 .eco-number-field { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-12); margin: var(--space-12) 0; font-size: var(--font-size-md); }
 .eco-number-field > label { flex: 1; }
-.eco-number-control { display: flex; align-items: center; gap: var(--space-4); }
+.eco-number-control { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-4); }
+.eco-number-shortcuts { display: flex; gap: var(--space-4); }
 .eco-number-value { box-sizing: border-box; width: 4.5em; min-height: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--white-a20); border-radius: var(--radius-md); background: var(--white-a08); color: inherit; font: inherit; font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; }
 .eco-number-value::-webkit-inner-spin-button, .eco-number-value::-webkit-outer-spin-button { appearance: none; margin: 0; }
 
