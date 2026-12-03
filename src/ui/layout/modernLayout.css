@@ -11,7 +11,7 @@
   box-shadow: inset 0 0 0 1px var(--tab-divider);
 }
 
-:root[data-layout='modern'] :is(.modern-flyout, .modern-selection, .modern-selection-mini, .modern-more, .building-search-panel, .eco-dashboard, .codex-dialog, .window-backdrop > .dialog) {
+:root[data-layout='modern'] .window-surface {
   --color-text: var(--modern-ink);
   --color-text-muted: var(--modern-muted);
   --modern-window-background: var(--modern-paper);
@@ -30,7 +30,7 @@
   --color-text-muted: var(--game-tab-muted);
 }
 
-:root[data-layout='modern'][data-interface-theme='light'] :is(.modern-selection, .eco-dashboard, .codex-dialog, .window-backdrop > .dialog):has(.tabs:not([hidden])) {
+:root[data-layout='modern'][data-interface-theme='light'] .window-surface:has(.tabs:not([hidden])) {
   --modern-window-background: var(--color-surface-solid);
 }
 

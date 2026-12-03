@@ -22,7 +22,7 @@ export function DistrictScreen({ building }: DistrictScreenProps) {
   const view = useDistrictGame(building);
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null);
   return (
-    <Dialog className="district-backdrop">
+    <Dialog className="district-backdrop" size="board" layout="column">
       <Dialog.Title>{t('district.title')}</Dialog.Title>
       <Dialog.Body>
         <div className="district-screen">

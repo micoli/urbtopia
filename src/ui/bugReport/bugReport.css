@@ -58,15 +58,6 @@
   font-size: var(--font-size-sm);
 }
 
-@media (min-width: 601px) {
-  .bug-report-dialog .dialog {
-    width: min(560px, 80vw);
-    max-height: calc(100dvh - var(--space-24));
-    overflow-y: auto;
-    box-sizing: border-box;
-  }
-}
-
 .bug-report-row {
   display: flex;
   align-items: center;

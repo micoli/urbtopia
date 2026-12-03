@@ -1,11 +1,3 @@
-.district-backdrop .dialog {
-  position: relative;
-  width: min(96vw, 52rem);
-  max-height: 96dvh;
-  display: flex;
-  flex-direction: column;
-}
-
 .district-screen {
   display: flex;
   flex-direction: column;

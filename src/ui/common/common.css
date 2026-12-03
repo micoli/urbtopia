@@ -291,20 +291,13 @@
   z-index: 30;
 }
 
+/* Large modal surfaces stay opaque: blurring a wide area over the animated scene costs a repaint every frame. */
 .dialog {
   width: min(360px, 90vw);
   padding: var(--space-16);
   border-radius: var(--radius-2xl);
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   color: var(--color-text);
-}
-
-.release-notes-dialog .dialog {
-  width: min(480px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 .release-notes-body {
@@ -325,14 +318,6 @@
 .release-notes-body ul {
   margin: 0 0 var(--space-12);
   padding-left: 18px;
-}
-
-.credits-dialog .dialog {
-  width: min(480px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 .banner,

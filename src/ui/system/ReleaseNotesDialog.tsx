@@ -23,7 +23,7 @@ export function ReleaseNotesDialog({ notes, index, language, refreshing = false,
   if (!note) return null;
 
   return (
-    <Dialog className="release-notes-dialog">
+    <Dialog className="release-notes-dialog" size="md" layout="column">
       <Dialog.Title>{t('releaseNotes.title')}</Dialog.Title>
       <Dialog.Body>
         <div className="release-notes-body">

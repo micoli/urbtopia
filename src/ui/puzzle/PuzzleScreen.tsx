@@ -21,7 +21,7 @@ interface PuzzleScreenProps {
 export function PuzzleScreen({ puzzle }: PuzzleScreenProps) {
   const view = usePuzzleGame(puzzle);
   return (
-    <Dialog className="puzzle-backdrop">
+    <Dialog className="puzzle-backdrop" size="boardWide" layout="column">
       <Dialog.Title>{t('puzzle.title')}</Dialog.Title>
       <Dialog.Body>
         <div className="puzzle-screen">

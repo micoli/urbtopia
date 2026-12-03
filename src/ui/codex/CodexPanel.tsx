@@ -165,7 +165,7 @@ export function CodexPanel() {
 
   return (
     <dialog className="codex-backdrop" data-expanded-window={expansion.fullscreen || undefined} onKeyDownCapture={expansion.onKeyDownCapture} ref={dialog} role="dialog" aria-labelledby={heading} aria-modal="true" onCancel={event => { event.preventDefault(); if (!expansion.reduce(event.currentTarget)) close(); }} {...backdrop} onKeyDown={event => event.stopPropagation()}>
-      <div className="codex-dialog">
+      <div className="codex-dialog window-surface">
         <header className="codex-header">
           <h2 id={heading}>{t('codex.title')}</h2>
           <div className="codex-header-actions">

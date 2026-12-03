@@ -108,15 +108,6 @@
   border-top: 1px solid var(--white-a15);
 }
 
-.show-title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  margin: 0 0 var(--space-8);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-}
-
 .artist-choice {
   display: flex;
   flex-direction: column;
@@ -430,14 +421,6 @@
   .tourism-row .progress-bar {
     grid-column: 1 / -1;
   }
-}
-
-.show-dialog .dialog {
-  width: min(480px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 .show-dialog-body {

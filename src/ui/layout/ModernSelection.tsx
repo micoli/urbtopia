@@ -23,12 +23,12 @@ export function ModernSelection({ mode }: { mode: Exclude<InterfaceMode, 'legacy
 
   if (!key) return null;
   if (!expanded || collapsedKey === key) {
-    return <div className="side-panel-mini modern-selection-mini">
+    return <div className="side-panel-mini modern-selection-mini window-surface">
       <SelectionMiniBar showSummary onExpand={() => { setCollapsedKey(null); expand(); }} />
     </div>;
   }
   return (
-    <aside className="side-panel modern-selection">
+    <aside className="side-panel modern-selection window-surface">
       <SelectionContentPanel layout={mode} headerActions={
         <>
           <IconButton label={t('interface.selection.center')} onClick={() => {

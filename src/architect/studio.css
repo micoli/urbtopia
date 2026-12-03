@@ -44,8 +44,6 @@
 .studio-saved__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
 .studio-thumb { flex: none; width: 6rem; height: 4.5rem; border-radius: var(--radius-md); background: var(--white-a08); object-fit: contain; }
 .studio-hint { margin: var(--space-6) 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
-.studio-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: var(--space-8); }
-.studio-kpis > div { padding: var(--space-8); border-radius: var(--radius-md); background: var(--white-a08); font-weight: var(--font-weight-semibold); }
 .studio-colour { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--space-8); align-items: center; margin: var(--space-6) 0; }
 .studio-tree.dropdown-list { max-height: min(26rem, 60dvh); }
 .studio-tree .studio-accordion { margin-top: 0; }

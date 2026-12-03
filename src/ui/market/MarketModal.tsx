@@ -40,7 +40,7 @@ function MarketModalDialog() {
   if (!open) return null;
   return (
     <div className="dialog-backdrop window-backdrop market-window-backdrop" {...backdrop}>
-      <div className="dialog market-dialog" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title}>
+      <div className="dialog market-dialog window-surface" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title}>
         <PanelHeader icon={icon} title={title} subtitle={subtitle} onClose={close} />
         {modern ? (
           eventWindow ? <div className="market-activities"><EventsContent modern annualEvents={<OpenAnnualEvents />} /></div>

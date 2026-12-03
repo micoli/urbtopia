@@ -244,8 +244,7 @@
   touch-action: none;
 }
 
-.venue-build h3,
-.venue-takings h3 {
+.venue-build h3 {
   margin: 0 0 var(--space-6);
   font-size: 0.95rem;
 }
@@ -342,24 +341,9 @@
   left: calc(50% + 40px);
 }
 
-.staff-badge {
-  padding: 1px var(--space-6);
-  border-radius: var(--radius-md);
-  background: var(--color-info-a25);
-  font-size: var(--font-size-xs);
-  white-space: nowrap;
-}
-
 .interior-example {
   --example-tile: 66px;
   --example-max-height: 40vh;
-}
-
-.interior-example .dialog {
-  width: min(480px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  overflow-y: auto;
-  box-sizing: border-box;
 }
 
 .interior-example__grid {

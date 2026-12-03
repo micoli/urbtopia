@@ -81,7 +81,7 @@ export function ModernVenueLayout({ venue, mode }: ModernVenueLayoutProps) {
         </aside>
       )}
       {showMini && (
-        <div className="modern-selection-mini modern-venue-mini">
+        <div className="modern-selection-mini modern-venue-mini window-surface">
           <VenueFixtureMiniBar fixtureType={fixture.type} subtitle={summary} onExpand={expand} />
         </div>
       )}

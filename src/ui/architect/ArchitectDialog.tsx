@@ -20,7 +20,7 @@ export function ArchitectDialog() {
   if (!building || !isArchitectOffice(building)) return null;
   return (
     <div className={`dialog-backdrop window-backdrop city-management-backdrop architect-backdrop${full ? ' architect-backdrop--full' : ''}`}>
-      <div className="eco-dashboard architect-window" role="dialog" aria-modal="true" aria-labelledby="architect-heading">
+      <div className="eco-dashboard architect-window window-surface" role="dialog" aria-modal="true" aria-labelledby="architect-heading">
         <header className="eco-header">
           <h2 id="architect-heading">{t('architect.title')}</h2>
           {editedPlan && <CopyJsonButton node={editedPlan} />}

@@ -15,8 +15,6 @@
   background: none;
 }
 
-.city-stats-search { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-
 .game-clock {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -47,7 +45,7 @@ button.city-stats, button.minimal-stats { cursor: pointer; color: var(--color-te
   touch-action: pan-y;
   padding: 0 var(--space-16) var(--space-16);
   border-radius: var(--radius-3xl);
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   color: var(--color-text);
   color-scheme: dark;
 }

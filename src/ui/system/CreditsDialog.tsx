@@ -10,7 +10,7 @@ export function CreditsDialog() {
   if (!open) return null;
 
   return (
-    <Dialog className="credits-dialog">
+    <Dialog className="credits-dialog" size="md" layout="column">
       <Dialog.Title>{t('credits.title')}</Dialog.Title>
       <Dialog.Body>
         <div className="credits-body">

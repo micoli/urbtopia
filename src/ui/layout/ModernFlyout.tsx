@@ -29,7 +29,7 @@ export function ModernFlyout({ actions }: { actions: readonly NavAction[] }) {
     });
   };
   return (
-    <aside className="modern-flyout" aria-label={action.label} aria-controls={id} onKeyDown={(event) => {
+    <aside className="modern-flyout window-surface" aria-label={action.label} aria-controls={id} onKeyDown={(event) => {
       if (event.key !== 'Escape') return;
       event.stopPropagation();
       close();

@@ -56,7 +56,7 @@ export function MobileRail({ actions }: { actions: NavAction[] }) {
       </nav>
       {open && (
         <RadixDialog.Overlay className="dialog-backdrop modern-more-backdrop">
-          <RadixDialog.Content className="dialog modern-more" aria-describedby={undefined}>
+          <RadixDialog.Content className="dialog modern-more window-surface" aria-describedby={undefined}>
             <header className="side-panel-header">
               <RadixDialog.Title asChild><h2>{t('interface.more')}</h2></RadixDialog.Title>
               <IconButton label={editLabel} title={editLabel} onClick={() => setEditing(!editing)}>

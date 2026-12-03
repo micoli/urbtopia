@@ -38,7 +38,7 @@ export function DistrictDemonstrationDialog({ onClose }: DistrictDemonstrationDi
   const board = useMemo(() => (last ? placed.slice(0, -1) : placed), [last, placed]);
   const picked = useMemo(() => (last ? { cell: last.cell, hex: last.hex, valid: true, seams: districtSeamsAround(districtMatchingSeams(placed), last.cell) } : null), [last, placed]);
   return (
-    <Dialog className="district-backdrop">
+    <Dialog className="district-backdrop" size="board" layout="column">
       <Dialog.Title>{textOf(districtDemonstration.title)}</Dialog.Title>
       <Dialog.Body>
         <div className="district-screen">

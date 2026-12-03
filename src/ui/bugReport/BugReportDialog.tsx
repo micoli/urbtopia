@@ -15,7 +15,7 @@ export function BugReportDialog({ snapshot }: { snapshot: ReportSnapshot }) {
   const form = useBugReportForm(snapshot, close);
   const failed = form.errorKey !== null;
   return (
-    <Dialog className="bug-report-dialog">
+    <Dialog className="bug-report-dialog" size="lg">
       <Dialog.Title>{t('bugReport.title')}</Dialog.Title>
       <Dialog.Body>
         <div className="bug-report-body">
