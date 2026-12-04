@@ -1037,6 +1037,7 @@ export const CATALOG = {
   'prefs.floatingMove': ['Move button', 'Bouton déplacer'],
   'prefs.floatingRotate': ['Rotate button', 'Bouton pivoter'],
   'prefs.floatingRepair': ['Repair button', 'Bouton réparer'],
+  'prefs.floatingFill': ['Fill shelf button', 'Bouton remplir le rayonnage'],
   'prefs.floatingSell': ['Sell button (items)', 'Bouton vendre (objets)'],
   'prefs.floatingSellBuilding': ['Sell button (buildings)', 'Bouton vendre (bâtiments)'],
   'prefs.floatingCollect': ['Collect button (buildings)', 'Bouton récupérer (bâtiments)'],

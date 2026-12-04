@@ -28,7 +28,7 @@ export { VENUE_TYPES, VENUE_PROFILES, isVenueType, venuePower } from './profiles
 export { entranceCell, gridSizeOf, priceAcceptance, takingsCapOf } from './shared';
 export { playsCapacityPerHour } from './arcade';
 export { HOTEL, cityAttractiveness, priceMultiplier, reputationOf, roomsOf } from './hotel';
-export { SUPERMARKET, markupOf, unitPrice, stockOf, isShelf, hasStock, restockFee } from './supermarket';
+export { SUPERMARKET, markupOf, unitPrice, stockOf, isShelf, hasStock, restockFee, restockShelf } from './supermarket';
 export type { IngredientFamily } from './restaurant';
 export { RESTAURANT, INGREDIENT_FAMILIES, INGREDIENTS, dishPrice, familyOf, isIngredient, menuOf, menuSlotsOf, seatingOf, servedIngredients, stockOfIngredient, varietyOf } from './restaurant';
 export type { Layout, LayoutHint } from './layout';

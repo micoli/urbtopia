@@ -5,6 +5,7 @@ interface FloatingActions {
   move: boolean;
   rotate: boolean;
   repair: boolean;
+  fill: boolean;
   sellItem: boolean;
   sellBuilding: boolean;
   collect: boolean;
@@ -19,11 +20,12 @@ export function useFloatingActions(): FloatingActions {
   const move = useStore(prefsStore, store => store.floatingMove);
   const rotate = useStore(prefsStore, store => store.floatingRotate);
   const repair = useStore(prefsStore, store => store.floatingRepair);
+  const fill = useStore(prefsStore, store => store.floatingFill);
   const sellItem = useStore(prefsStore, store => store.floatingSell);
   const sellBuilding = useStore(prefsStore, store => store.floatingSellBuilding);
   const collect = useStore(prefsStore, store => store.floatingCollect);
   const interior = useStore(prefsStore, store => store.floatingInterior);
   const radial = useStore(prefsStore, store => store.floatingRadial);
   const showDisabled = useStore(prefsStore, store => store.floatingShowDisabled);
-  return { move: enabled && move, rotate: enabled && rotate, repair: enabled && repair, sellItem: enabled && sellItem, sellBuilding: enabled && sellBuilding, collect: enabled && collect, interior: enabled && interior, radial, showDisabled };
+  return { move: enabled && move, rotate: enabled && rotate, repair: enabled && repair, fill: enabled && fill, sellItem: enabled && sellItem, sellBuilding: enabled && sellBuilding, collect: enabled && collect, interior: enabled && interior, radial, showDisabled };
 }

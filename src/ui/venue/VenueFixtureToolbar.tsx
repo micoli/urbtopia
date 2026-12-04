@@ -17,7 +17,7 @@ interface VenueFixtureToolbarProps {
   venueId: number;
 }
 
-// Move, rotate, repair when worn and delete, each one switched in the display settings, right under the selected piece of furniture.
+// Move, rotate, repair when worn, fill a shelf and delete, each one switched in the display settings, right under the selected piece of furniture.
 export function VenueFixtureToolbar({ venueId }: VenueFixtureToolbarProps) {
   const placedId = useStore(venueStore, store => store.placedId);
   const movingId = useStore(venueStore, store => store.movingId);
@@ -26,7 +26,7 @@ export function VenueFixtureToolbar({ venueId }: VenueFixtureToolbarProps) {
     return (building?.venue?.fixtures ?? building?.interior?.fixtures)?.find(candidate => candidate.id === placedId);
   });
   const floating = useFloatingActions();
-  const { rotate, repair, needsRepair, sell } = useFixtureCommands(venueId, fixture);
+  const { rotate, repair, needsRepair, shelf, canFill, fill, sell } = useFixtureCommands(venueId, fixture);
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null);
   const [confirmingSell, setConfirmingSell] = useState(false);
 
@@ -41,7 +41,8 @@ export function VenueFixtureToolbar({ venueId }: VenueFixtureToolbarProps) {
   const turnable = !FIXTURES[fixture.type].wall;
   const canRotate = floating.rotate && (turnable || floating.showDisabled);
   const canRepair = floating.repair && (needsRepair || floating.showDisabled);
-  if (!floating.move && !canRotate && !canRepair && !floating.sellItem) return null;
+  const showFill = floating.fill && shelf && (canFill || floating.showDisabled);
+  if (!floating.move && !canRotate && !canRepair && !showFill && !floating.sellItem) return null;
   return (
     <>
       <div className={`venue-fixture-toolbar${floating.radial ? ' floating-menu--radial' : ''}`} style={{ left: anchor.x, top: anchor.y }}>
@@ -49,6 +50,7 @@ export function VenueFixtureToolbar({ venueId }: VenueFixtureToolbarProps) {
         {floating.move ? <IconButton size="md" tone="light" label={t('venue.move')} onClick={() => venueStore.getState().startMove(fixture.id)}><Icon name="move" /></IconButton> : null}
         {canRotate ? <IconButton size="md" tone="light" label={t('venue.rotate')} disabled={!turnable} onClick={rotate}><Icon name="rotateRight" /></IconButton> : null}
         {canRepair ? <IconButton size="md" tone="warning" label={t('venue.repair')} disabled={!needsRepair} onClick={repair}><Icon name="repair" /></IconButton> : null}
+        {showFill ? <IconButton size="md" tone="light" label={t('venue.stockFill')} disabled={!canFill} onClick={fill}><Icon name="arrowUp" /></IconButton> : null}
         {floating.sellItem ? <IconButton size="md" tone="danger" label={t('panel.sell')} onClick={() => setConfirmingSell(true)}><Icon name="trash" /></IconButton> : null}
         </FloatingMenuItems>
       </div>

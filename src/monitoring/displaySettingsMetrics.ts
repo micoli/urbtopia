@@ -26,6 +26,7 @@ export const DISPLAY_SETTINGS = [
   'floatingMove',
   'floatingRotate',
   'floatingRepair',
+  'floatingFill',
   'floatingSellBuilding',
   'floatingSell',
   'floatingCollect',
