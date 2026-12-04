@@ -327,7 +327,7 @@ for (const mobile of [false, true]) {
       await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
       await expect(rail).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       await expect(hud).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-      await expect(page.locator('.modern-city-hud__row')).toHaveCount(3);
+      await expect(page.locator('.modern-city-hud__row')).toHaveCount(2);
       await expect(page.locator('.scene-canvas')).toHaveAttribute('data-test-kept', 'yes');
       await page.getByRole('navigation', { name: 'Navigation' }).getByRole('button', { name: 'Construire', exact: true }).click();
       const catalog = page.getByRole('complementary', { name: 'Construire' });
@@ -834,7 +834,7 @@ for (const mobile of [false, true]) {
       const closeSearch = search.getByRole('button', { name: 'Fermer la recherche de bâtiments' });
       await expect(hud).toHaveCSS('top', mobile ? '10px' : '16px');
       await expect(hud).toHaveCSS('left', mobile ? '10px' : '16px');
-      await expect(hudRows).toHaveCount(3);
+      await expect(hudRows).toHaveCount(2);
       for (const row of await hudRows.all()) {
         await expect(row).toHaveCSS('padding', mobile ? '6px 8px' : '8px 10px');
       }
@@ -857,7 +857,7 @@ for (const mobile of [false, true]) {
       await expect(pending).toHaveText('+0');
       await expect(search).toHaveCount(0);
 
-      await hud.getByLabel(/^Électricité/).dblclick();
+      await hud.getByLabel(/°C$/).dblclick();
       await expect(search).toBeVisible();
       const hudBounds = (await hud.boundingBox())!;
       const searchBounds = (await search.boundingBox())!;
@@ -899,7 +899,7 @@ test('replaces the rail with radial navigation and warns before adding a fifth m
   await expect(radial).toBeFocused();
 
   settings = await displaySettings(page);
-  await settings.getByRole('radio', { name: 'Menu à droite' }).click();
+  await settings.getByRole('radio', { name: 'Menu latéral' }).click();
   await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
   const rail = page.getByRole('navigation', { name: 'Navigation' });
   await rail.getByRole('button', { name: 'Plus' }).click();
@@ -931,3 +931,35 @@ test('replaces the rail with radial navigation and warns before adding a fifth m
   await expect(codex.getByRole('button', { name: 'Agrandir la fenêtre' })).toBeFocused();
   await expect(codex).toBeVisible();
 });
+
+for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 }]) {
+  test(`mirrors the modern layout for a left-handed player at ${viewport.width}px`, async ({ page }) => {
+    test.setTimeout(60_000);
+    const mobile = viewport.width < 656;
+    await page.setViewportSize(viewport);
+    await start(page);
+    const settings = await displaySettings(page);
+    await settings.getByRole('radio', { name: 'Belvédère' }).click();
+    await settings.getByRole('radio', { name: 'Gaucher' }).click();
+    await settings.getByRole('button', { name: 'Fermer', exact: true }).click();
+
+    const gapsOf = (locator: Locator) => locator.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return { left: rect.left, right: innerWidth - rect.right };
+    });
+    const rail = page.getByRole('navigation', { name: 'Navigation' });
+    expect((await gapsOf(rail)).left).toBe(12);
+    expect((await gapsOf(page.locator('.modern-city-hud'))).right).toBe(mobile ? 10 : 16);
+    expect((await gapsOf(page.locator('.camera-buttons'))).left).toBe(12);
+
+    await rail.getByRole('button', { name: 'Construire', exact: true }).click();
+    const flyout = await gapsOf(page.locator('.modern-flyout'));
+    expect(flyout.left).toBe(mobile ? 12 : 108);
+    await page.locator('.modern-flyout').getByRole('button', { name: 'Fermer', exact: true }).click();
+    await expect(page.locator('.modern-flyout')).toHaveCount(0);
+
+    await rail.getByRole('button', { name: 'Marché', exact: true }).click();
+    const market = page.getByRole('dialog', { name: 'Marché', exact: true });
+    await expect.poll(() => gapsOf(market).then((gaps) => gaps.left)).toBe(mobile ? 8 : 112);
+  });
+}

@@ -23,10 +23,10 @@ export function DonationForm({ item, onClose, modern = false, onDonated }: Donat
   const accountId = useCloud(store => store.account?.email ? store.account.userId : undefined);
   const total = useSolidarity(store => store.value);
   const readOnly = useReadOnly();
-  const [quantity, setQuantity] = useState('1');
+  const [quantity, setQuantity] = useState(1);
   const stock: Partial<Record<ItemId, number>> = isGood(item) ? state.storage.goods : state.storage.materials;
   const available = stock[item] ?? 0;
-  const amount = modern ? Number(quantity) : Math.min(Number(quantity), available);
+  const amount = Math.min(quantity, available);
   const valid = Number.isSafeInteger(amount) && amount > 0 && amount <= available;
   const quote = donationQuote(state, item, valid ? amount : 0);
   const name = itemName(item);
@@ -39,17 +39,9 @@ export function DonationForm({ item, onClose, modern = false, onDonated }: Donat
     onDonated?.(amount);
     onClose();
   }}>
-    {modern ? <>
-      <h3 id={id + '-title'}>{t('market.donation.title').replace('{item}', name)}</h3>
-      <label htmlFor={id}>{t('solidarity.quantity')}</label>
-      <div className="market-editor-quantity">
-        <input id={id} className="text-field" type="number" inputMode="numeric" min={1} max={available} step={1}
-          value={quantity} disabled={readOnly} onChange={(event) => setQuantity(event.currentTarget.value)} />
-        <ActionButton size="xs" disabled={readOnly || available === 0} onClick={() => setQuantity(String(available))}>{t('solidarity.all')}</ActionButton>
-      </div>
-      {!valid && <p role="status">{t('market.sale.invalid')}</p>}
-    </> : <NumberStepper label={t('solidarity.quantity')} value={amount} min={1} max={available}
-      onChange={(value) => setQuantity(String(value))} maxLabel={t('solidarity.all')} />}
+    {modern && <h3 id={id + '-title'}>{t('market.donation.title').replace('{item}', name)}</h3>}
+    <NumberStepper label={t('solidarity.quantity')} value={amount} min={1} max={available} disabled={readOnly}
+      onChange={setQuantity} maxLabel={t('solidarity.all')} />
     {valid && <div className="donation-preview" aria-live="polite">
       <p>{stockText}</p>
       {!isGood(item) && <p>{t('solidarity.materialNote')}</p>}

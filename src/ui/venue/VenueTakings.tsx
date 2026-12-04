@@ -35,7 +35,7 @@ export function VenueTakings({ building, editable = false }: VenueTakingsProps) 
       {nextAt === undefined ? <ProgressBar value={1} max={1} label={t('venue.rank')} /> : <ProgressBar value={earnedOf(building.venue)} max={nextAt} label={t('venue.rank')} />}
       <DrawerPanel.LabelValue label={t('venue.earnings')} value={<UrbsAmount value={performance.earningsPerHour} />} />
       {editable && hasManager && hiredOf(building.venue, 'manager') > 0 ? (
-        <NumberStepper label={t(`venue.price.${type}`)} value={priceOf(building.venue)} min={VENUE.minPrice} max={VENUE.maxPrice} onChange={price => gameStore.getState().send({ type: 'SetVenuePrice', buildingId: building.id, price })} />
+        <NumberStepper deferred label={t(`venue.price.${type}`)} value={priceOf(building.venue)} min={VENUE.minPrice} max={VENUE.maxPrice} onChange={price => gameStore.getState().send({ type: 'SetVenuePrice', buildingId: building.id, price })} />
       ) : (
         <DrawerPanel.LabelValue label={t(`venue.price.${type}`)} value={type === 'arcade' ? <UrbsAmount value={priceOf(building.venue)} /> : type === 'supermarket' || type === 'restaurant' ? `${Math.round(markupOf(priceOf(building.venue)) * 100)} %` : priceOf(building.venue)} />
       )}

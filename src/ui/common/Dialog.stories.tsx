@@ -22,6 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const Medium: Story = { args: { size: 'md', layout: 'column' } };
 export const AlertDialog: Story = { args: { role: 'alertdialog' } };
 
 export const ColumnActions: Story = {

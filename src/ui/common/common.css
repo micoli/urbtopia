@@ -259,7 +259,7 @@
 }
 .challenge-line .item-icon { width: 32px; height: 32px; }
 .item-label { display: inline-flex; align-items: center; gap: var(--space-8); min-width: 0; }
-.item-label .item-icon { width: 28px; height: 28px; }
+.item-label .item-icon { flex: none; width: 28px; height: 28px; }
 
 .note--warn {
   color: var(--color-warning);
@@ -291,20 +291,13 @@
   z-index: 30;
 }
 
+/* Large modal surfaces stay opaque: blurring a wide area over the animated scene costs a repaint every frame. */
 .dialog {
   width: min(360px, 90vw);
   padding: var(--space-16);
   border-radius: var(--radius-2xl);
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   color: var(--color-text);
-}
-
-.release-notes-dialog .dialog {
-  width: min(480px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 .release-notes-body {
@@ -325,14 +318,6 @@
 .release-notes-body ul {
   margin: 0 0 var(--space-12);
   padding-left: 18px;
-}
-
-.credits-dialog .dialog {
-  width: min(480px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 .banner,
@@ -427,7 +412,7 @@
   width: 40px;
   height: 24px;
   border-radius: var(--radius-pill);
-  background: var(--white-a20);
+  background: var(--color-switch-off);
 }
 
 .switch-field__track::after {
@@ -464,11 +449,15 @@
 .eco-header .panel-close { flex-shrink: 0; }
 .eco-number-field { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-12); margin: var(--space-12) 0; font-size: var(--font-size-md); }
 .eco-number-field > label { flex: 1; }
-.eco-number-control { display: flex; align-items: center; gap: var(--space-4); }
-.eco-number-value { min-width: 2.5em; text-align: center; font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.eco-number-control { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-4); }
+.eco-number-shortcuts { display: flex; gap: var(--space-4); }
+.eco-number-value { box-sizing: border-box; width: 4.5em; min-height: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--white-a20); border-radius: var(--radius-md); background: var(--white-a08); color: inherit; font: inherit; font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; }
+.eco-number-value::-webkit-inner-spin-button, .eco-number-value::-webkit-outer-spin-button { appearance: none; margin: 0; }
 
 .dropdown { position: relative; display: inline-block; min-width: 180px; max-width: 100%; }
 .dropdown-trigger > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown-trigger .item-label { max-width: 100%; vertical-align: middle; }
+.dropdown-trigger .item-label > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dropdown--fill { display: block; }
 .dropdown-trigger {
   display: flex;
@@ -489,6 +478,7 @@
 .dropdown-trigger:disabled { opacity: 0.45; cursor: not-allowed; }
 .dropdown-trigger:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 .dropdown-list {
+  box-sizing: border-box;
   position: absolute;
   z-index: 5;
   top: calc(100% + 4px);

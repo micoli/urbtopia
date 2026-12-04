@@ -14,7 +14,7 @@ function SettingsWindowDialog() {
   const backdrop = useBackdropClose(toggle);
   return (
     <div className="dialog-backdrop window-backdrop settings-window-backdrop" data-expanded-window={expansion.fullscreen || undefined} {...backdrop}>
-      <div className="dialog settings-dialog" onKeyDownCapture={expansion.onKeyDownCapture} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('settings.title')}>
+      <div className="dialog settings-dialog window-surface" onKeyDownCapture={expansion.onKeyDownCapture} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('settings.title')}>
         <SettingsContent headerActions={expansion.available && <WindowSizeButton expanded={expansion.fullscreen} onToggle={expansion.toggle} />} />
       </div>
     </div>

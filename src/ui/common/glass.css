@@ -16,11 +16,3 @@
 .confirm-info {
   backdrop-filter: var(--surface-blur);
 }
-
-/* Large modal surfaces stay opaque: blurring a wide area over the animated scene costs a repaint every frame. */
-.eco-dashboard,
-.codex-dialog,
-.dialog,
-.sheet {
-  background: var(--color-surface-solid);
-}

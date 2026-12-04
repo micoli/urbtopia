@@ -49,7 +49,7 @@ export function BuildingSearchPanel() {
   };
 
   return (
-    <section className="building-search-panel" aria-labelledby="building-search-heading">
+    <section className="building-search-panel window-surface" aria-labelledby="building-search-heading">
       <header>
         <h2 id="building-search-heading">{t('search.title')}</h2>
         <CloseButton onClick={close} label={t('search.close')} />

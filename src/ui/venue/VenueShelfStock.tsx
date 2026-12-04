@@ -36,6 +36,7 @@ export function VenueShelfStock({ venueId, fixture }: VenueShelfStockProps) {
               value={fixture.good}
               placeholder="—"
               disabled={locked}
+              className="dropdown--fill"
               options={options.map(good => ({ value: good, label: <ItemLabel item={good}>{`${itemName(good)} · ${Math.floor(goods[good] ?? 0)} ${t('venue.inStorage')}`}</ItemLabel> }))}
               onChange={good => send({ type: 'SetShelfGood', buildingId: venueId, fixtureId: fixture.id, good })}
             />

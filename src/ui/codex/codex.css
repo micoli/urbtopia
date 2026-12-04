@@ -24,7 +24,7 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-3xl);
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   color: var(--color-text);
   overflow: hidden;
 }

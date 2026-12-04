@@ -27,6 +27,7 @@ interface ModernVenueLayoutProps {
 export function ModernVenueLayout({ venue, mode }: ModernVenueLayoutProps) {
   const compact = useCompactInterface();
   const navigation = useStore(prefsStore, (store) => store.interfaceNavigation);
+  const hand = useStore(prefsStore, (store) => store.interfaceHand);
   const primaryRef = useRef<HTMLElement>(null);
   const inspectorRef = useRef<HTMLElement>(null);
   const panel = useStore(venueStore, (store) => store.panel);
@@ -50,7 +51,7 @@ export function ModernVenueLayout({ venue, mode }: ModernVenueLayoutProps) {
   const showMini = !!fixture && !fixtureOpen && !placing;
   const sideBySide = mode === 'control-center' && !compact;
   const showPanel = !!panelAction && !placing && (!fixture || sideBySide);
-  useVenueFraming(primaryRef, inspectorRef, compact, movingId !== null, showPanel, showInspector);
+  useVenueFraming(primaryRef, inspectorRef, compact, hand, movingId !== null, showPanel, showInspector);
   const footprint = fixture && fixtureFootprint(fixture.type, fixture.rotation);
   const summary = footprint && fixture
     ? (home || service || FIXTURES[fixture.type].partition ? footprint.width + ' × ' + footprint.depth : t('venue.condition') + ' · ' + Math.floor(conditionOf(fixture)) + ' %')
@@ -81,7 +82,7 @@ export function ModernVenueLayout({ venue, mode }: ModernVenueLayoutProps) {
         </aside>
       )}
       {showMini && (
-        <div className="modern-selection-mini modern-venue-mini">
+        <div className="modern-selection-mini modern-venue-mini window-surface">
           <VenueFixtureMiniBar fixtureType={fixture.type} subtitle={summary} onExpand={expand} />
         </div>
       )}

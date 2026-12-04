@@ -189,7 +189,7 @@ body {
 }
 
 .guide-rules .eco-number-value {
-  @apply min-w-8 text-center font-semibold tabular-nums;
+  @apply w-16 rounded-md border border-line bg-surface py-1 text-center font-semibold tabular-nums text-ink;
 }
 
 .guide-rules .icon-button,

@@ -162,7 +162,7 @@ function CityManagementDialog() {
         ...sections.tourism,
     ];
     return <div className="dialog-backdrop window-backdrop city-management-backdrop" data-expanded-window={expansion.fullscreen || undefined} {...backdrop}>
-        <div className="eco-dashboard" onKeyDownCapture={expansion.onKeyDownCapture} ref={panel} onScroll={event => { scrollTop.current = event.currentTarget.scrollTop; }} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="eco-heading">
+        <div className="eco-dashboard window-surface" onKeyDownCapture={expansion.onKeyDownCapture} ref={panel} onScroll={event => { scrollTop.current = event.currentTarget.scrollTop; }} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="eco-heading">
             <header className="eco-header">
                 <img src={`${import.meta.env.BASE_URL}assets/icons/town-management.png`} alt=""/>
                 <h2 id="eco-heading">{t('eco.title')}</h2>

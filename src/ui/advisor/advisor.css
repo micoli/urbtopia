@@ -4,15 +4,6 @@
   min-width: min(480px, 100%);
 }
 
-@media (min-width: 601px) {
-  .advisor-dialog .dialog {
-    width: 80vw;
-    max-height: calc(100dvh - var(--space-24));
-    overflow-y: auto;
-    box-sizing: border-box;
-  }
-}
-
 .advisor-guided {
   display: flex;
   flex-wrap: wrap;

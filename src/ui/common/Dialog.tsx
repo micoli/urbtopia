@@ -5,10 +5,11 @@ import { ButtonRow } from './ButtonRow';
 import { DialogActions } from './DialogActions';
 import { DialogBody } from './DialogBody';
 import { DialogTitle } from './DialogTitle';
+import { dialogVariants, type DialogVariants } from './dialogVariants';
 import { findByType } from './findByType';
 import './tailwind.css';
 
-interface DialogRootProps {
+interface DialogRootProps extends DialogVariants {
     role?: 'dialog' | 'alertdialog';
     className?: string;
     onClose?: () => void;
@@ -16,7 +17,7 @@ interface DialogRootProps {
 }
 
 // Always open: the parent mounts it while it applies. Outside dismissal is opt-in; Escape stays disabled.
-function DialogRoot({ role = 'dialog', className, onClose, children }: DialogRootProps) {
+function DialogRoot({ role = 'dialog', className, size, layout, onClose, children }: DialogRootProps) {
     const title = findByType(children, DialogTitle);
     const body = findByType(children, DialogBody);
     const actions = findByType(children, DialogActions);
@@ -25,7 +26,7 @@ function DialogRoot({ role = 'dialog', className, onClose, children }: DialogRoo
         <RadixDialog.Root open onOpenChange={open => { if (!open) onClose?.(); }}>
             <RadixDialog.Overlay className={backdropClass}>
                 <RadixDialog.Content
-                    className="dialog"
+                    className={dialogVariants({ size, layout })}
                     role={role}
                     aria-modal="true"
                     aria-describedby={undefined}

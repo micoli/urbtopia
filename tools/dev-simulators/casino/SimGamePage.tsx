@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { casinoStore } from '../../../src/store/casinoStore';
 import { gameStore } from '../../../src/store/gameStore';
-import { t } from '../../../src/i18n/t';
 import { useGame } from '../../../src/ui/common/hooks';
 import { CasinoGameView } from '../../../src/ui/casino/CasinoGameView';
 import type { SimGame } from './games';

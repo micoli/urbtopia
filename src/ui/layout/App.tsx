@@ -18,6 +18,7 @@ export function App() {
   useBugReportInboxPolling();
   const language = useStore(prefsStore, (store) => store.language);
   const layout = useStore(prefsStore, (store) => store.layout);
+  const interfaceHand = useStore(prefsStore, (store) => store.interfaceHand);
   const interfaceMode = useStore(prefsStore, (store) => store.interfaceMode);
   const interfaceTheme = useStore(prefsStore, (store) => store.interfaceTheme);
   const streetView = useStore(uiStore, (store) => store.streetView);
@@ -27,8 +28,9 @@ export function App() {
     document.documentElement.dataset.layout = interfaceMode === 'legacy' ? layout : 'modern';
     document.documentElement.dataset.interfaceMode = interfaceMode;
     document.documentElement.dataset.interfaceTheme = interfaceTheme;
+    document.documentElement.dataset.interfaceHand = interfaceHand;
     document.documentElement.lang = language;
-  }, [layout, language, interfaceMode, interfaceTheme]);
+  }, [layout, language, interfaceMode, interfaceTheme, interfaceHand]);
   return (
     <>
       <SceneCanvas />

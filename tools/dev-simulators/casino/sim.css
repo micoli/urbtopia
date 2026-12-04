@@ -1,3 +1,7 @@
+body {
+  background: var(--color-surface-solid);
+}
+
 #app {
   overflow-y: auto;
 }
@@ -8,8 +12,8 @@
   min-height: 100%;
   margin: 0 auto;
   padding: 16px;
-  color: var(--panel-fg);
-  background: #1b2030;
+  color: var(--color-text);
+  background: var(--color-surface-solid);
 }
 
 .sim-games {
@@ -21,7 +25,7 @@
 }
 
 .sim-link {
-  color: var(--accent);
+  color: var(--color-accent);
 }
 
 .sim-games .sim-link {
@@ -51,7 +55,7 @@
 }
 
 .sim-bar button[aria-pressed='true'] {
-  border-color: var(--accent);
+  border-color: var(--color-accent);
 }
 
 .sim-game {

@@ -22,7 +22,7 @@ function PoliticsWindowDialog() {
   if (!open) return null;
   return (
     <div className="dialog-backdrop window-backdrop city-management-backdrop" {...backdrop}>
-      <div className="eco-dashboard politics-window" ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="politics-heading">
+      <div className="eco-dashboard politics-window window-surface" ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="politics-heading">
         <header className="eco-header">
           <h2 id="politics-heading">{t('politics.title')}</h2>
           <ActionButton aria-label={t('codex.about').replace('{name}', t('codex.politics.title'))} onClick={() => openCodex(undefined, 'politics')}>{t('politics.rules')}&nbsp;?</ActionButton>

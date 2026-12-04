@@ -24,12 +24,12 @@
 
 .modern-venue {
   --venue-top: max(var(--modern-rail-inset), env(safe-area-inset-top));
-  --venue-right: max(var(--modern-rail-inset), env(safe-area-inset-right));
+  --venue-side: max(var(--modern-rail-inset), env(safe-area-inset-right));
   --venue-bottom: max(var(--modern-rail-inset), env(safe-area-inset-bottom));
   --venue-navigation-width: 0px;
-  --venue-panel-right: calc(var(--venue-right) + var(--venue-navigation-width));
+  --venue-panel-offset: calc(var(--venue-side) + var(--venue-navigation-width));
   --venue-detail-width: 20rem;
-  --venue-panel-width: min(var(--venue-detail-width), calc((100vw - var(--venue-panel-right) - clamp(12rem, 25vw, 22rem)) / 2));
+  --venue-panel-width: min(var(--venue-detail-width), calc((100vw - var(--venue-panel-offset) - clamp(12rem, 25vw, 22rem)) / 2));
   --venue-controls-clearance: calc(var(--venue-bottom) + var(--tap) + var(--space-12));
 }
 
@@ -56,7 +56,7 @@
 .modern-venue .modern-venue-rail {
   box-sizing: border-box;
   position: absolute;
-  inset: var(--venue-top) var(--venue-right) auto auto;
+  inset: var(--venue-top) var(--venue-side) auto auto;
   max-height: calc(100dvh - var(--venue-top) - var(--venue-controls-clearance));
 }
 
@@ -68,7 +68,7 @@
 
 .modern-venue .modern-radial-trigger {
   position: absolute;
-  inset: auto var(--venue-right) var(--venue-bottom) auto;
+  inset: auto var(--venue-side) var(--venue-bottom) auto;
   width: var(--tap);
   height: var(--tap);
   min-width: 0;
@@ -81,11 +81,11 @@
 
 .modern-venue .venue-rotate-buttons {
   z-index: 4;
-  inset: auto var(--venue-right) var(--venue-bottom) auto;
+  inset: auto var(--venue-side) var(--venue-bottom) auto;
 }
 
 .modern-venue:has(.modern-radial-trigger) .venue-rotate-buttons {
-  inset: auto calc(var(--venue-right) + var(--tap) + var(--space-8)) var(--venue-bottom) auto;
+  inset: auto calc(var(--venue-side) + var(--tap) + var(--space-8)) var(--venue-bottom) auto;
 }
 
 .modern-venue .venue-rotate-buttons .icon-button {
@@ -104,15 +104,14 @@
 .modern-venue-panel {
   --color-text: var(--modern-ink);
   --color-text-muted: var(--modern-muted);
-  --action-button-font-size: var(--font-size-md);
   --action-button-font-weight: 650;
   position: absolute;
   z-index: 11;
-  inset: var(--venue-top) var(--venue-panel-right) auto auto;
+  inset: var(--venue-top) var(--venue-panel-offset) auto auto;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: min(var(--venue-detail-width), calc(100vw - var(--venue-panel-right) - var(--space-12)));
+  width: min(var(--venue-detail-width), calc(100vw - var(--venue-panel-offset) - var(--space-12)));
   max-height: calc(100dvh - var(--venue-top) - var(--venue-controls-clearance));
   min-width: 0;
   background: var(--modern-paper);
@@ -133,7 +132,7 @@
   background: var(--color-surface-solid);
 }
 .modern-venue-panel[data-beside='true'] { width: var(--venue-panel-width); }
-.modern-venue-panel--primary[data-beside='true'] { right: calc(var(--venue-panel-right) + var(--venue-panel-width) + var(--space-8)); }
+.modern-venue-panel--primary[data-beside='true'] { right: calc(var(--venue-panel-offset) + var(--venue-panel-width) + var(--space-8)); }
 .modern-venue-panel > .side-panel-header { padding: var(--space-10); border-bottom: 1px solid var(--modern-line); }
 .modern-venue-panel .side-panel-header__subtitle { overflow-wrap: anywhere; }
 .modern-venue-panel .tool-catalog__grid { grid-template-columns: minmax(0, 1fr); }
@@ -152,8 +151,8 @@
 }
 
 .modern-venue-panel__body > * { flex: none; }
-.modern-venue-panel :is(.modern-venue-panel__body, .building-panel-page) .venue-build { display: grid; gap: var(--space-8); }
-.modern-venue-panel :is(.modern-venue-panel__body, .building-panel-page) .building-panel-section { display: grid; gap: var(--space-6); }
+.modern-venue-panel :is(.modern-venue-panel__body, .building-panel-page) .venue-build { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.modern-venue-panel :is(.modern-venue-panel__body, .building-panel-page) .building-panel-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .modern-venue-panel :is(.modern-venue-panel__body, .building-panel-page) .building-panel-section :is(h3, p) { margin: 0; }
 .modern-venue-panel__body .venue-staff { padding: var(--space-8); border: 1px solid var(--modern-line); border-radius: var(--radius-md); }
 .modern-venue-panel[data-beside='true'] .venue-staff { flex-wrap: wrap; }
@@ -166,8 +165,8 @@
   position: absolute;
   top: auto;
   bottom: var(--venue-controls-clearance);
-  right: var(--venue-panel-right);
-  width: min(var(--venue-detail-width), calc(100vw - var(--venue-panel-right) - var(--space-8)));
+  right: var(--venue-panel-offset);
+  width: min(var(--venue-detail-width), calc(100vw - var(--venue-panel-offset) - var(--space-8)));
 }
 
 .modern-venue .modern-venue-hint {
@@ -192,13 +191,13 @@
 }
 
 @media (max-width: 655px) {
-  .modern-venue .modern-venue-hud { max-width: calc(100vw - var(--venue-navigation-width) - var(--venue-right) - var(--modern-hud-inset)); }
+  .modern-venue .modern-venue-hud { max-width: calc(100vw - var(--venue-navigation-width) - var(--venue-side) - var(--modern-hud-inset)); }
   .modern-venue .modern-city-hud__row { padding: var(--space-6) var(--space-8); }
   .modern-venue:has(.modern-venue-panel:not([hidden])) .modern-venue-rail { visibility: hidden; }
   .modern-venue-panel,
   .modern-venue .modern-venue-mini,
   .modern-venue .modern-venue-hint {
-    inset: auto var(--venue-right) var(--venue-controls-clearance) max(var(--modern-rail-inset), env(safe-area-inset-left));
+    inset: auto var(--venue-side) var(--venue-controls-clearance) max(var(--modern-rail-inset), env(safe-area-inset-left));
     width: auto;
     max-width: none;
     transform: none;
@@ -244,8 +243,7 @@
   touch-action: none;
 }
 
-.venue-build h3,
-.venue-takings h3 {
+.venue-build h3 {
   margin: 0 0 var(--space-6);
   font-size: 0.95rem;
 }
@@ -342,24 +340,9 @@
   left: calc(50% + 40px);
 }
 
-.staff-badge {
-  padding: 1px var(--space-6);
-  border-radius: var(--radius-md);
-  background: var(--color-info-a25);
-  font-size: var(--font-size-xs);
-  white-space: nowrap;
-}
-
 .interior-example {
   --example-tile: 66px;
   --example-max-height: 40vh;
-}
-
-.interior-example .dialog {
-  width: min(480px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  overflow-y: auto;
-  box-sizing: border-box;
 }
 
 .interior-example__grid {

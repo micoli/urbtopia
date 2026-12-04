@@ -36,7 +36,7 @@ export function AdvisorDialog() {
 
   const failure = loadError ?? error;
   return (
-    <Dialog className="advisor-dialog">
+    <Dialog className="advisor-dialog" size="wide">
       <Dialog.Title>{t('advisor.title')}</Dialog.Title>
       <Dialog.Body>
         <div className="advisor-body">

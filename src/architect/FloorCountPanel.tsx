@@ -17,5 +17,5 @@ export function FloorCountPanel({ plan, edit }: FloorCountPanelProps) {
       while (draft.floors.length < count) addFloor(draft);
       while (draft.floors.length > count) removeFloor(draft);
     });
-  return <NumberStepper label={t('architect.floors')} value={plan.floors.length} min={1} max={maxFloorsOf(tier)} onChange={setFloorCount} />;
+  return <NumberStepper deferred label={t('architect.floors')} value={plan.floors.length} min={1} max={maxFloorsOf(tier)} onChange={setFloorCount} />;
 }

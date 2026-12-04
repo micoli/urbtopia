@@ -36,7 +36,7 @@ export function ShowForm({ building }: { building: Building }) {
     close();
   };
   return (
-    <Dialog className="show-dialog">
+    <Dialog className="show-dialog" size="md" layout="column">
       <Dialog.Title><Icon name="music" /> {t('show.title')}</Dialog.Title>
       <Dialog.Body>
         <div className="show-dialog-body show-section">

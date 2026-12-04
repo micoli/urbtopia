@@ -1,10 +1,22 @@
-# Puzzle lab
+# Dev simulators
 
-Local tool to look at the Daily puzzles the game generates. Never deployed: the root build only bundles the game. See ADR 0096.
+Local tools to try parts of the game alone, one tab each. Never deployed: the root build only bundles the game.
 
 ```
-npm run puzzle-lab      # http://localhost:5184 (fixed port)
+npm run simulators      # http://localhost:5303 (fixed port)
 ```
+
+| Tab | URL | What |
+|---|---|---|
+| Puzzle lab | `/#/puzzle` | The Daily puzzles the game generates |
+| Casino simulator | `/#/casino` | Each Minigame with 100 000 Urbs: `/#/casino/slot-machine`, `/#/casino/blackJack`, `/#/casino/blockMatch`, optional `?tier=` |
+| Architect studio | `/#/architect` | House plans and roofs (ADR 0091) |
+
+Each tab is a page of its own (`puzzle/`, `casino/`, `architect/`) shown in a frame by `shell/`, so that their styles and stores never mix.
+
+## Puzzle lab
+
+Looks at the Daily puzzles the game generates. See ADR 0096.
 
 It imports the pure module `src/core/dailyPuzzle`, so what it shows is what the game plays.
 

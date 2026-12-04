@@ -94,16 +94,6 @@
   color: var(--white-a55);
 }
 
-.felt-stake {
-  justify-self: center;
-  min-width: 72px;
-  padding: var(--space-6) var(--space-14);
-  border: 3px dashed var(--white-a45);
-  border-radius: var(--radius-pill);
-  text-align: center;
-  font-weight: var(--font-weight-bold);
-}
-
 .card-row {
   display: grid;
   gap: 5px;

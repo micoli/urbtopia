@@ -4,9 +4,12 @@ import { itemName } from '../../i18n/itemName';
 import { t } from '../../i18n/t';
 import { ActionButton } from '../common/ActionButton';
 import { CloseButton } from '../common/CloseButton';
+import { NumberStepper } from '../common/NumberStepper';
 import { useGame, useReadOnly } from '../common/hooks';
 import { UrbsAmount } from '../common/UrbsAmount';
 import { sellMarketGood } from './marketSale';
+
+const SALE_PRESETS = [1, 10] as const;
 
 interface MarketSaleEditorProps {
   good: GoodId;
@@ -19,9 +22,9 @@ export function MarketSaleEditor({ good, close, onSold }: MarketSaleEditorProps)
   const state = useGame((store) => store.state);
   const readOnly = useReadOnly();
   const available = state.storage.goods[good] ?? 0;
-  const [quantity, setQuantity] = useState(() => String(Math.max(1, Math.min(10, available))));
-  const amount = Number(quantity);
-  const valid = Number.isSafeInteger(amount) && amount >= 1 && amount <= available;
+  const [quantity, setQuantity] = useState(() => Math.max(1, Math.min(10, available)));
+  const amount = Math.min(quantity, available);
+  const valid = amount >= 1;
   const total = valid ? marketQuote(state, good, amount, state.lastSeen).total : null;
   return (
     <form className="market-sale-editor" aria-labelledby={id + '-title'} onSubmit={(event) => {
@@ -34,14 +37,8 @@ export function MarketSaleEditor({ good, close, onSold }: MarketSaleEditorProps)
         <h3 id={id + '-title'}>{t('market.sale.title').replace('{item}', itemName(good))}</h3>
         <CloseButton label={t('market.sale.back')} onClick={close} />
       </header>
-      <label htmlFor={id}>{t('market.sale.quantity')}</label>
-      <div className="market-editor-quantity">
-        <input id={id} className="text-field" type="number" inputMode="numeric" min={1} max={available} step={1}
-          value={quantity} disabled={readOnly} onChange={(event) => setQuantity(event.currentTarget.value)} />
-        {[1, 10].map((value) => <ActionButton key={value} size="xs" disabled={readOnly || available === 0}
-          onClick={() => setQuantity(String(Math.min(value, available)))}>{value}</ActionButton>)}
-        <ActionButton size="xs" disabled={readOnly || available === 0} onClick={() => setQuantity(String(available))}>{t('market.sale.max')}</ActionButton>
-      </div>
+      <NumberStepper label={t('market.sale.quantity')} value={amount} min={1} max={available} disabled={readOnly}
+        onChange={setQuantity} presets={SALE_PRESETS} maxLabel={t('market.sale.max')} />
       <p className="market-sale-total" aria-live="polite">
         {total === null ? t('market.sale.invalid') : <><span>{t('market.sale.total')}</span><strong><UrbsAmount value={total} /></strong></>}
       </p>

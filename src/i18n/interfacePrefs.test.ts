@@ -24,6 +24,15 @@ describe('interface preferences', () => {
   });
 });
 
+describe('interface handedness', () => {
+  it('defaults to right-handed and stays on the device', () => {
+    expect(parsePrefs('{"interfaceHand":"both"}').interfaceHand).toBe('right');
+    const prefs = parsePrefs('{"interfaceHand":"left"}');
+    expect(parsePrefs(JSON.stringify(prefs)).interfaceHand).toBe('left');
+    expect(savedPrefsOf(prefs)).not.toHaveProperty('interfaceHand');
+  });
+});
+
 describe('interface pins', () => {
   it('falls back to the defaults when no stored pin is known', () => {
     expect(interfacePinsOf(['unknown'])).toEqual(interfacePinsOf(undefined));
