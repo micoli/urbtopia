@@ -2,8 +2,8 @@
   --game-tab-text: var(--color-text);
   --game-tab-muted: var(--color-text-muted);
   --modern-rail-width: 5.25rem;
-  --modern-rail-inset: var(--space-12);
-  --modern-hud-inset: var(--space-16);
+  --modern-rail-inset: var(--modern-hud-inset);
+  --modern-hud-inset: var(--space-12);
   --modern-command-clearance: 4.5rem;
 }
 
@@ -53,7 +53,7 @@
 
 .modern-rail {
   position: fixed;
-  inset: var(--modern-rail-inset) var(--modern-rail-inset) auto auto;
+  inset: max(var(--modern-rail-inset), env(safe-area-inset-top)) var(--modern-rail-inset) auto auto;
   z-index: 10;
   width: var(--modern-rail-width);
   max-height: calc(100dvh - var(--modern-command-clearance) - var(--space-24));
@@ -142,8 +142,8 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-8) var(--space-14);
-  padding: var(--space-8) var(--space-10);
+  gap: 5px var(--space-8);
+  padding: var(--space-6) var(--space-8);
 }
 
 :root[data-layout='modern'] .building-search-panel {
@@ -153,7 +153,7 @@
   max-height: calc(100dvh - 7rem - var(--modern-command-clearance));
 }
 
-.modern-city-hud__row:first-child { flex-wrap: nowrap; column-gap: var(--space-6); }
+.modern-city-hud__row:first-child { flex-wrap: nowrap; }
 .modern-city-hud__row > .nav-icon { width: 30px; height: 30px; flex: none; }
 .modern-city-hud__name {
   flex: 1;
@@ -231,10 +231,6 @@
 @media (max-width: 655px) {
   :root[data-interface-mode]:not([data-interface-mode='legacy']) { --modern-hud-inset: var(--space-10); }
   .modern-city-hud { font-size: var(--font-size-xs); }
-  .modern-city-hud__row {
-    gap: 5px var(--space-8);
-    padding: var(--space-6) var(--space-8);
-  }
 }
 
 .modern-selection,
