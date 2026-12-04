@@ -1,5 +1,5 @@
 import { useGame } from '../common/hooks';
-import { canPlaceFixture, canStandOnInterior, hasServiceInterior, isHomeType, isInteriorBuilding, isVenue, needsRepair as fixtureNeedsRepair, type Building, type Rotation, type VenueFixture } from '../../core';
+import { canPlaceFixture, canStandOnInterior, hasServiceInterior, isHomeType, isInteriorBuilding, isShelf, isVenue, restockShelf, needsRepair as fixtureNeedsRepair, type Building, type Rotation, type VenueFixture } from '../../core';
 import { gameStore } from '../../store/gameStore';
 import { venueStore } from '../../store/venueStore';
 
@@ -22,6 +22,15 @@ export function useFixtureCommands(venueId: number, fixture: VenueFixture | unde
   const onFloor = useGame(store => store.state.buildings.some(candidate => candidate.id === venueId && isInteriorBuilding(candidate)));
   const repairable = useGame(store => store.state.buildings.some(candidate => candidate.id === venueId && !isHomeType(candidate.type) && !hasServiceInterior(candidate)));
   const needsRepair = repairable && fixture !== undefined && fixtureNeedsRepair(fixture);
+  const shelf = fixture !== undefined && isShelf(fixture);
+  const canFill = useGame(store => {
+    if (!fixture?.good) return false;
+    return restockShelf([fixture], store.state.storage.goods, fixture.id, fixture.good, store.state.urbs) !== null;
+  });
+  const fill = () => {
+    if (!fixture?.good) return;
+    gameStore.getState().send({ type: 'StockShelf', buildingId: venueId, fixtureId: fixture.id, good: fixture.good });
+  };
   const rotate = () => {
     if (!fixture) return;
     const building = gameStore.getState().state.buildings.find(candidate => candidate.id === venueId);
@@ -36,5 +45,5 @@ export function useFixtureCommands(venueId: number, fixture: VenueFixture | unde
     gameStore.getState().send({ type: onFloor ? 'RemoveInteriorFixture' : 'RemoveFixture', buildingId: venueId, fixtureId: fixture.id });
     venueStore.getState().selectPlaced(null);
   };
-  return { rotate, repair, needsRepair, sell };
+  return { rotate, repair, needsRepair, shelf, canFill, fill, sell };
 }

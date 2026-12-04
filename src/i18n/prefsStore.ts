@@ -39,6 +39,7 @@ export interface Prefs {
   floatingMove: boolean;
   floatingRotate: boolean;
   floatingRepair: boolean;
+  floatingFill: boolean;
   floatingSell: boolean;
   floatingSellBuilding: boolean;
   floatingCollect: boolean;
@@ -92,7 +93,7 @@ export function defaultLanguage(browserLanguage: string | undefined): Language {
 }
 
 export function parsePrefs(raw: string | null, browserLanguage?: string): Prefs {
-  const fallback: Prefs = { language: defaultLanguage(browserLanguage), layout: 'C', interfaceMode: 'legacy', interfaceTheme: 'dark', interfaceNavigation: 'rail', interfaceHand: 'right', interfacePins: interfacePinsOf(undefined), traffic: true, pedestrians: true, pedestrianModel: 'stickman', trafficDensity: 'normal', pedestrianDensity: 'normal', confirmSale: true, showReach: true, autoOpenSelection: true, floatingMenu: true, floatingMove: true, floatingRotate: true, floatingRepair: true, floatingSell: true, floatingSellBuilding: true, floatingCollect: true, floatingInterior: true, floatingRadial: false, floatingShowDisabled: false, showProductionPreview: true, showRecipeStock: false, showAutoProductionBadge: false, showTaxBadges: true, taxBadgeThreshold: 20, managementTabs: true, debug: false, pickMode: '3d', debugOffsetX: 0, debugOffsetY: 0, alwaysDay: false, fineRotation: false, sunShadows: true, shinyModels: true, objectShadows: false, signInPrompt: true, advisor: false, advisorSuggestionsOpen: true, advisorContextLevel: DEFAULT_CONTEXT_LEVEL, serviceCoverageType: 'school', matchSpeed: 1, codexFavorites: [] };
+  const fallback: Prefs = { language: defaultLanguage(browserLanguage), layout: 'C', interfaceMode: 'legacy', interfaceTheme: 'dark', interfaceNavigation: 'rail', interfaceHand: 'right', interfacePins: interfacePinsOf(undefined), traffic: true, pedestrians: true, pedestrianModel: 'stickman', trafficDensity: 'normal', pedestrianDensity: 'normal', confirmSale: true, showReach: true, autoOpenSelection: true, floatingMenu: true, floatingMove: true, floatingRotate: true, floatingRepair: true, floatingFill: true, floatingSell: true, floatingSellBuilding: true, floatingCollect: true, floatingInterior: true, floatingRadial: false, floatingShowDisabled: false, showProductionPreview: true, showRecipeStock: false, showAutoProductionBadge: false, showTaxBadges: true, taxBadgeThreshold: 20, managementTabs: true, debug: false, pickMode: '3d', debugOffsetX: 0, debugOffsetY: 0, alwaysDay: false, fineRotation: false, sunShadows: true, shinyModels: true, objectShadows: false, signInPrompt: true, advisor: false, advisorSuggestionsOpen: true, advisorContextLevel: DEFAULT_CONTEXT_LEVEL, serviceCoverageType: 'school', matchSpeed: 1, codexFavorites: [] };
   if (raw === null) return fallback;
   try {
     const parsed = JSON.parse(raw) as Partial<Prefs>;
@@ -116,6 +117,7 @@ export function parsePrefs(raw: string | null, browserLanguage?: string): Prefs 
       floatingMove: typeof parsed.floatingMove === 'boolean' ? parsed.floatingMove : fallback.floatingMove,
       floatingRotate: typeof parsed.floatingRotate === 'boolean' ? parsed.floatingRotate : fallback.floatingRotate,
       floatingRepair: typeof parsed.floatingRepair === 'boolean' ? parsed.floatingRepair : fallback.floatingRepair,
+      floatingFill: typeof parsed.floatingFill === 'boolean' ? parsed.floatingFill : fallback.floatingFill,
       floatingSell: typeof parsed.floatingSell === 'boolean' ? parsed.floatingSell : fallback.floatingSell,
       floatingSellBuilding: typeof parsed.floatingSellBuilding === 'boolean' ? parsed.floatingSellBuilding : fallback.floatingSellBuilding,
       floatingCollect: typeof parsed.floatingCollect === 'boolean' ? parsed.floatingCollect : fallback.floatingCollect,
@@ -162,9 +164,9 @@ function readStored(): string | null {
   }
 }
 
-function writeStored({ language, layout, interfaceMode, interfaceTheme, interfaceNavigation, interfaceHand, interfacePins, traffic, pedestrians, pedestrianModel, trafficDensity, pedestrianDensity, confirmSale, showReach, autoOpenSelection, floatingMenu, floatingMove, floatingRotate, floatingRepair, floatingSell, floatingSellBuilding, floatingCollect, floatingInterior, floatingRadial, floatingShowDisabled, showProductionPreview, showRecipeStock, showAutoProductionBadge, showTaxBadges, taxBadgeThreshold, managementTabs, debug, pickMode, debugOffsetX, debugOffsetY, alwaysDay, fineRotation, sunShadows, shinyModels, objectShadows, signInPrompt, advisor, advisorSuggestionsOpen, advisorContextLevel, serviceCoverageType, matchSpeed, codexFavorites }: Prefs): void {
+function writeStored({ language, layout, interfaceMode, interfaceTheme, interfaceNavigation, interfaceHand, interfacePins, traffic, pedestrians, pedestrianModel, trafficDensity, pedestrianDensity, confirmSale, showReach, autoOpenSelection, floatingMenu, floatingMove, floatingRotate, floatingRepair, floatingFill, floatingSell, floatingSellBuilding, floatingCollect, floatingInterior, floatingRadial, floatingShowDisabled, showProductionPreview, showRecipeStock, showAutoProductionBadge, showTaxBadges, taxBadgeThreshold, managementTabs, debug, pickMode, debugOffsetX, debugOffsetY, alwaysDay, fineRotation, sunShadows, shinyModels, objectShadows, signInPrompt, advisor, advisorSuggestionsOpen, advisorContextLevel, serviceCoverageType, matchSpeed, codexFavorites }: Prefs): void {
   try {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({ language, layout, interfaceMode, interfaceTheme, interfaceNavigation, interfaceHand, interfacePins, traffic, pedestrians, pedestrianModel, trafficDensity, pedestrianDensity, confirmSale, showReach, autoOpenSelection, floatingMenu, floatingMove, floatingRotate, floatingRepair, floatingSell, floatingSellBuilding, floatingCollect, floatingInterior, floatingRadial, floatingShowDisabled, showProductionPreview, showRecipeStock, showAutoProductionBadge, showTaxBadges, taxBadgeThreshold, managementTabs, debug, pickMode, debugOffsetX, debugOffsetY, alwaysDay, fineRotation, sunShadows, shinyModels, objectShadows, signInPrompt, advisor, advisorSuggestionsOpen, advisorContextLevel, serviceCoverageType, matchSpeed, codexFavorites }));
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ language, layout, interfaceMode, interfaceTheme, interfaceNavigation, interfaceHand, interfacePins, traffic, pedestrians, pedestrianModel, trafficDensity, pedestrianDensity, confirmSale, showReach, autoOpenSelection, floatingMenu, floatingMove, floatingRotate, floatingRepair, floatingFill, floatingSell, floatingSellBuilding, floatingCollect, floatingInterior, floatingRadial, floatingShowDisabled, showProductionPreview, showRecipeStock, showAutoProductionBadge, showTaxBadges, taxBadgeThreshold, managementTabs, debug, pickMode, debugOffsetX, debugOffsetY, alwaysDay, fineRotation, sunShadows, shinyModels, objectShadows, signInPrompt, advisor, advisorSuggestionsOpen, advisorContextLevel, serviceCoverageType, matchSpeed, codexFavorites }));
   } catch {
     // Preferences are a convenience: the game works without storing them.
   }
@@ -204,6 +206,7 @@ export interface PrefsStore extends Prefs {
   setFloatingMove: (floatingMove: boolean) => void;
   setFloatingRotate: (floatingRotate: boolean) => void;
   setFloatingRepair: (floatingRepair: boolean) => void;
+  setFloatingFill: (floatingFill: boolean) => void;
   setFloatingSell: (floatingSell: boolean) => void;
   setFloatingSellBuilding: (floatingSellBuilding: boolean) => void;
   setFloatingCollect: (floatingCollect: boolean) => void;
@@ -321,6 +324,10 @@ export const prefsStore = createStore<PrefsStore>((set, get) => ({
   },
   setFloatingRepair: (floatingRepair) => {
     set({ floatingRepair });
+    writeStored(get());
+  },
+  setFloatingFill: (floatingFill) => {
+    set({ floatingFill });
     writeStored(get());
   },
   setFloatingSell: (floatingSell) => {
