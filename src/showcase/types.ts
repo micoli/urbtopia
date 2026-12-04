@@ -25,6 +25,13 @@ export interface HallOfFameEntry {
   acceptsRequests: boolean;
 }
 
+export interface FriendCity {
+  cityId: string;
+  cityName: string;
+  citizens: number;
+  publishedAt: number;
+}
+
 export interface ShowcaseStatus {
   optedOut: boolean;
   noticeSeen: boolean;
@@ -45,5 +52,6 @@ export interface ShowcaseClient {
   setOptOut(optedOut: boolean): Promise<void>;
   publish(envelope: string, formatVersion: number, citizens: number, cityName: string): Promise<void>;
   hallOfFame(): Promise<HallOfFameEntry[]>;
+  listFriendCities(userId: string): Promise<FriendCity[]>;
   getShowcase(userId: string, cityId: string): Promise<Showcase>;
 }

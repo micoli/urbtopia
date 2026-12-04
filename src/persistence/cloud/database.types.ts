@@ -897,6 +897,7 @@ export type Database = {
       urb_expire_challenges: { Args: Record<PropertyKey, never>; Returns: undefined };
       urb_expire_offers: { Args: Record<PropertyKey, never>; Returns: undefined };
       urb_friend_count: { Args: { p_user: string }; Returns: number };
+      urb_friend_showcases: { Args: { p_user: string }; Returns: Json };
       urb_generate_daily_challenges: { Args: Record<PropertyKey, never>; Returns: undefined };
       urb_get_bug_report: { Args: { p_id: number }; Returns: Json };
       urb_get_showcase: { Args: { p_city: string; p_user: string }; Returns: Json };

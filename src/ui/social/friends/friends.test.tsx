@@ -8,6 +8,8 @@ import { socialStore, type SocialStore } from '../../../store/socialStore';
 import type { SocialState } from '../../../social/types';
 import { friendsErrorMessage } from './friendsErrorMessage';
 import { FriendsPanel } from './FriendsPanel';
+import type { FriendCitiesState } from '../../../store/showcaseStore';
+import { FriendCitiesView } from './FriendCitiesView';
 
 const noop = () => {};
 const asyncNoop = async () => {};
@@ -47,6 +49,30 @@ function storeOf(): Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleFor
   socialStore.setState({ status: 'idle', profile: null, handleForm: { kind: 'idle' }, search: { kind: 'idle' }, actionFailure: null, conversation: null });
   return socialStore.getState();
 }
+
+describe("a Friend's Cities", () => {
+  const view = (status: FriendCitiesState['status'], cities: FriendCitiesState['cities'] = []) =>
+    renderToStaticMarkup(<FriendCitiesView list={{ userId: 'b', handle: 'Bob', status, cities }} visitBusy={false} visitFailure={null} onBack={noop} onVisit={noop} />);
+
+  it('is reached from the Friend row', () => {
+    const friends = { ...profile, friends: withLists.friends };
+    expect(panel({ profile: friends, onCities: noop })).toContain(t('friends.cities'));
+    expect(panel({ profile: friends })).not.toContain(`>${t('friends.cities')}<`);
+  });
+
+  it('lists name, Citizens and date of the copy', () => {
+    const html = view('ready', [{ cityId: 'c1', cityName: 'Bobville', citizens: 12, publishedAt: Date.UTC(2026, 11, 1) }]);
+    expect(html).toContain('Bobville');
+    expect(html).toContain(t('hall.citizens').replace('{N}', '12'));
+    expect(html).toContain('2026-12-01');
+    expect(html).toContain(t('hall.visit'));
+  });
+
+  it('says when no City is published', () => {
+    expect(view('ready')).toContain(t('friends.cities.none'));
+    expect(view('loading')).not.toContain(t('friends.cities.none'));
+  });
+});
 
 describe('friends panel', () => {
   it('sends a player without Handle to the Profile tab', () => {

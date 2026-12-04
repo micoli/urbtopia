@@ -1,4 +1,5 @@
-import { useSocial, useUi } from '../../common/hooks';
+import { useShowcase, useSocial, useUi } from '../../common/hooks';
+import { FriendCities } from './FriendCities';
 import { FriendsPanel } from './FriendsPanel';
 
 const noop = async () => {};
@@ -13,6 +14,9 @@ export function FriendsTab() {
     const actions = useSocial(s => s.actions);
     const startTrade = useUi(s => s.startTrade);
     const setTab = useUi(s => s.setSocialTab);
+    const citiesOpen = useShowcase(s => s.friendCities !== null);
+    const showcaseActions = useShowcase(s => s.actions);
     return <FriendsPanel status={status} profile={profile} search={search} actionFailure={actionFailure} conversation={conversation}
-                         onOpenProfile={() => setTab('profile')} onTrade={startTrade} actions={actions ?? NO_ACTIONS}/>;
+                         onOpenProfile={() => setTab('profile')} onTrade={startTrade} cities={citiesOpen ? <FriendCities/> : undefined}
+                         onCities={showcaseActions ? friend => void showcaseActions.openFriendCities(friend.userId, friend.handle) : undefined} actions={actions ?? NO_ACTIONS}/>;
 }
