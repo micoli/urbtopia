@@ -6,7 +6,7 @@ import type { TradeLine } from '../core';
 import type { TradeCoordinator, TradeOutcome } from './tradeCoordinator';
 import { SocialError, type Message, type SocialClient, type TradeOffer } from './types';
 
-type Target = Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleForm' | 'setSearch' | 'setActionFailure' | 'setConversation' | 'setTrade'>;
+type Target = Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleForm' | 'setSearch' | 'setActionFailure' | 'setConversation' | 'setTrade' | 'addHallRequested' | 'setHallRequestFailure'>;
 
 export function createSocialActions(
   client: SocialClient,
@@ -81,6 +81,29 @@ export function createSocialActions(
   };
 
   const failureOf = (error: unknown): SocialError => (error instanceof SocialError ? error : new SocialError('unknown'));
+
+  const setAcceptsHallRequests = async (accepts: boolean) => {
+    try {
+      await client.setAcceptsHallRequests(accepts);
+    } catch {
+      return;
+    }
+    await refresh();
+  };
+
+  // The request counts as sent whatever the server did with it: it never says why it ignored one.
+  const requestFromHall = async (userId: string) => {
+    target.setHallRequestFailure(null);
+    try {
+      await client.sendRequestFromHall(userId);
+    } catch (error) {
+      const failure = failureOf(error);
+      return target.setHallRequestFailure({ userId, error: failure.kind, retryAfterSeconds: failure.retryAfterSeconds });
+    }
+    target.addHallRequested(userId);
+    onDone('friendRequestSent');
+    await poll();
+  };
 
   const sendRequest = async (email: string) => {
     const address = email.trim();
@@ -197,6 +220,8 @@ export function createSocialActions(
     setHandle,
     setAvatar,
     setFindable,
+    setAcceptsHallRequests,
+    requestFromHall,
     sendRequest,
     accept: act((userId) => client.acceptRequest(userId)),
     refuse: act((userId) => client.refuseRequest(userId)),

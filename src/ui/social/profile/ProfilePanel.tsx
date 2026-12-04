@@ -13,6 +13,7 @@ import { BlockedList } from '../friends/BlockedList';
 import { FindableToggle } from '../friends/FindableToggle';
 import { HandleForm } from '../friends/HandleForm';
 import { HallOfFameToggle } from '../hall/HallOfFameToggle';
+import { HallRequestsToggle } from '../hall/HallRequestsToggle';
 import { AccountSummary } from './AccountSummary';
 
 interface ProfilePanelProps {
@@ -28,7 +29,7 @@ interface ProfilePanelProps {
     changeDelayMs: number;
     onManageAccount: () => void;
     hallOfFame?: {optedOut: boolean; onChange: (optedOut: boolean) => void};
-    actions: Pick<SocialActions, 'setHandle' | 'setAvatar' | 'setFindable' | 'unblock'>;
+    actions: Pick<SocialActions, 'setHandle' | 'setAvatar' | 'setFindable' | 'setAcceptsHallRequests' | 'unblock'>;
 }
 
 export function ProfilePanel({account, cloudStatus, status, profile, handleForm, medals, donationValue = 0, pendingDonationValue = 0, now, changeDelayMs, onManageAccount, hallOfFame, actions}: ProfilePanelProps) {
@@ -48,6 +49,7 @@ export function ProfilePanel({account, cloudStatus, status, profile, handleForm,
         <AvatarPicker userId={account.userId} chosen={profile.avatar} onChoose={avatar => void actions.setAvatar(avatar)}/>
         <HandleForm key={profile.handle} current={profile.handle} changeWaitSeconds={waitSeconds} state={handleForm} onSubmit={handle => void actions.setHandle(handle)}/>
         <FindableToggle findable={profile.findable} onChange={findable => void actions.setFindable(findable)}/>
+        <HallRequestsToggle accepts={profile.acceptsHallRequests} onChange={accepts => void actions.setAcceptsHallRequests(accepts)}/>
         {hallOfFame ? <HallOfFameToggle optedOut={hallOfFame.optedOut} onChange={hallOfFame.onChange}/> : null}
         <BlockedList blocked={profile.blocked} onUnblock={id => void actions.unblock(id)}/>
         {summary}

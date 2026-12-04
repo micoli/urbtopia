@@ -55,6 +55,7 @@ export function parseSnapshot(json: unknown): SocialSnapshot {
     handle: text(json, 'handle'),
     avatar: optionalText(json, 'avatar'),
     findable: json.findable,
+    acceptsHallRequests: json.acceptsHallRequests !== false,
     handleChangedAt: time(json, 'handleChangedAt'),
     friends: rows(json.friends).map((row): Friend => ({ userId: text(row, 'userId'), handle: text(row, 'handle'), avatar: optionalText(row, 'avatar'), since: time(row, 'since'), unread: number(row, 'unread'), lastMessageAt: row.lastMessageAt === null ? null : time(row, 'lastMessageAt'), medals: parseMedals(row.medals) })),
     incoming: rows(json.incoming).map((row): FriendRequest => ({ userId: text(row, 'userId'), handle: text(row, 'handle'), avatar: optionalText(row, 'avatar'), at: time(row, 'at') })),

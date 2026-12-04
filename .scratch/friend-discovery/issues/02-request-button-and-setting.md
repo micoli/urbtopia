@@ -1,6 +1,6 @@
 # Request button in the Hall of fame and the Visit, and its setting
 
-Status: ready-for-agent
+Status: ready-for-human - code done, typecheck, lint and vitest pass; setup detour and recipient side not played in the browser
 Blocked by: 01
 Spec: ../spec.md
 
@@ -10,8 +10,13 @@ Spec: ../spec.md
 
 ## Acceptance criteria
 
-- [ ] Button absent for a Friend and for an owner who refuses; "Request sent" when outgoing or just sent.
+- [x] Button absent for a Friend and for an owner who refuses; "Request sent" when outgoing or just sent.
 - [ ] A visitor without email or Handle is told what is missing, configures it, and is offered the same request again.
-- [ ] Cap errors show an understandable reason.
+- [x] Cap errors show an understandable reason.
 - [ ] Component tests and stories; keyboard and phone width checked.
 - [ ] Played with two accounts through `?local-auth`.
+
+## Comments
+
+- Played in the browser with one `?local-auth` account against local dev data: request sent from a Hall of fame row (pending row confirmed in the database), button in the Visit banner, setting turned off (confirmed in the database), phone width.
+- Still to play: the detour of a player without email or Handle (covered by unit tests only), the recipient accepting, keyboard.

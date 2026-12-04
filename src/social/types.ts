@@ -104,6 +104,7 @@ export interface SocialState {
   handle: string;
   avatar: string | null;
   findable: boolean;
+  acceptsHallRequests: boolean;
   handleChangedAt: number;
   friends: Friend[];
   incoming: FriendRequest[];
@@ -148,6 +149,8 @@ export interface SocialClient {
   setAvatar(avatar: string | null): Promise<void>;
   setFindable(findable: boolean): Promise<void>;
   sendRequestByEmail(email: string): Promise<void>;
+  setAcceptsHallRequests(accepts: boolean): Promise<void>;
+  sendRequestFromHall(userId: string): Promise<void>;
   acceptRequest(userId: string): Promise<void>;
   refuseRequest(userId: string): Promise<void>;
   removeFriend(userId: string): Promise<void>;

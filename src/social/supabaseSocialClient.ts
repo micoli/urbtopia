@@ -85,6 +85,14 @@ class SupabaseSocialClient implements SocialClient {
     await this.call(() => this.client.rpc('urb_set_findable', { p_findable: findable }));
   }
 
+  async setAcceptsHallRequests(accepts: boolean): Promise<void> {
+    await this.call(() => this.client.rpc('urb_set_accepts_hall_requests', { p_accepts: accepts }));
+  }
+
+  async sendRequestFromHall(userId: string): Promise<void> {
+    await this.call(() => this.client.rpc('urb_send_friend_request_from_hall', { p_user: userId }));
+  }
+
   async sendRequestByEmail(email: string): Promise<void> {
     await this.call(() => this.client.rpc('urb_send_friend_request_by_email', { p_email: email }));
   }

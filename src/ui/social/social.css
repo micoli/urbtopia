@@ -56,4 +56,6 @@
 .hall-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
 .hall-rank { width: 1.5rem; text-align: right; font-weight: bold; }
 .hall-citizens { margin-left: auto; font-variant-numeric: tabular-nums; }
+.hall-request, .hall-pending { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.hall-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-8); margin-left: auto; }
 .hall-notice { display: grid; gap: var(--space-8); max-width: 28rem; }

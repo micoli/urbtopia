@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { pendingExchangesCount, pendingFriendsCount, pendingGroupsCount } from '../../social/pendingCount';
 import { t } from '../../i18n/t';
 import { CloseButton } from '../common/CloseButton';
@@ -24,6 +25,10 @@ export function SocialWindow() {
     const openSettings = useUi(s => s.openSettingsFromSocial);
     const panel = useModalFocus(open, toggle);
     const backdrop = useBackdropClose(toggle);
+    const resumeHallRequest = useSocial(s => s.pendingHallRequest !== null && s.profile !== null);
+    useEffect(() => {
+        if (open && resumeHallRequest) setTab('hall');
+    }, [open, resumeHallRequest, setTab]);
     if (!open) return null;
     return <div className="dialog-backdrop window-backdrop city-management-backdrop" {...backdrop}>
         <div className="eco-dashboard social-window window-surface" ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="social-heading">

@@ -22,6 +22,7 @@ export interface HallOfFameEntry {
   handle: string;
   avatar: string | null;
   citizens: number;
+  acceptsRequests: boolean;
 }
 
 export interface ShowcaseStatus {

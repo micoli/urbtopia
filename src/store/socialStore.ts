@@ -14,6 +14,16 @@ export interface ActionFailure {
   retryAfterSeconds: number | null;
 }
 
+export interface HallRequestFailure extends ActionFailure {
+  userId: string;
+}
+
+// A request the player wanted to send before having an email and a Handle.
+export interface PendingHallRequest {
+  userId: string;
+  handle: string;
+}
+
 export interface ConversationState {
   userId: string;
   handle: string;
@@ -69,6 +79,8 @@ export interface SocialActions {
   setHandle: (handle: string) => Promise<void>;
   setAvatar: (avatar: string | null) => Promise<void>;
   setFindable: (findable: boolean) => Promise<void>;
+  setAcceptsHallRequests: (accepts: boolean) => Promise<void>;
+  requestFromHall: (userId: string) => Promise<void>;
 }
 
 export interface SocialStore {
@@ -79,6 +91,9 @@ export interface SocialStore {
   search: SearchState;
   actionFailure: ActionFailure | null;
   conversation: ConversationState | null;
+  hallRequested: string[];
+  hallRequestFailure: HallRequestFailure | null;
+  pendingHallRequest: PendingHallRequest | null;
   tradeBusy: boolean;
   tradeFailure: TradeFailure | null;
   groups: Group[] | null;
@@ -96,6 +111,9 @@ export interface SocialStore {
   setActionFailure: (failure: ActionFailure | null) => void;
   setConversation: (conversation: ConversationState | null) => void;
   setTrade: (trade: { busy: boolean; failure: TradeFailure | null }) => void;
+  addHallRequested: (userId: string) => void;
+  setHallRequestFailure: (failure: HallRequestFailure | null) => void;
+  setPendingHallRequest: (pending: PendingHallRequest | null) => void;
   setGroups: (groups: Group[] | null, revision: number | null) => void;
   setGroupConversation: (conversation: GroupConversationState | null) => void;
   setGroupBusy: (busy: boolean) => void;
@@ -110,6 +128,9 @@ export const socialStore = createStore<SocialStore>((set) => ({
   search: { kind: 'idle' },
   actionFailure: null,
   conversation: null,
+  hallRequested: [],
+  hallRequestFailure: null,
+  pendingHallRequest: null,
   tradeBusy: false,
   tradeFailure: null,
   groups: null,
@@ -119,6 +140,9 @@ export const socialStore = createStore<SocialStore>((set) => ({
   groupFailure: null,
   actions: null,
   groupActions: null,
+  addHallRequested: (userId) => set((state) => ({ hallRequested: [...state.hallRequested, userId] })),
+  setHallRequestFailure: (hallRequestFailure) => set({ hallRequestFailure }),
+  setPendingHallRequest: (pendingHallRequest) => set({ pendingHallRequest }),
   enable: (actions, groupActions) => set({ enabled: true, actions, groupActions }),
   setStatus: (status) => set({ status }),
   setProfile: (profile) => set({ profile }),

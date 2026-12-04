@@ -19,6 +19,7 @@ const profile: SocialState = {
   handle: 'Alice',
   avatar: null,
   findable: true,
+  acceptsHallRequests: true,
   handleChangedAt: 0,
   friends: [],
   incoming: [],
@@ -42,7 +43,7 @@ const panel = (props: Partial<Parameters<typeof FriendsPanel>[0]> = {}) =>
     />,
   );
 
-function storeOf(): Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleForm' | 'setSearch' | 'setActionFailure' | 'setConversation' | 'setTrade'> {
+function storeOf(): Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleForm' | 'setSearch' | 'setActionFailure' | 'setConversation' | 'setTrade' | 'addHallRequested' | 'setHallRequestFailure'> {
   socialStore.setState({ status: 'idle', profile: null, handleForm: { kind: 'idle' }, search: { kind: 'idle' }, actionFailure: null, conversation: null });
   return socialStore.getState();
 }

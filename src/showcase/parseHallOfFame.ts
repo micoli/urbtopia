@@ -27,6 +27,7 @@ export function parseHallOfFame(data: unknown): HallOfFameEntry[] {
       handle: text(entry.handle),
       avatar: entry.avatar === null ? null : text(entry.avatar),
       citizens: integer(entry.citizens),
+      acceptsRequests: entry.acceptsRequests === true,
     };
   });
 }
