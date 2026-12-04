@@ -7,7 +7,7 @@
   --modern-command-clearance: 4.5rem;
 }
 
-:root[data-interface-mode]:not([data-interface-mode='legacy']) .action-button {
+:root:is([data-interface-mode]:not([data-interface-mode='legacy']), [data-interface-theme='light']) .action-button {
   box-shadow: inset 0 0 0 1px var(--tab-divider);
 }
 
@@ -15,7 +15,6 @@
   --color-text: var(--modern-ink);
   --color-text-muted: var(--modern-muted);
   --modern-window-background: var(--modern-paper);
-  --action-button-font-size: var(--font-size-md);
   --action-button-font-weight: 650;
   --action-button-primary-weight: var(--action-button-font-weight);
   background: var(--modern-window-background);

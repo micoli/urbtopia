@@ -104,7 +104,6 @@
 .modern-venue-panel {
   --color-text: var(--modern-ink);
   --color-text-muted: var(--modern-muted);
-  --action-button-font-size: var(--font-size-md);
   --action-button-font-weight: 650;
   position: absolute;
   z-index: 11;
