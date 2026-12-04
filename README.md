@@ -42,7 +42,7 @@ npm run dev      # http://localhost:5173, prepares models and codex previews fir
 | `?keep-local` (URL parameter) | When the local city and the Cloud save diverged, keeps the local city without the Save conflict dialog; use it in end-to-end and Playwright tests, with `?bypass-tutorial` |
 | `npm run storybook` | Storybook (port 6006, or `pitchfork start ur/storybook` on 5183): every UI primitive and panel, driven by game fixtures; see [docs/storybook.md](docs/storybook.md) |
 | `npm run build-storybook` / `npm run test:storybook` | Build the static Storybook, then open every story and fail on a crash or an empty render |
-| `npm run casino:sim` | Casino simulator: play each Minigame with 100 000 Urbs, one URL per game (`/slot-machine`, `/blackjack`, `/blockmatch`, optional `?tier=`) |
+| `npm run simulators` | [Dev simulators](tools/dev-simulators/README.md): puzzle lab, casino simulator and architect studio, one tab each |
 | `npm run codex:generate` | Generate static codex images; append `-- --force` to regenerate |
 | `npm run test:codex` | Browser checks against a production build, including mobile and offline access |
 | `npm run test:codex:images` | CI check that every codex image exists in the production build and is served |
@@ -59,7 +59,7 @@ The full local environment is the game and tools run by [pitchfork](https://pitc
 mise install                    # pinned Node, pitchfork, Supabase CLI, gitleaks
 cp .env.example .env.local      # local Supabase URL and public demo key (skip to play without the Cloud save)
 npm run db:start                # docker compose: Postgres, Auth, REST, Studio, Mailpit, index page
-pitchfork start ur/dev ur/assets-editor ur/casino-sim
+pitchfork start ur/dev ur/assets-editor ur/simulators
 ```
 
 Then open the index: **http://127.0.0.1:5170/**. It lists every service below with a dot showing which ones answer.
@@ -70,13 +70,13 @@ Then open the index: **http://127.0.0.1:5170/**. It lists every service below wi
 | Game | http://localhost:5175/ | `pitchfork start ur/dev` |
 | Assets editor | http://localhost:5181/ | `pitchfork start ur/assets-editor` |
 | GLB viewer | http://localhost:5190/ | `pitchfork start ur/glb-viewer` |
-| Casino simulator | http://localhost:5182/ | `pitchfork start ur/casino-sim` |
+| Dev simulators | http://localhost:5303/ | `pitchfork start ur/simulators` |
 | Pitchfork dashboard | http://localhost:3120/ | pitchfork (start and stop daemons from there too) |
 | Supabase Studio | http://127.0.0.1:54323/ | `npm run db:start` |
 | Mailpit (emails sent by Auth) | http://127.0.0.1:54324/ | `npm run db:start` |
 | Supabase API | http://127.0.0.1:54321 | `npm run db:start` |
 
-Stop everything with `pitchfork stop ur/dev ur/assets-editor ur/casino-sim` and `npm run db:stop`. Without pitchfork, `npm run dev` serves the game on http://localhost:5173 instead.
+Stop everything with `pitchfork stop ur/dev ur/assets-editor ur/simulators` and `npm run db:stop`. Without pitchfork, `npm run dev` serves the game on http://localhost:5173 instead.
 
 ## Cloud saves database
 
@@ -127,7 +127,7 @@ Most 3D models are made in Blender from Python recipes and versioned as GLB in `
 
 The game ships only these hand-made models. The assets editor (`npm run assets:editor`) reads every source directly and can import a Quaternius FBX zip into `assets/quaternus/` for browsing; `npm run assets` would convert any of its models a Game object uses to GLB with the three.js FBX loader, keeping a single GLTF loader at runtime.
 
-The [`prototypes`](prototypes) folder holds throwaway prototypes (render benchmark, touch UX, casino simulator) that informed the design. Only their sources are versioned; `npm run assets:prototypes` copies the models they load.
+The [`prototypes`](prototypes) folder holds throwaway prototypes (render benchmark, touch UX) that informed the design. Only their sources are versioned; `npm run assets:prototypes` copies the models they load.
 
 ## Credits
 

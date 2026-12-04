@@ -1,0 +1,9 @@
+:root { color-scheme: dark; font: 14px/1.4 system-ui, sans-serif; --bg: #0f121b; --panel: #181c28; --line: #2a3042; --fg: #f4f6fb; --muted: #8b93a8; --accent: #35d07f; }
+body { display: flex; flex-direction: column; height: 100dvh; margin: 0; background: var(--bg); color: var(--fg); }
+nav { display: flex; gap: 4px; padding: 6px 8px 0; background: var(--panel); border-bottom: 1px solid var(--line); overflow-x: auto; }
+button { padding: 8px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; white-space: nowrap; cursor: pointer; }
+button:hover { color: var(--fg); }
+button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--fg); }
+main { position: relative; flex: 1; min-height: 0; }
+iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+iframe.active { visibility: visible; }
