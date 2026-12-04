@@ -1255,8 +1255,12 @@ The picture of a character chosen by a Player account from a closed set of twelv
 _Avoid_: Portrait, profile picture, icon
 
 **Friend request**:
-An invitation from one Player account to another, found by exact email, that the other accepts or ignores. Searching an email never reveals whether an account exists.
+An invitation from one Player account to another, found by exact email or met through one of its Cities in the Hall of fame, that the other accepts or ignores. Searching an email never reveals whether an account exists. A Player account can refuse the requests coming from the Hall of fame, independently of being findable by email.
 _Avoid_: Follow, invite
+
+**Inbox**:
+The list, in the Social window, of what waits for a gesture of the player: Friend requests received, Conversations and Groups with unread messages, Trade offers received, and what a Trade offer pays or returns, whichever City it goes back to. One line per subject. Challenges, the Daily puzzle and Shipments are not in it.
+_Avoid_: Notifications, to-do, activity feed
 
 **Friend**:
 A Player account linked to another by an accepted Friend request. The link is mutual and either side can end it.
@@ -1367,7 +1371,7 @@ The copy of a City that other players can Visit, one per City. It is kept separa
 _Avoid_: Public save, snapshot, preview
 
 **Visit**:
-Looking around the Showcase of another Player account's City in the game, chosen among its Cities that have one, read-only: nothing advances, nothing can be built or changed, and the visitor's own city and saves are never touched. Anyone can Visit, including a Player account without email.
+Looking around the Showcase of another Player account's City in the game, chosen from the Hall of fame or from a Friend's Cities that have one, read-only: nothing advances, nothing can be built or changed, and the visitor's own city and saves are never touched. Anyone can Visit, including a Player account without email.
 _Avoid_: Spectate, preview, load
 
 **Back office**:
