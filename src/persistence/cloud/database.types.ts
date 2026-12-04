@@ -553,6 +553,7 @@ export type Database = {
       };
       urb_profiles: {
         Row: {
+          accepts_hall_requests: boolean;
           avatar: string | null;
           created_at: string;
           findable: boolean;
@@ -565,6 +566,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          accepts_hall_requests?: boolean;
           avatar?: string | null;
           created_at?: string;
           findable?: boolean;
@@ -576,6 +578,7 @@ export type Database = {
           user_id: string;
         };
         Update: {
+          accepts_hall_requests?: boolean;
           avatar?: string | null;
           created_at?: string;
           findable?: boolean;
@@ -894,6 +897,7 @@ export type Database = {
       urb_expire_challenges: { Args: Record<PropertyKey, never>; Returns: undefined };
       urb_expire_offers: { Args: Record<PropertyKey, never>; Returns: undefined };
       urb_friend_count: { Args: { p_user: string }; Returns: number };
+      urb_friend_showcases: { Args: { p_user: string }; Returns: Json };
       urb_generate_daily_challenges: { Args: Record<PropertyKey, never>; Returns: undefined };
       urb_get_bug_report: { Args: { p_id: number }; Returns: Json };
       urb_get_showcase: { Args: { p_city: string; p_user: string }; Returns: Json };
@@ -905,6 +909,19 @@ export type Database = {
       urb_group_member: { Args: { p_group: string; p_user: string }; Returns: undefined };
       urb_group_name: { Args: { p_name: string }; Returns: string };
       urb_hall_of_fame: { Args: Record<PropertyKey, never>; Returns: Json };
+      urb_hall_of_fame_ranking: {
+        Args: { p_viewer: string };
+        Returns: {
+          accepts_requests: boolean;
+          avatar: string;
+          citizens: number;
+          city_id: string;
+          city_name: string;
+          handle: string;
+          place: number;
+          user_id: string;
+        }[];
+      };
       urb_has_blocked: { Args: { p_blocked: string; p_blocker: string }; Returns: boolean };
       urb_leave_group: { Args: { p_group: string }; Returns: undefined };
       urb_list_bug_reports: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -990,8 +1007,10 @@ export type Database = {
         Returns: number;
       };
       urb_send_friend_request_by_email: { Args: { p_email: string }; Returns: undefined };
+      urb_send_friend_request_from_hall: { Args: { p_user: string }; Returns: undefined };
       urb_send_group_message: { Args: { p_body: string; p_group: string }; Returns: number };
       urb_send_message: { Args: { p_body: string; p_to: string }; Returns: number };
+      urb_set_accepts_hall_requests: { Args: { p_accepts: boolean }; Returns: undefined };
       urb_set_avatar: { Args: { p_avatar: string }; Returns: undefined };
       urb_set_findable: { Args: { p_findable: boolean }; Returns: undefined };
       urb_set_hall_of_fame_opt_out: {

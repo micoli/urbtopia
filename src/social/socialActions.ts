@@ -6,7 +6,9 @@ import type { TradeLine } from '../core';
 import type { TradeCoordinator, TradeOutcome } from './tradeCoordinator';
 import { SocialError, type Message, type SocialClient, type TradeOffer } from './types';
 
-type Target = Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleForm' | 'setSearch' | 'setActionFailure' | 'setConversation' | 'setTrade'>;
+type Target = Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleForm' | 'setSearch' | 'setActionFailure' | 'setConversation' | 'setTrade' | 'addHallRequested' | 'setHallRequestFailure' | 'setUnreachable' | 'setInboxAnswered'>;
+
+const isOffline = (error: unknown) => error instanceof SocialError && error.kind === 'offline';
 
 export function createSocialActions(
   client: SocialClient,
@@ -22,10 +24,12 @@ export function createSocialActions(
     target.setStatus('loading');
     try {
       const snapshot = await client.list(null);
+      target.setUnreachable(false);
       if (!snapshot.changed) return;
       target.setProfile(snapshot);
       target.setStatus('ready');
     } catch (error) {
+      target.setUnreachable(isOffline(error));
       if (error instanceof SocialError && error.kind === 'handle-required') {
         target.setProfile(null);
         target.setStatus('no-handle');
@@ -38,10 +42,12 @@ export function createSocialActions(
   const poll = async () => {
     try {
       const snapshot = await client.list(currentRevision());
+      target.setUnreachable(false);
       if (!snapshot.changed) return;
       target.setProfile(snapshot);
       target.setStatus('ready');
     } catch (error) {
+      if (isOffline(error)) target.setUnreachable(true);
       if (error instanceof SocialError && error.kind === 'handle-required') await refresh();
     }
   };
@@ -81,6 +87,29 @@ export function createSocialActions(
   };
 
   const failureOf = (error: unknown): SocialError => (error instanceof SocialError ? error : new SocialError('unknown'));
+
+  const setAcceptsHallRequests = async (accepts: boolean) => {
+    try {
+      await client.setAcceptsHallRequests(accepts);
+    } catch {
+      return;
+    }
+    await refresh();
+  };
+
+  // The request counts as sent whatever the server did with it: it never says why it ignored one.
+  const requestFromHall = async (userId: string) => {
+    target.setHallRequestFailure(null);
+    try {
+      await client.sendRequestFromHall(userId);
+    } catch (error) {
+      const failure = failureOf(error);
+      return target.setHallRequestFailure({ userId, error: failure.kind, retryAfterSeconds: failure.retryAfterSeconds });
+    }
+    target.addHallRequested(userId);
+    onDone('friendRequestSent');
+    await poll();
+  };
 
   const sendRequest = async (email: string) => {
     const address = email.trim();
@@ -179,9 +208,20 @@ export function createSocialActions(
     await trades?.reconcile(currentOffers());
   };
 
+  // The Lot is claimed at once so the player reads where it went.
+  const acceptTradeOffer = async (offer: TradeOffer) => {
+    target.setInboxAnswered(null);
+    const outcome = await runTrade(() => trades!.acceptOffer(offer));
+    if (!outcome.ok) return outcome;
+    target.setInboxAnswered(offer.id);
+    await reconcileTrades();
+    await poll();
+    return outcome;
+  };
+
   return {
     createTradeOffer: (to: string, lot: TradeLine[], price: number) => runTrade(() => trades!.createOffer(to, lot, price), true),
-    acceptTradeOffer: (offer: TradeOffer) => runTrade(() => trades!.acceptOffer(offer)),
+    acceptTradeOffer,
     declineTradeOffer: (offerId: string) => runTrade(() => trades!.declineOffer(offerId)),
     reconcileTrades,
     openConversation,
@@ -197,6 +237,8 @@ export function createSocialActions(
     setHandle,
     setAvatar,
     setFindable,
+    setAcceptsHallRequests,
+    requestFromHall,
     sendRequest,
     accept: act((userId) => client.acceptRequest(userId)),
     refuse: act((userId) => client.refuseRequest(userId)),

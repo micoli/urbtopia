@@ -69,7 +69,7 @@ describe('showcaseContent', () => {
 
 describe('parsers', () => {
   it('reads the ranking', () => {
-    const row = { rank: 1, userId: 'u', cityId: 'c1', cityName: 'Alice Harbour', handle: 'Alice', avatar: null, citizens: 12 };
+    const row = { rank: 1, userId: 'u', cityId: 'c1', cityName: 'Alice Harbour', handle: 'Alice', avatar: null, citizens: 12, acceptsRequests: true };
     expect(parseHallOfFame([row])).toEqual([row]);
   });
 

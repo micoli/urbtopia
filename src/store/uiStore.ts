@@ -5,6 +5,7 @@ import { prefsStore } from '../i18n/prefsStore';
 import { aimTile, type PointerKind } from '../tools/aim';
 import { confirmTool, evaluateTool, extendBrush, isPathTool, selectionGhost, toolLevel, type Evaluation, type GhostSpec, type Tool } from '../tools/tools';
 import { defaultSocialTab } from '../social/defaultSocialTab';
+import { pendingSocialCount } from '../social/pendingCount';
 import { cloudStore } from './cloudStore';
 import { sendAchievementSignal } from './achievementSignal';
 import { gameStore } from './gameStore';
@@ -21,7 +22,7 @@ const LOCATOR_DURATION_MS = 2000;
 
 export type Flyout = 'build' | 'roads' | 'land' | null;
 export type MarketTab = 'market' | 'events';
-export type SocialTab = 'friends' | 'groups' | 'exchanges' | 'hall' | 'profile';
+export type SocialTab = 'inbox' | 'friends' | 'groups' | 'exchanges' | 'hall' | 'profile';
 export type SettingsTab = 'game' | 'display' | 'saves' | 'app' | 'reports';
 
 export interface UiStore {
@@ -263,7 +264,7 @@ export const uiStore = createStore<UiStore>((set, get) => {
     toggleSocial: () => {
       const opening = !get().socialOpen;
       if (opening) get().cancelTool();
-      const landing = opening ? { socialTab: defaultSocialTab({ hasEmail: Boolean(cloudStore.getState().account?.email), status: socialStore.getState().status }) } : {};
+      const landing = opening ? { socialTab: defaultSocialTab({ hasEmail: Boolean(cloudStore.getState().account?.email), status: socialStore.getState().status, pending: pendingSocialCount(socialStore.getState().profile, socialStore.getState().groups) }) } : {};
       set(opening ? { ...landing, ...NO_WINDOW_OPEN, socialOpen: true, flyout: null } : { socialOpen: false, flyout: null });
     },
     setSocialTab: (socialTab) => set({ socialTab }),

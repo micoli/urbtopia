@@ -15,11 +15,12 @@ interface FriendRowProps {
     medals: MedalInfo[];
     onMessage: () => void;
     onTrade: () => void;
+    onCities?: () => void;
     onRemove: () => void;
     onBlock: () => void;
 }
 
-export function FriendRow({userId, handle, avatar, unread, medals, onMessage, onTrade, onRemove, onBlock}: FriendRowProps) {
+export function FriendRow({userId, handle, avatar, unread, medals, onMessage, onTrade, onCities, onRemove, onBlock}: FriendRowProps) {
     const [confirming, setConfirming] = useState<'remove' | 'block' | null>(null);
     const done = (run: () => void) => () => {
         setConfirming(null);
@@ -30,6 +31,7 @@ export function FriendRow({userId, handle, avatar, unread, medals, onMessage, on
         <MedalList medals={medals}/>
         <ActionButton variant="primary" onClick={onMessage}>{t('friends.message')}<CountBadge count={unread} label={t('friends.unread')}/></ActionButton>
         <ActionButton onClick={onTrade}>{t('friends.trade')}</ActionButton>
+        {onCities ? <ActionButton onClick={onCities}>{t('friends.cities')}</ActionButton> : null}
         {confirming !== 'block' ? <InlineConfirm confirming={confirming === 'remove'} triggerLabel={t('friends.remove')} confirmLabel={t('friends.remove')}
             message={t('friends.removeConfirm').replace('{H}', handle)} onRequest={() => setConfirming('remove')} onCancel={() => setConfirming(null)} onConfirm={done(onRemove)}/> : null}
         {confirming !== 'remove' ? <InlineConfirm confirming={confirming === 'block'} triggerLabel={t('friends.block')} confirmLabel={t('friends.block')}

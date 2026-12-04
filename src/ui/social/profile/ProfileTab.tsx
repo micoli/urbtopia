@@ -5,7 +5,7 @@ import { ProfilePanel } from './ProfilePanel';
 const DAY_MS = 86_400_000;
 const noop = async () => {};
 const NO_MEDALS: never[] = [];
-const NO_ACTIONS = {setHandle: noop, setAvatar: noop, setFindable: noop, unblock: noop};
+const NO_ACTIONS = {setHandle: noop, setAvatar: noop, setFindable: noop, setAcceptsHallRequests: noop, unblock: noop};
 
 export function ProfileTab() {
     const account = useCloud(s => s.account);

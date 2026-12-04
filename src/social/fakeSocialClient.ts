@@ -1,3 +1,4 @@
+import { offersByCity } from './offersByCity';
 import type { MedalInfo } from '../challenges/types';
 import type { TradeLine } from '../core';
 import { isAvatarId } from './avatar';
@@ -19,6 +20,7 @@ interface Member {
   handle: string | null;
   avatar: string | null;
   findable: boolean;
+  acceptsHallRequests: boolean;
   handleChangedAt: number;
   revision: number;
   searches: number[];
@@ -75,7 +77,7 @@ export class FakeSocialWorld {
   }
 
   addPlayer(userId: string, email: string | null = `${userId}@example.com`, handle: string | null = null): FakeSocialClient {
-    this.members.set(userId, { userId, email: email ?? '', handle, avatar: null, findable: true, handleChangedAt: 0, revision: 1, searches: [] });
+    this.members.set(userId, { userId, email: email ?? '', handle, avatar: null, findable: true, acceptsHallRequests: true, handleChangedAt: 0, revision: 1, searches: [] });
     return new FakeSocialClient(this, userId, email !== null);
   }
 
@@ -231,6 +233,22 @@ export class FakeSocialClient implements SocialClient {
     this.world.bump(this.userId);
   }
 
+  async setAcceptsHallRequests(accepts: boolean): Promise<void> {
+    const me = this.guard();
+    me.acceptsHallRequests = accepts;
+    this.world.bump(this.userId);
+  }
+
+  // The fake has no ranking: every player with a Handle counts as being in the Hall of fame.
+  async sendRequestFromHall(userId: string): Promise<void> {
+    this.guard();
+    if (this.world.friendCount(this.userId) >= MAX_FRIENDS) throw new SocialError('cap-friends');
+    if (this.world.outgoingCount(this.userId) >= MAX_OUTGOING_REQUESTS) throw new SocialError('cap-outgoing');
+    const target = this.world.member(userId);
+    if (target.handle === null || !target.acceptsHallRequests || userId === this.userId) return;
+    this.openRequest(userId);
+  }
+
   async sendRequestByEmail(email: string): Promise<void> {
     const me = this.guard();
     const now = this.world.clock();
@@ -294,6 +312,7 @@ export class FakeSocialClient implements SocialClient {
       handle: me.handle ?? '',
       avatar: me.avatar,
       findable: me.findable,
+      acceptsHallRequests: me.acceptsHallRequests,
       handleChangedAt: me.handleChangedAt,
       friends: links
         .filter((link) => link.state === 'accepted')
@@ -308,7 +327,7 @@ export class FakeSocialClient implements SocialClient {
       blocked: links
         .filter((link) => link.state === 'blocked' && link.actorId === this.userId)
         .map((link) => ({ userId: userIdOf(link), handle: handleOf(link), avatar: avatarOf(link) })),
-      offers: this.world.trades.listFor(this.userId).filter((offer) => offer.cityId == null || offer.cityId === this.cityId),
+      ...offersByCity(this.world.trades.listFor(this.userId), this.cityId),
     };
   }
 

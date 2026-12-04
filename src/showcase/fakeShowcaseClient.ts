@@ -1,4 +1,4 @@
-import { ShowcaseError, type HallOfFameEntry, type Showcase, type ShowcaseClient, type ShowcaseStatus } from './types';
+import { ShowcaseError, type FriendCity, type HallOfFameEntry, type Showcase, type ShowcaseClient, type ShowcaseStatus } from './types';
 
 export interface PublishedShowcase {
   cityName: string;
@@ -12,6 +12,7 @@ export class FakeShowcaseClient implements ShowcaseClient {
   published: PublishedShowcase[] = [];
   entries: HallOfFameEntry[] = [];
   showcases = new Map<string, Showcase>();
+  friendCities = new Map<string, FriendCity[]>();
   member = true;
   offline = false;
 
@@ -42,6 +43,11 @@ export class FakeShowcaseClient implements ShowcaseClient {
   async hallOfFame(): Promise<HallOfFameEntry[]> {
     this.check();
     return this.entries.map((entry) => ({ ...entry }));
+  }
+
+  async listFriendCities(userId: string): Promise<FriendCity[]> {
+    this.check();
+    return this.friendCities.get(userId) ?? [];
   }
 
   // A Showcase is found by `userId:cityId`, or by `userId` alone when the test does not care about the City.

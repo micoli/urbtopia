@@ -7,11 +7,15 @@ import { SocialTabs } from '../SocialTabs';
 import { HallOfFameList } from './HallOfFameList';
 import { HallOfFameNoticeView } from './HallOfFameNoticeView';
 import { HallOfFameToggle } from './HallOfFameToggle';
+import type { HallRequestState } from '../../../social/hallRequest';
+import { HallRequestView } from './HallRequestView';
+import { HallRequestsToggle } from './HallRequestsToggle';
+import { PendingHallRequestView } from './PendingHallRequestView';
 
 const noop = () => {};
 const entries: HallOfFameEntry[] = [
-  { rank: 1, userId: 'u1', cityId: 'c1', cityName: 'Alice Harbour', handle: 'Alice', avatar: null, citizens: 1200 },
-  { rank: 2, userId: 'u2', cityId: 'c2', cityName: 'Bobville', handle: 'Bob', avatar: 'character-male-a', citizens: 900 },
+  { rank: 1, userId: 'u1', cityId: 'c1', cityName: 'Alice Harbour', handle: 'Alice', avatar: null, citizens: 1200, acceptsRequests: true },
+  { rank: 2, userId: 'u2', cityId: 'c2', cityName: 'Bobville', handle: 'Bob', avatar: 'character-male-a', citizens: 900, acceptsRequests: true },
 ];
 
 const list = (props: Partial<Parameters<typeof HallOfFameList>[0]> = {}) =>
@@ -47,6 +51,34 @@ describe('Hall of fame list', () => {
   });
 });
 
+describe('Friend request button', () => {
+  const request = (state: HallRequestState, failure: string | null = null) => renderToStaticMarkup(<HallRequestView state={state} failure={failure} onSend={noop} onSetup={noop} />);
+
+  it('offers the request, then says it was sent', () => {
+    expect(request('offer')).toContain(t('hall.request.send'));
+    expect(request('sent')).toContain(t('hall.request.sent'));
+    expect(request('hidden')).toBe('');
+  });
+
+  it('stays visible and says what is missing', () => {
+    expect(request('missing-handle')).toContain(t('hall.request.send'));
+    expect(request('missing-handle')).toContain(t('hall.request.missing-handle').replace("'", '&#x27;'));
+  });
+
+  it('shows why a request failed', () => {
+    expect(request('offer', 'Too many requests')).toContain('Too many requests');
+  });
+
+  it('is offered again once the setup is done', () => {
+    expect(renderToStaticMarkup(<PendingHallRequestView handle="Bob" failure={null} onSend={noop} onDismiss={noop} />)).toContain('Bob');
+  });
+
+  it('can be refused from the profile', () => {
+    expect(renderToStaticMarkup(<HallRequestsToggle accepts onChange={noop} />)).toContain('checked');
+    expect(renderToStaticMarkup(<HallRequestsToggle accepts={false} onChange={noop} />)).not.toContain('checked');
+  });
+});
+
 describe('Hall of fame toggle', () => {
   it('is checked by default, since the player is in unless they opt out', () => {
     expect(renderToStaticMarkup(<HallOfFameToggle optedOut={false} onChange={noop} />)).toContain('checked');
@@ -76,7 +108,7 @@ describe('Visit banner', () => {
 
 describe('Social tabs', () => {
   it('includes the Hall of fame', () => {
-    const html = renderToStaticMarkup(<SocialTabs tab="hall" friendsPending={0} groupsPending={0} exchangesPending={0} onSelect={noop} />);
+    const html = renderToStaticMarkup(<SocialTabs tab="hall" inboxPending={0} friendsPending={0} groupsPending={0} exchangesPending={0} onSelect={noop} />);
     expect(html).toContain(t('social.tab.hall'));
   });
 });

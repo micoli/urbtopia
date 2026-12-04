@@ -14,11 +14,13 @@ const profile: SocialState = {
   handle: 'Alice',
   avatar: null,
   findable: true,
+  acceptsHallRequests: true,
   handleChangedAt: 0,
   friends: [],
   incoming: [],
   outgoing: [],
   blocked: [{ userId: 'e', handle: 'Erin', avatar: null }],
+  elsewhere: [],
   offers: [],
 };
 
@@ -34,7 +36,7 @@ const panel = (props: Partial<Parameters<typeof ProfilePanel>[0]> = {}) =>
       now={0}
       changeDelayMs={30 * DAY_MS}
       onManageAccount={noop}
-      actions={{ setHandle: asyncNoop, setAvatar: asyncNoop, setFindable: asyncNoop, unblock: asyncNoop }}
+      actions={{ setHandle: asyncNoop, setAvatar: asyncNoop, setFindable: asyncNoop, setAcceptsHallRequests: asyncNoop, unblock: asyncNoop }}
       {...props}
     />,
   );

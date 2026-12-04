@@ -25,7 +25,7 @@ test('visits a Showcase read-only and returns to the own city untouched', async 
       now: Date.now,
       onState: (visit) => showcaseStore.getState().setVisit(visit),
     });
-    showcaseStore.getState().enable({ refreshHallOfFame: async () => {}, acknowledgeNotice: async () => {}, setOptOut: async () => {}, visit: (userId, cityId) => controller.visit(userId, cityId), leaveVisit: () => controller.leave() });
+    showcaseStore.getState().enable({ openFriendCities: async () => {}, closeFriendCities: () => {}, refreshHallOfFame: async () => {}, acknowledgeNotice: async () => {}, setOptOut: async () => {}, visit: (userId, cityId) => controller.visit(userId, cityId), leaveVisit: () => controller.leave() });
   });
 
   const before = await page.evaluate(async () => (await import('../src/store/gameStore.ts')).gameStore.getState().state.seed);

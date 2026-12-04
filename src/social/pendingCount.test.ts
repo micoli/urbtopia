@@ -7,6 +7,7 @@ const profile: SocialState = {
   handle: 'Alice',
   avatar: null,
   findable: true,
+  acceptsHallRequests: true,
   handleChangedAt: 0,
   friends: [
     { userId: 'b', handle: 'Bob', avatar: null, since: 0, unread: 2, lastMessageAt: 0, medals: [] },
@@ -15,6 +16,7 @@ const profile: SocialState = {
   incoming: [{ userId: 'd', handle: 'Dave', avatar: null, at: 0 }],
   outgoing: [{ userId: 'e', handle: 'Erin', avatar: null, at: 0 }],
   blocked: [],
+  elsewhere: [],
   offers: [],
 };
 

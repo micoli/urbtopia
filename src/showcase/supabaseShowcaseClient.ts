@@ -2,8 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CloudConfig } from '../persistence/cloud/cloudConfig';
 import type { Database, Json } from '../persistence/cloud/database.types';
 import { loadSharedSupabase } from '../persistence/cloud/sharedSupabase';
-import { parseHallOfFame, parseShowcase, parseStatus } from './parseHallOfFame';
-import { ShowcaseError, type HallOfFameEntry, type Showcase, type ShowcaseClient, type ShowcaseErrorKind, type ShowcaseStatus } from './types';
+import { parseFriendCities, parseHallOfFame, parseShowcase, parseStatus } from './parseHallOfFame';
+import { ShowcaseError, type FriendCity, type HallOfFameEntry, type Showcase, type ShowcaseClient, type ShowcaseErrorKind, type ShowcaseStatus } from './types';
 
 type Client = SupabaseClient<Database>;
 
@@ -60,6 +60,10 @@ class SupabaseShowcaseClient implements ShowcaseClient {
 
   async hallOfFame(): Promise<HallOfFameEntry[]> {
     return parseHallOfFame(await this.call(() => this.client.rpc('urb_hall_of_fame')));
+  }
+
+  async listFriendCities(userId: string): Promise<FriendCity[]> {
+    return parseFriendCities(await this.call(() => this.client.rpc('urb_friend_showcases', { p_user: userId })));
   }
 
   async getShowcase(userId: string, cityId: string): Promise<Showcase> {

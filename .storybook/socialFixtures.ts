@@ -28,6 +28,8 @@ export const SOCIAL_ACTIONS: SocialActions = {
   setHandle: resolved,
   setAvatar: resolved,
   setFindable: resolved,
+  setAcceptsHallRequests: resolved,
+  requestFromHall: resolved,
 };
 
 const created = () => Promise.resolve(true);
@@ -72,6 +74,7 @@ export const SOCIAL_PROFILE: SocialState = {
   handle: 'MayorStory',
   avatar: 'character-female-a',
   findable: true,
+  acceptsHallRequests: true,
   handleChangedAt: NOW - 48 * HOUR,
   friends: [
     { userId: 'friend-1', handle: 'RiverCity', avatar: 'character-male-b', since: NOW - 72 * HOUR, unread: 2, lastMessageAt: NOW - HOUR, medals: [] },
@@ -80,6 +83,7 @@ export const SOCIAL_PROFILE: SocialState = {
   incoming: [{ userId: 'user-3', handle: 'NewNeighbour', avatar: 'character-female-d', at: NOW - HOUR }],
   outgoing: [{ userId: 'user-4', handle: 'FarAway', avatar: null, at: NOW - 2 * HOUR }],
   blocked: [{ userId: 'user-5', handle: 'Grumpy', avatar: null }],
+  elsewhere: [],
   offers: [
     {
       id: 'offer-1',

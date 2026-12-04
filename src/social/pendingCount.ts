@@ -1,3 +1,4 @@
+import { inboxLines } from './inbox';
 import type { Group, SocialState } from './types';
 
 // What the Friends tab asks the player to look at: requests received and unread messages.
@@ -19,5 +20,5 @@ export function pendingGroupsCount(groups: Group[] | null): number {
 }
 
 export function pendingSocialCount(profile: SocialState | null, groups: Group[] | null = null): number {
-  return pendingFriendsCount(profile) + pendingGroupsCount(groups) + pendingExchangesCount(profile);
+  return inboxLines(profile, groups).reduce((sum, line) => sum + line.count, 0);
 }
