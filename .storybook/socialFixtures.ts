@@ -83,6 +83,7 @@ export const SOCIAL_PROFILE: SocialState = {
   incoming: [{ userId: 'user-3', handle: 'NewNeighbour', avatar: 'character-female-d', at: NOW - HOUR }],
   outgoing: [{ userId: 'user-4', handle: 'FarAway', avatar: null, at: NOW - 2 * HOUR }],
   blocked: [{ userId: 'user-5', handle: 'Grumpy', avatar: null }],
+  elsewhere: [],
   offers: [
     {
       id: 'offer-1',

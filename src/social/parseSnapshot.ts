@@ -60,6 +60,7 @@ export function parseSnapshot(json: unknown): SocialSnapshot {
     friends: rows(json.friends).map((row): Friend => ({ userId: text(row, 'userId'), handle: text(row, 'handle'), avatar: optionalText(row, 'avatar'), since: time(row, 'since'), unread: number(row, 'unread'), lastMessageAt: row.lastMessageAt === null ? null : time(row, 'lastMessageAt'), medals: parseMedals(row.medals) })),
     incoming: rows(json.incoming).map((row): FriendRequest => ({ userId: text(row, 'userId'), handle: text(row, 'handle'), avatar: optionalText(row, 'avatar'), at: time(row, 'at') })),
     outgoing: rows(json.outgoing).map((row): FriendRequest => ({ userId: text(row, 'userId'), handle: text(row, 'handle'), avatar: optionalText(row, 'avatar'), at: time(row, 'at') })),
+    elsewhere: [],
     offers: json.offers === undefined ? [] : rows(json.offers).map(parseOffer),
     blocked: rows(json.blocked).map((row): BlockedPlayer => ({ userId: text(row, 'userId'), handle: text(row, 'handle'), avatar: optionalText(row, 'avatar') })),
   };

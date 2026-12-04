@@ -1,6 +1,6 @@
 # Social inbox: what waits for the player
 
-Status: ready-for-agent
+Status: ready-for-human - implemented; see issue 03
 Source: [multiplayer research](../../docs/research/multiplayer.md), step 1, as narrowed in a grilling session. Delivered after [friend-discovery](../friend-discovery/spec.md).
 
 ## Problem

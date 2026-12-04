@@ -20,6 +20,7 @@ const profile: SocialState = {
   incoming: [],
   outgoing: [],
   blocked: [{ userId: 'e', handle: 'Erin', avatar: null }],
+  elsewhere: [],
   offers: [],
 };
 

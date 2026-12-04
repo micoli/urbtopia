@@ -1,5 +1,6 @@
 import type { Difficulty } from '../core';
 import { importCityFile, type ImportCityResult } from './cityImport';
+import { readRegistry } from './cities';
 import { createCity, removeCity, renameCity, switchCity, type RenameResult } from './cityActions';
 import { cityDeletionBlockers, type DeletionBlocker } from './cityDeletion';
 import { CityScopedSaveStore } from './cityStore';
@@ -27,8 +28,10 @@ export type DeleteOutcome =
   | { kind: 'blocked'; blockers: DeletionBlocker[] }
   | { kind: 'refused'; reason: 'last-city' | 'unknown-city' };
 
+export type OpenOutcome = { ok: true } | { ok: false; reason: 'unknown-city' };
+
 export interface CityLifecycle {
-  open: (cityId: string) => void;
+  open: (cityId: string) => OpenOutcome;
   create: (difficulty: Difficulty) => boolean;
   rename: (cityId: string, name: string) => RenameResult;
   importFile: (text: string) => ImportCityResult;
@@ -46,9 +49,12 @@ export function createCityLifecycle(deps: CityLifecycleDeps): CityLifecycle {
 
   return {
     open: (cityId) => {
-      if (cityId === deps.openCityId()) return;
+      if (cityId === deps.openCityId()) return { ok: true };
+      if (!readRegistry(deps.raw)?.cities.some((entry) => entry.id === cityId)) return { ok: false, reason: 'unknown-city' };
       deps.flush();
-      if (switchCity(deps.raw, cityId)) deps.reload();
+      if (!switchCity(deps.raw, cityId)) return { ok: false, reason: 'unknown-city' };
+      deps.reload();
+      return { ok: true };
     },
 
     create: (difficulty) => {

@@ -27,6 +27,7 @@ const profile: SocialState = {
   incoming: [],
   outgoing: [],
   blocked: [],
+  elsewhere: [],
   offers: [],
 };
 
@@ -45,7 +46,7 @@ const panel = (props: Partial<Parameters<typeof FriendsPanel>[0]> = {}) =>
     />,
   );
 
-function storeOf(): Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleForm' | 'setSearch' | 'setActionFailure' | 'setConversation' | 'setTrade' | 'addHallRequested' | 'setHallRequestFailure'> {
+function storeOf(): Pick<SocialStore, 'setStatus' | 'setProfile' | 'setHandleForm' | 'setSearch' | 'setActionFailure' | 'setConversation' | 'setTrade' | 'addHallRequested' | 'setHallRequestFailure' | 'setUnreachable' | 'setInboxAnswered'> {
   socialStore.setState({ status: 'idle', profile: null, handleForm: { kind: 'idle' }, search: { kind: 'idle' }, actionFailure: null, conversation: null });
   return socialStore.getState();
 }
@@ -200,7 +201,7 @@ describe('social actions: requests and Friends', () => {
     const aliceStore = storeOf();
     const aliceActions = createSocialActions(alice, aliceStore);
     await aliceActions.setHandle('Alice');
-    const bobActions = createSocialActions(bob, { ...aliceStore, setProfile: () => {}, setStatus: () => {} });
+    const bobActions = createSocialActions(bob, { ...aliceStore, setProfile: () => {}, setStatus: () => {}, setUnreachable: () => {} });
     await bobActions.setHandle('Bob');
     return { aliceActions, bobActions, world };
   }

@@ -16,7 +16,7 @@ const offer = (change: Partial<TradeOffer> = {}): TradeOffer => ({
 });
 
 const profile = (offers: TradeOffer[], friends: SocialState['friends'] = [{ userId: 'a', handle: 'Alice', avatar: null, since: 0, unread: 0, lastMessageAt: null, medals: [] }]): SocialState => ({
-  revision: 1, handle: 'Bob', avatar: null, findable: true, acceptsHallRequests: true, handleChangedAt: 0, friends, incoming: [], outgoing: [], blocked: [], offers,
+  revision: 1, handle: 'Bob', avatar: null, findable: true, acceptsHallRequests: true, handleChangedAt: 0, friends, incoming: [], outgoing: [], blocked: [], offers, elsewhere: [],
 });
 
 const panel = (props: Partial<Parameters<typeof ExchangesPanel>[0]> = {}) =>

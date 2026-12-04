@@ -1,3 +1,4 @@
+import { offersByCity } from './offersByCity';
 import type { MedalInfo } from '../challenges/types';
 import type { TradeLine } from '../core';
 import { isAvatarId } from './avatar';
@@ -326,7 +327,7 @@ export class FakeSocialClient implements SocialClient {
       blocked: links
         .filter((link) => link.state === 'blocked' && link.actorId === this.userId)
         .map((link) => ({ userId: userIdOf(link), handle: handleOf(link), avatar: avatarOf(link) })),
-      offers: this.world.trades.listFor(this.userId).filter((offer) => offer.cityId == null || offer.cityId === this.cityId),
+      ...offersByCity(this.world.trades.listFor(this.userId), this.cityId),
     };
   }
 

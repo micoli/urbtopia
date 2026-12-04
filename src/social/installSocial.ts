@@ -10,6 +10,8 @@ import { cloudStore } from '../store/cloudStore';
 import { socialStore } from '../store/socialStore';
 import { toastStore } from '../store/toastStore';
 import { uiStore } from '../store/uiStore';
+import { takeInboxResume } from './inboxResume';
+import { resumeInbox } from './resumeInbox';
 import { newMessageToasts } from './newMessageToasts';
 import { requestedLocalAuthEmail } from '../persistence/cloud/localAuth';
 import { claimLocalHandle } from './localHandle';
@@ -56,7 +58,10 @@ export function installSocial(): () => void {
     let knownEmail: string | null = null;
     const follow = (email: string | null) => {
       if (email === knownEmail) return;
-      if (knownEmail !== null) socialStore.getState().resetHallRequests();
+      if (knownEmail !== null) {
+        socialStore.getState().resetHallRequests();
+        socialStore.getState().setInboxAnswered(null);
+      }
       knownEmail = email;
       if (!email) return;
       const load = () => void actions.refresh().then(() => groupActions.refresh());
@@ -86,6 +91,12 @@ export function installSocial(): () => void {
       for (const text of newMessageToasts(previous, store)) toastStore.getState().showText(text);
     });
     const stopUi = uiStore.subscribe(update);
+    const stopInboxNotes = uiStore.subscribe((ui, previous) => {
+      if (ui.socialOpen || !previous.socialOpen) return;
+      socialStore.getState().setInboxFocus(null);
+      socialStore.getState().setInboxAnswered(null);
+    });
+    const stopResume = resumeInbox(takeInboxResume(sessionStorage), actions);
     document.addEventListener('visibilitychange', update);
     update();
     stopWatching = () => {
@@ -93,6 +104,8 @@ export function installSocial(): () => void {
       stopSocial();
       stopMessageToasts();
       stopUi();
+      stopInboxNotes();
+      stopResume();
       document.removeEventListener('visibilitychange', update);
       poller.dispose();
     };
