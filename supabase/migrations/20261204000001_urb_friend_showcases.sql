@@ -18,8 +18,8 @@ begin
   end if;
   return coalesce((
     select jsonb_agg(jsonb_build_object(
-      'cityId', s.city_id, 'cityName', s.city_name, 'citizens', s.ranking_citizens, 'publishedAt', s.updated_at
-    ) order by s.ranking_citizens desc, s.created_at, s.city_id)
+      'cityId', s.city_id, 'cityName', s.city_name, 'citizens', s.citizens, 'publishedAt', s.updated_at
+    ) order by s.citizens desc, s.created_at, s.city_id)
     from public.urb_showcase s
     where s.user_id = p_user
       and not exists (select 1 from public.urb_hall_of_fame_opt_outs o where o.user_id = s.user_id and o.city_id = s.city_id)

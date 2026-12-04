@@ -1,5 +1,5 @@
 import { hallRequestState } from '../../../social/hallRequest';
-import { useSocial } from '../../common/hooks';
+import { useShowcase, useSocial } from '../../common/hooks';
 import { friendsErrorMessage } from '../friends/friendsErrorMessage';
 import { PendingHallRequestView } from './PendingHallRequestView';
 
@@ -11,8 +11,10 @@ export function PendingHallRequest() {
     const failure = useSocial(s => s.hallRequestFailure);
     const actions = useSocial(s => s.actions);
     const setPending = useSocial(s => s.setPendingHallRequest);
+    const entries = useShowcase(s => s.entries);
     if (!pending || !actions) return null;
-    const state = hallRequestState({userId: pending.userId, acceptsRequests: true, hasEmail: true, status, profile, requested});
+    const acceptsRequests = entries.find(entry => entry.userId === pending.userId)?.acceptsRequests ?? true;
+    const state = hallRequestState({userId: pending.userId, acceptsRequests, hasEmail: true, status, profile, requested});
     if (state !== 'offer') return null;
     return <PendingHallRequestView handle={pending.handle} onDismiss={() => setPending(null)}
                                    failure={failure?.userId === pending.userId ? friendsErrorMessage(failure.error, failure.retryAfterSeconds) : null}

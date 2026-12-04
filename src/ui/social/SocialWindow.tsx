@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { pendingExchangesCount, pendingFriendsCount, pendingGroupsCount } from '../../social/pendingCount';
 import { t } from '../../i18n/t';
+import { pendingHallStep } from '../../social/hallRequest';
 import { CloseButton } from '../common/CloseButton';
 import { useCloud, useSocial, useUi } from '../common/hooks';
 import { useModalFocus } from '../stats/management/useModalFocus';
@@ -25,10 +26,14 @@ export function SocialWindow() {
     const openSettings = useUi(s => s.openSettingsFromSocial);
     const panel = useModalFocus(open, toggle);
     const backdrop = useBackdropClose(toggle);
-    const resumeHallRequest = useSocial(s => s.pendingHallRequest !== null && s.profile !== null);
+    const pendingStep = useSocial(s => pendingHallStep(s.pendingHallRequest, s.status, s.profile));
+    const pending = useSocial(s => s.pendingHallRequest);
+    const setPending = useSocial(s => s.setPendingHallRequest);
     useEffect(() => {
-        if (open && resumeHallRequest) setTab('hall');
-    }, [open, resumeHallRequest, setTab]);
+        if (!open || !pending || !pendingStep) return;
+        setTab(pendingStep);
+        setPending({...pending, shown: pendingStep});
+    }, [open, pending, pendingStep, setTab, setPending]);
     if (!open) return null;
     return <div className="dialog-backdrop window-backdrop city-management-backdrop" {...backdrop}>
         <div className="eco-dashboard social-window window-surface" ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="social-heading">

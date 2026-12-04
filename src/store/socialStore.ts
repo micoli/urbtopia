@@ -1,5 +1,6 @@
 import { createStore } from 'zustand/vanilla';
 import type { TradeLine } from '../core';
+import { settleHallRequests } from '../social/hallRequest';
 import type { TradeFailure, TradeOutcome } from '../social/tradeCoordinator';
 import type { Group, GroupMessage, Message, SocialErrorKind, SocialState, TradeOffer } from '../social/types';
 
@@ -22,6 +23,8 @@ export interface HallRequestFailure extends ActionFailure {
 export interface PendingHallRequest {
   userId: string;
   handle: string;
+  // The last tab the request led the player to.
+  shown?: 'profile' | 'hall';
 }
 
 export interface ConversationState {
@@ -114,6 +117,7 @@ export interface SocialStore {
   addHallRequested: (userId: string) => void;
   setHallRequestFailure: (failure: HallRequestFailure | null) => void;
   setPendingHallRequest: (pending: PendingHallRequest | null) => void;
+  resetHallRequests: () => void;
   setGroups: (groups: Group[] | null, revision: number | null) => void;
   setGroupConversation: (conversation: GroupConversationState | null) => void;
   setGroupBusy: (busy: boolean) => void;
@@ -140,12 +144,14 @@ export const socialStore = createStore<SocialStore>((set) => ({
   groupFailure: null,
   actions: null,
   groupActions: null,
-  addHallRequested: (userId) => set((state) => ({ hallRequested: [...state.hallRequested, userId] })),
+  addHallRequested: (userId) =>
+    set((state) => ({ hallRequested: [...state.hallRequested, userId], pendingHallRequest: state.pendingHallRequest?.userId === userId ? null : state.pendingHallRequest })),
+  resetHallRequests: () => set({ hallRequested: [], hallRequestFailure: null, pendingHallRequest: null }),
   setHallRequestFailure: (hallRequestFailure) => set({ hallRequestFailure }),
   setPendingHallRequest: (pendingHallRequest) => set({ pendingHallRequest }),
   enable: (actions, groupActions) => set({ enabled: true, actions, groupActions }),
   setStatus: (status) => set({ status }),
-  setProfile: (profile) => set({ profile }),
+  setProfile: (profile) => set((state) => (profile ? { profile, ...settleHallRequests(state.profile, profile, state.hallRequested, state.pendingHallRequest) } : { profile })),
   setHandleForm: (handleForm) => set({ handleForm }),
   setSearch: (search) => set({ search }),
   setActionFailure: (actionFailure) => set({ actionFailure }),

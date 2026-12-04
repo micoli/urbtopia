@@ -42,6 +42,7 @@ export interface ShowcaseStore {
   setHallOfFame: (hallOfFame: HallOfFameState, entries?: HallOfFameEntry[]) => void;
   setVisit: (visit: VisitState) => void;
   setFriendCities: (friendCities: FriendCitiesState | null) => void;
+  dismissVisitFailure: () => void;
 }
 
 export const showcaseStore = createStore<ShowcaseStore>((set, get) => ({
@@ -57,4 +58,5 @@ export const showcaseStore = createStore<ShowcaseStore>((set, get) => ({
   setHallOfFame: (hallOfFame, entries) => set({ hallOfFame, entries: entries ?? get().entries }),
   setVisit: (visit) => set({ visit }),
   setFriendCities: (friendCities) => set({ friendCities }),
+  dismissVisitFailure: () => set((state) => (state.visit.kind === 'failed' ? { visit: { kind: 'idle' } } : {})),
 }));

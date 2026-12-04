@@ -32,7 +32,7 @@ select is(
   '["Big Town", "Small Town"]'::jsonb,
   'a Friend sees the published Cities, biggest first, without the opted-out one'
 );
-select is(public.urb_friend_showcases(pg_temp.id('b')) -> 0 ->> 'citizens', '500', 'the Citizens count is the one the Hall of fame would show');
+select is(public.urb_friend_showcases(pg_temp.id('b')) -> 0 ->> 'citizens', '90000', 'the Citizens count is the one of the copy, not the ranking value');
 select ok(public.urb_friend_showcases(pg_temp.id('b')) -> 0 ? 'publishedAt', 'a line carries the date of the copy');
 select ok(not (public.urb_friend_showcases(pg_temp.id('b')) -> 0 ? 'envelope'), 'the list carries no city');
 select pg_temp.act_as('b');

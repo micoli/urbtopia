@@ -56,6 +56,7 @@ export function installSocial(): () => void {
     let knownEmail: string | null = null;
     const follow = (email: string | null) => {
       if (email === knownEmail) return;
+      if (knownEmail !== null) socialStore.getState().resetHallRequests();
       knownEmail = email;
       if (!email) return;
       const load = () => void actions.refresh().then(() => groupActions.refresh());

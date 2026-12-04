@@ -1,6 +1,20 @@
 import type { FriendCitiesState } from '../store/showcaseStore';
 import { ShowcaseError, type ShowcaseClient } from './types';
 
+interface FriendCitiesContext {
+  userId: string;
+  socialClosed: boolean;
+  visiting: boolean;
+  // Unknown while the social state is not loaded.
+  friendIds: string[] | null;
+}
+
+// The list stays through a Visit, which closes Social, so the player can come back to it.
+export function friendCitiesOutdated({ userId, socialClosed, visiting, friendIds }: FriendCitiesContext): boolean {
+  if (friendIds && !friendIds.includes(userId)) return true;
+  return socialClosed && !visiting;
+}
+
 export class FriendCitiesController {
   private requested = 0;
 

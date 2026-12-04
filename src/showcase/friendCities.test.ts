@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { FriendCitiesState } from '../store/showcaseStore';
 import { FakeShowcaseClient } from './fakeShowcaseClient';
-import { FriendCitiesController } from './friendCitiesController';
+import { FriendCitiesController, friendCitiesOutdated } from './friendCitiesController';
 import { parseFriendCities } from './parseHallOfFame';
 
 const city = { cityId: 'c1', cityName: 'Bobville', citizens: 12, publishedAt: 0 };
@@ -37,6 +37,17 @@ describe("a Friend's Cities", () => {
     controller.close();
     await opening;
     expect(states.at(-1)).toBeNull();
+  });
+
+  it('closes with the Social window, except during a Visit', () => {
+    expect(friendCitiesOutdated({ userId: 'b', socialClosed: true, visiting: false, friendIds: ['b'] })).toBe(true);
+    expect(friendCitiesOutdated({ userId: 'b', socialClosed: true, visiting: true, friendIds: ['b'] })).toBe(false);
+    expect(friendCitiesOutdated({ userId: 'b', socialClosed: false, visiting: false, friendIds: ['b'] })).toBe(false);
+  });
+
+  it('closes once the player is no longer a Friend', () => {
+    expect(friendCitiesOutdated({ userId: 'b', socialClosed: false, visiting: false, friendIds: [] })).toBe(true);
+    expect(friendCitiesOutdated({ userId: 'b', socialClosed: false, visiting: false, friendIds: null })).toBe(false);
   });
 
   it('reads the date of a copy', () => {

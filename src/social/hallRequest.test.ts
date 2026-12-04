@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { socialStore } from '../store/socialStore';
 import { FakeSocialWorld } from './fakeSocialClient';
-import { hallRequestState } from './hallRequest';
+import { hallRequestState, pendingHallStep } from './hallRequest';
 import { parseHallOfFame } from '../showcase/parseHallOfFame';
 import { createSocialActions } from './socialActions';
 
@@ -66,6 +66,47 @@ describe('Friend request from the Hall of fame', () => {
     expect(hallRequestState({ ...base, hasEmail: false, status: 'idle' })).toBe('missing-email');
     expect(hallRequestState({ ...base, hasEmail: true, status: 'no-handle' })).toBe('missing-handle');
     expect(hallRequestState({ ...base, hasEmail: true, status: 'loading' })).toBe('hidden');
+  });
+
+  it('is offered again once the outgoing request is cancelled', async () => {
+    const { actions } = await setup();
+    await actions.requestFromHall('b');
+    await actions.refuse('b');
+    expect(view('b')).toBe('offer');
+  });
+
+  it('forgets the pending request once it is sent', async () => {
+    const { actions } = await setup();
+    socialStore.getState().setPendingHallRequest({ userId: 'b', handle: 'Bob' });
+    await actions.requestFromHall('b');
+    expect(socialStore.getState().pendingHallRequest).toBeNull();
+  });
+
+  it('forgets the pending request once the request exists by another way', async () => {
+    const { actions } = await setup();
+    socialStore.getState().setPendingHallRequest({ userId: 'b', handle: 'Bob' });
+    await actions.sendRequest('b@example.com');
+    expect(socialStore.getState().pendingHallRequest).toBeNull();
+  });
+
+  it('forgets everything with the account', async () => {
+    const { actions } = await setup();
+    await actions.requestFromHall('b');
+    socialStore.getState().setPendingHallRequest({ userId: 'c', handle: 'Carol' });
+    socialStore.getState().resetHallRequests();
+    expect(socialStore.getState()).toMatchObject({ hallRequested: [], pendingHallRequest: null, hallRequestFailure: null });
+  });
+
+  it('leads a pending request to the Handle then to the Hall of fame, once each', async () => {
+    await setup();
+    const { profile } = socialStore.getState();
+    const pending = { userId: 'b', handle: 'Bob' };
+    expect(pendingHallStep(pending, 'idle', null)).toBeNull();
+    expect(pendingHallStep(pending, 'no-handle', null)).toBe('profile');
+    expect(pendingHallStep({ ...pending, shown: 'profile' }, 'no-handle', null)).toBeNull();
+    expect(pendingHallStep({ ...pending, shown: 'profile' }, 'ready', profile)).toBe('hall');
+    expect(pendingHallStep({ ...pending, shown: 'hall' }, 'ready', profile)).toBeNull();
+    expect(pendingHallStep(null, 'ready', profile)).toBeNull();
   });
 
   it('changes the setting', async () => {
