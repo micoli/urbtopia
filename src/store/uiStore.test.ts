@@ -117,7 +117,7 @@ describe('social window', () => {
     expect(uiStore.getState().socialOpen).toBe(false);
   });
 
-  it('opens on the first tab when connected, and on Friends when not', async () => {
+  it('opens on the Inbox when something waits, else on Friends', async () => {
     const { cloudStore } = await import('./cloudStore');
     const { socialStore } = await import('./socialStore');
     cloudStore.setState({ account: null });
@@ -140,7 +140,14 @@ describe('social window', () => {
     socialStore.setState({ status: 'ready' });
     uiStore.getState().setSocialTab('friends');
     uiStore.getState().toggleSocial();
-    expect(uiStore.getState().socialTab).toBe('exchanges');
+    expect(uiStore.getState().socialTab).toBe('friends');
+    uiStore.getState().toggleSocial();
+
+    socialStore.setState({ groups: [{ id: 'g', name: 'g', creatorId: 'u', members: [], unread: 1, lastMessageAt: 0, lastMessageFrom: null, lastMessagePreview: null }] });
+    uiStore.getState().toggleSocial();
+    expect(uiStore.getState().socialTab).toBe('inbox');
+    uiStore.getState().toggleSocial();
+    socialStore.setState({ groups: null });
     cloudStore.setState({ account: null });
     socialStore.setState({ status: 'idle' });
   });

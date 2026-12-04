@@ -111,6 +111,8 @@ export interface SocialState {
   outgoing: FriendRequest[];
   blocked: BlockedPlayer[];
   offers: TradeOffer[];
+  // Offers whose side of the viewer is another City.
+  elsewhere: TradeOffer[];
 }
 
 export interface GroupMember {

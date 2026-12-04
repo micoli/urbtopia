@@ -654,6 +654,7 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
+.tabs.tabs--wrap { flex-wrap: wrap; }
 .tabs .tabs-tab {
   flex: none;
   display: flex;

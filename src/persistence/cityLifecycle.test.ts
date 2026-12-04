@@ -50,6 +50,14 @@ describe('City lifecycle', () => {
     expect(reload).not.toHaveBeenCalled();
   });
 
+  it('refuses to switch to a City this device does not have, without saving or reloading', () => {
+    const { raw, flush, reload, lifecycle } = setup();
+    expect(lifecycle.open('nowhere')).toEqual({ ok: false, reason: 'unknown-city' });
+    expect(flush).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+    expect(readRegistry(raw)?.lastPlayed).toBe(FIRST_CITY_ID);
+  });
+
   it('switches to another City after flushing, and does nothing for the open one', () => {
     const { raw, reload, lifecycle } = setup();
     lifecycle.create('cozy');

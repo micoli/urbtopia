@@ -105,6 +105,7 @@ export { marketPoints, marketQuote } from './economy/market';
 export { FARM_CROP_CAPACITY, isUtilityType, MARKET, MAX_SLOTS, SHOP, SLOT_PRICES, STORAGE_TYPES, storageTierOf } from './economy/economy';
 export type { StorageTier, StorageType, UtilityType } from './economy/economy';
 export { canRemoveStorage, compartmentOf, hasStorage, isStorageEmpty, isStorageType, storageCapacity, storageUsed } from './economy/storage';
+export type { Compartment } from './economy/storage';
 export { createBuilding, stacksOf } from './buildings/buildingSpecs';
 export { housingRegionOf, isHomeType, kindOf } from './buildings/buildingDefinitions';
 export { HOUSING_REGIONS, type HousingRegion } from './buildings/housingRegions';

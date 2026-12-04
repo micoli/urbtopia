@@ -3,6 +3,7 @@ import type { CloudConfig } from '../persistence/cloud/cloudConfig';
 import type { Database, Json } from '../persistence/cloud/database.types';
 import { loadSharedSupabase } from '../persistence/cloud/sharedSupabase';
 import type { TradeLine } from '../core';
+import { offersByCity } from './offersByCity';
 import { parseGroupMessages, parseGroups, parseMessages, parseSnapshot, parseTradeClaim } from './parseSnapshot';
 import { SocialError, type GroupMessage, type GroupsSnapshot, type Message, type SocialClient, type SocialErrorKind, type SocialSnapshot, type TradeClaim, type TradeSlot } from './types';
 
@@ -61,10 +62,9 @@ export async function createSupabaseSocialClient(config: CloudConfig, cityId: st
   return new SupabaseSocialClient(client, cityId);
 }
 
-// An offer belongs to the City on the viewer's side; a recipient who has not accepted yet sees it from every City.
 export function forCity(snapshot: SocialSnapshot, cityId: string): SocialSnapshot {
   if (!snapshot.changed) return snapshot;
-  return { ...snapshot, offers: snapshot.offers.filter((offer) => offer.cityId == null || offer.cityId === cityId) };
+  return { ...snapshot, ...offersByCity(snapshot.offers, cityId) };
 }
 
 class SupabaseSocialClient implements SocialClient {

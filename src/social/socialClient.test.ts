@@ -74,6 +74,7 @@ describe('parseSnapshot', () => {
       incoming: [{ userId: 'c', handle: 'Carol', avatar: null, at: Date.parse('2026-10-11T12:00:00Z') }],
       outgoing: [],
       blocked: [{ userId: 'd', handle: 'Dave', avatar: null }],
+      elsewhere: [],
       offers: [],
     });
   });

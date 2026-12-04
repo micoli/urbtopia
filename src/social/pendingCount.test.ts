@@ -16,6 +16,7 @@ const profile: SocialState = {
   incoming: [{ userId: 'd', handle: 'Dave', avatar: null, at: 0 }],
   outgoing: [{ userId: 'e', handle: 'Erin', avatar: null, at: 0 }],
   blocked: [],
+  elsewhere: [],
   offers: [],
 };
 

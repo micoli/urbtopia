@@ -108,7 +108,7 @@ describe('Visit banner', () => {
 
 describe('Social tabs', () => {
   it('includes the Hall of fame', () => {
-    const html = renderToStaticMarkup(<SocialTabs tab="hall" friendsPending={0} groupsPending={0} exchangesPending={0} onSelect={noop} />);
+    const html = renderToStaticMarkup(<SocialTabs tab="hall" inboxPending={0} friendsPending={0} groupsPending={0} exchangesPending={0} onSelect={noop} />);
     expect(html).toContain(t('social.tab.hall'));
   });
 });

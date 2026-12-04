@@ -97,6 +97,11 @@ export interface SocialStore {
   hallRequested: string[];
   hallRequestFailure: HallRequestFailure | null;
   pendingHallRequest: PendingHallRequest | null;
+  // The last call to the server failed for lack of network: what is shown is the last known list.
+  unreachable: boolean;
+  // The offer the Inbox reopens on after a City switch, and the one just accepted.
+  inboxFocus: string | null;
+  inboxAnswered: string | null;
   tradeBusy: boolean;
   tradeFailure: TradeFailure | null;
   groups: Group[] | null;
@@ -114,6 +119,9 @@ export interface SocialStore {
   setActionFailure: (failure: ActionFailure | null) => void;
   setConversation: (conversation: ConversationState | null) => void;
   setTrade: (trade: { busy: boolean; failure: TradeFailure | null }) => void;
+  setUnreachable: (unreachable: boolean) => void;
+  setInboxFocus: (offerId: string | null) => void;
+  setInboxAnswered: (offerId: string | null) => void;
   addHallRequested: (userId: string) => void;
   setHallRequestFailure: (failure: HallRequestFailure | null) => void;
   setPendingHallRequest: (pending: PendingHallRequest | null) => void;
@@ -135,6 +143,9 @@ export const socialStore = createStore<SocialStore>((set) => ({
   hallRequested: [],
   hallRequestFailure: null,
   pendingHallRequest: null,
+  unreachable: false,
+  inboxFocus: null,
+  inboxAnswered: null,
   tradeBusy: false,
   tradeFailure: null,
   groups: null,
@@ -144,6 +155,9 @@ export const socialStore = createStore<SocialStore>((set) => ({
   groupFailure: null,
   actions: null,
   groupActions: null,
+  setUnreachable: (unreachable) => set({ unreachable }),
+  setInboxFocus: (inboxFocus) => set({ inboxFocus }),
+  setInboxAnswered: (inboxAnswered) => set({ inboxAnswered }),
   addHallRequested: (userId) =>
     set((state) => ({ hallRequested: [...state.hallRequested, userId], pendingHallRequest: state.pendingHallRequest?.userId === userId ? null : state.pendingHallRequest })),
   resetHallRequests: () => set({ hallRequested: [], hallRequestFailure: null, pendingHallRequest: null }),
