@@ -1,15 +1,15 @@
-# Active days
+# Active days sent to Sentry
 
-Status: needs-triage
+Status: done - vitest, tsc and biome pass; record checked in the browser, Sentry delivery not observed
 Blocked by: none
 Spec: ../spec.md
 
 ## What to build
 
-Table `urb_active_days` (user_id, day in Europe/Paris, primary key both) and RPC `urb_mark_active_day()`, called when a City opens and when the tab comes back after 30 minutes hidden.
+The `beta_active_day` Sentry counter, once per device and Paris day, with `cohort_day`, `cohort_week` and `day_offset`.
 
 ## Acceptance criteria
 
-- [ ] One row per account and day whatever the number of calls.
-- [ ] A Visit or a read-only session does not mark the day.
-- [ ] Nothing is sent under `?e2e`.
+- [x] One count per device and Paris day, at opening or when the tab comes back.
+- [x] `day_offset` counts Paris days since the cohort day, `90+` beyond 90.
+- [x] Unit tests on the Paris day, the ISO week and the offset.

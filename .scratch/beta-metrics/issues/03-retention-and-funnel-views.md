@@ -1,15 +1,14 @@
-# Retention and funnel views
+# Retention and funnel in Sentry
 
-Status: needs-triage
+Status: ready-for-human - dashboard widgets to create in Sentry
 Blocked by: 01, 02
 Spec: ../spec.md
 
 ## What to build
 
-SQL views (or back-office RPCs) giving, per cohort of account creation day: size, D1, D7, D30 retention; per cohort week: the number of accounts having reached each milestone. A back-office panel showing both as tables.
+A Sentry dashboard with the queries of the spec: D1, D7 and D30 retention by `cohort_day`, and the milestone funnel by `cohort_week`.
 
 ## Acceptance criteria
 
-- [ ] Test accounts are excluded.
-- [ ] D7 of a cohort younger than 7 days is shown as not yet known, not as 0.
-- [ ] Only back-office roles can read the views.
+- [ ] `cohort_day:legacy` is excluded.
+- [ ] A cohort younger than the offset is read as not yet known, not as 0.

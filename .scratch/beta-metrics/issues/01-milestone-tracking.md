@@ -1,17 +1,16 @@
-# Milestone tracking
+# Milestones sent to Sentry
 
-Status: needs-triage
+Status: done - vitest, tsc and biome pass; record checked in the browser, Sentry delivery not observed
 Blocked by: none
 Spec: ../spec.md
 
 ## What to build
 
-Migration with `urb_milestones` (user_id, code, reached_at, primary key user_id + code) and the RPC `urb_track_milestone(code)`. Client side: a milestone outbox on the model of `medalOutbox.ts`, and the calls for the Tutorial steps, skip and end, first production, first tax collected and Citizen thresholds.
+Pure function giving the milestones a City has reached, the Tutorial end milestone from two successive states, and the `beta_milestone` Sentry counter sent once per device.
 
 ## Acceptance criteria
 
-- [ ] Calling the RPC twice with the same code keeps the first `reached_at`.
-- [ ] Codes outside the known list are refused by the RPC.
-- [ ] Offline milestones are sent after reconnection; unit tests on the outbox.
-- [ ] Nothing is sent under `?e2e`.
-- [ ] A player cannot read or delete rows, even their own.
+- [x] Each milestone is sent once per device, whatever the number of Cities or sessions.
+- [x] A device with a played City when the metrics ship records its reached milestones without sending them, with the cohort `legacy`.
+- [x] Nothing is sent under `?e2e`, `?promo`, `?local-auth` or while read-only.
+- [x] Unit tests on the milestones and on the once-per-device rule.
