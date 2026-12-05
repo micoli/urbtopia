@@ -1,6 +1,6 @@
 # Return summary: what happened while the player was away
 
-Status: needs-triage
+Status: done - see issues 01 and 02
 Source: engagement proposals before the open beta (2026-12-05).
 
 ## Problem
@@ -29,3 +29,11 @@ Catch-up replays up to 48 game hours when a City reopens. Only politics shows a 
 ## Out of scope
 
 Notifications outside the game (see [web-push-reminders](../web-push-reminders/spec.md)), changes to Catch-up itself.
+
+## Comments
+
+Implemented 2026-12-05:
+- The politics summary of the Town hall stays in the Politics window: on return, politics shows as one line (number of new journal entries) leading to that window, and the `event.politicsDigest` toast gives way to the summary.
+- Well-being change is not shown: no single city figure to compare.
+- Threshold: the one-hour chunk of `catchUpInChunks`; links only, no "Collect all".
+- A summary with no line and nothing in Social is dropped, so the news can open.

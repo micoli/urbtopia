@@ -1,6 +1,6 @@
 # Pure diff of a Catch-up
 
-Status: needs-triage
+Status: done - vitest, tsc and biome pass; dialog checked in the browser (opened from the console)
 Blocked by: none
 Spec: ../spec.md
 
@@ -10,5 +10,5 @@ A pure function taking the state before and after Catch-up and returning the lin
 
 ## Acceptance criteria
 
-- [ ] Unit tests for each line, including the 48-hour cap and an empty result.
-- [ ] Catch-up in chunks produces one summary, not one per chunk.
+- [x] Unit tests for each line, including the 48-hour cap and an empty result.
+- [x] Catch-up in chunks produces one summary, not one per chunk.

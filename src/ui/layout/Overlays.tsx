@@ -24,6 +24,7 @@ import { ConfirmSaleDialog } from '../build/ConfirmSaleDialog';
 import { AnnualEventNotice } from '../system/AnnualEventNotice';
 import { ExportReminder } from '../system/ExportReminder';
 import { ReleaseNotes } from '../system/ReleaseNotes';
+import { ReturnSummary } from '../returnSummary/ReturnSummary';
 import { BackOfficeBanner } from '../system/BackOfficeBanner';
 import { ReadOnlyBanner } from '../system/ReadOnlyBanner';
 import { VisitBanner } from '../system/VisitBanner';
@@ -119,6 +120,7 @@ export function Overlays() {
       <SaveFailedDialog />
       <SaveConflictOverlay />
       <SignInPrompt />
+      <ReturnSummary />
       <ReleaseNotes />
       <RecoveryScreen />
       <Toast />

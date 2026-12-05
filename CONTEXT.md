@@ -1006,6 +1006,10 @@ _Avoid_: Unclaimed land (claim is a Trade offer word), unowned parcel, wasteland
 The single pass that applies everything that happened since the last time the game was open, up to 48 game hours.
 _Avoid_: Offline progress, sync
 
+**Return summary**:
+The window shown once after a Catch-up of more than one game hour, once the Tutorial is over: Urbs to collect, productions and Fields ready, change in Citizens, politics news, Achievements earned, what waits in Social and the time not counted beyond 48 hours, each line leading to its subject. It replaces the toasts of the Catch-up and comes before the What's new window.
+_Avoid_: Offline report, digest
+
 **Unlock**:
 The moment a Material, Good or building becomes available, triggered when the city's total Citizens reach a set threshold.
 _Avoid_: Level up, tech tree, research
