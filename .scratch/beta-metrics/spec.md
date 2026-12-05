@@ -1,6 +1,6 @@
 # Beta metrics: where new players stop and whether they come back
 
-Status: ready-for-human - code done; Sentry dashboard (issue 03) to create
+Status: done - dashboard: https://micoli.sentry.io/dashboard/6816592/
 Source: engagement proposals before the open beta (2026-12-05).
 
 ## Problem
@@ -22,6 +22,9 @@ Sentry metrics only measure performance (`tick_ms`, `save_ms`, `load_result` in 
 - No personal data beyond what Sentry already holds (the account id set by `installSentryIdentity`).
 
 ## Reading in Sentry
+
+Dashboard "Urbtopia — Bêta ouverte": https://micoli.sentry.io/dashboard/6816592/ (period 30 days, all environments: pick `production` in its filter to leave out development).
+
 
 - Retention D1 of a cohort day: `beta_active_day` with `day_offset:1` divided by `day_offset:0`, grouped by `cohort_day`. Same for 7 and 30. Exclude `cohort_day:legacy`.
 - Funnel: `beta_milestone` grouped by `milestone`, filtered on a `cohort_week`, divided by `beta_active_day` `day_offset:0` of the same week.
