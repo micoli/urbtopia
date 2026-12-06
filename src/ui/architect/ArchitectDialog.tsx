@@ -1,3 +1,4 @@
+import { useRegisterDialog } from '../common/useRegisterDialog';
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { isArchitectOffice } from '../../core';
@@ -11,7 +12,8 @@ import { IconButton } from '../common/IconButton';
 import { useGame } from '../common/hooks';
 import { useCityPlanLibrary } from './useCityPlanLibrary';
 
-export function ArchitectDialog() {
+export function ArchitectDialog() {  useRegisterDialog();
+
   const officeId = useStore(architectStore, store => store.officeId);
   const editedPlan = useStore(architectStore, store => store.editedPlan);
   const library = useCityPlanLibrary();

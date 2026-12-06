@@ -3,11 +3,20 @@ import { advance, GAME_CONFIG } from '../core';
 import { buildIdealCity } from '../saves/idealCity';
 import { catchUpInChunks } from './catchUpInChunks';
 import { createGameStore } from './gameStore';
+import { readOnlyStore } from './readOnlyStore';
+import { returnSummaryStore } from './returnSummaryStore';
 import { toastStore } from './toastStore';
 
 vi.hoisted(() => vi.stubGlobal('window', { location: { search: '' } }));
 
 const HOUR_MS = 3_600_000;
+
+function earnTwoAchievements(store: ReturnType<typeof createGameStore>, start: number) {
+  vi.spyOn(store.getState(), 'tick').mockImplementation((now) => {
+    const state = store.getState().state;
+    store.setState({ state: { ...state, lastSeen: now, achievements: [...(state.achievements ?? []), ...(state.lastSeen === start ? ['transport.bridge', 'transport.busLine'] : [])] } });
+  });
+}
 
 describe('catchUpInChunks', () => {
   it('reaches the same city as one replay of the same absence', async () => {
@@ -50,14 +59,27 @@ describe('catchUpInChunks', () => {
     expect(store.getState().state.lastSeen).toBeGreaterThanOrEqual(now);
   });
 
-  it('lists the Achievements earned during the absence in one toast', async () => {
+  it('opens the Return summary with the Achievements earned during the absence', async () => {
     const city = buildIdealCity();
     const store = createGameStore(city);
-    vi.spyOn(store.getState(), 'tick').mockImplementation((now) => {
-      const state = store.getState().state;
-      store.setState({ state: { ...state, lastSeen: now, achievements: [...(state.achievements ?? []), ...(state.lastSeen === city.lastSeen ? ['transport.bridge', 'transport.busLine'] : [])] } });
-    });
+    earnTwoAchievements(store, city.lastSeen);
     await catchUpInChunks(city.lastSeen + 4 * HOUR_MS, store);
+    const summary = returnSummaryStore.getState().summary;
+    expect(summary?.achievements).toEqual(['transport.bridge', 'transport.busLine']);
+    expect(summary?.awayMs).toBe(4 * HOUR_MS);
+    expect(summary?.before).toBe(city);
+    expect(toastStore.getState().text).toBeNull();
+    returnSummaryStore.getState().close();
+  });
+
+  it('lists the Achievements in one toast when no Return summary may open', async () => {
+    const city = buildIdealCity();
+    const store = createGameStore(city);
+    earnTwoAchievements(store, city.lastSeen);
+    readOnlyStore.getState().set(true);
+    await catchUpInChunks(city.lastSeen + 4 * HOUR_MS, store);
+    readOnlyStore.getState().set(false);
+    expect(returnSummaryStore.getState().summary).toBeNull();
     expect(toastStore.getState().text).toBe('2 Achievements unlocked');
   });
 });

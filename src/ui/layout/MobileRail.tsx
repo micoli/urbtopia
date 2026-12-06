@@ -7,6 +7,7 @@ import { t } from '../../i18n/t';
 import { CloseButton } from '../common/CloseButton';
 import { Icon } from '../common/Icon';
 import { IconButton } from '../common/IconButton';
+import { useRegisterDialog } from '../common/useRegisterDialog';
 import { PinLimitDialog } from './PinLimitDialog';
 import { NavActionButton } from './NavActionButton';
 import { NavBadge } from './NavBadge';
@@ -16,6 +17,7 @@ export function MobileRail({ actions }: { actions: NavAction[] }) {
   const storedPins = useStore(prefsStore, (store) => store.interfacePins);
   const setPins = useStore(prefsStore, (store) => store.setInterfacePins);
   const [open, setOpen] = useState(false);
+  useRegisterDialog({ active: open });
   const [editing, setEditing] = useState(false);
   const [limit, setLimit] = useState<string | null>(null);
   const pins = storedPins.filter((pin) => actions.some((action) => action.id === pin));

@@ -1,3 +1,4 @@
+import { useRegisterDialog } from '../common/useRegisterDialog';
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { t } from '../../i18n/t';
@@ -9,7 +10,8 @@ import { CasinoGameView } from './CasinoGameView';
 import { CasinoCloseContext } from './casinoCloseContext';
 import { LeaveRoundDialog } from './LeaveRoundDialog';
 
-export function CasinoDialog() {
+export function CasinoDialog() {  useRegisterDialog();
+
   const casinoId = useStore(casinoStore, store => store.casinoId);
   const game = useStore(casinoStore, store => store.game);
   const round = useStore(casinoStore, store => store.round);

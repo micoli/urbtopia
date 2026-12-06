@@ -1,3 +1,4 @@
+import { useRegisterDialog } from '../common/useRegisterDialog';
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { useFeatureFlag } from '../../featureFlags/useFeatureFlag';
@@ -30,7 +31,8 @@ const TABS: readonly { id: ClubTabId; icon: IconName }[] = [
 const LINEUP_TABS = { football: ClubLineupTab, baseball: BaseballLineupTab, basketball: BasketballLineupTab };
 const MATCH_TABS = { football: ClubMatchTab, baseball: BaseballMatchTab, basketball: BasketballMatchTab };
 
-export function ClubDialog() {
+export function ClubDialog() {  useRegisterDialog();
+
   const buildingId = useStore(clubStore, store => store.buildingId);
   const tab = useStore(clubStore, store => store.tab);
   const building = useGame(store => (buildingId === null ? undefined : store.state.buildings.find(candidate => candidate.id === buildingId)));

@@ -1,7 +1,9 @@
 import {useEffect, useRef} from 'react';
+import {useRegisterDialog} from '../../common/useRegisterDialog';
 
 export function useModalFocus(open: boolean, close: () => void) {
     const panel = useRef<HTMLDivElement>(null);
+    useRegisterDialog({active: open});
     useEffect(() => {
         if (!open) return;
         const previous = document.activeElement as HTMLElement | null;

@@ -1,6 +1,7 @@
 import { GAME_CONFIG } from '../core';
 import { measureTick } from '../monitoring/gameMetrics';
 import { gameStore, type createGameStore } from './gameStore';
+import { canSummarizeReturn, returnSummaryStore, type ReturnSummary } from './returnSummaryStore';
 import { achievementToast, toastStore } from './toastStore';
 
 type GameStoreApi = ReturnType<typeof createGameStore>;
@@ -20,7 +21,8 @@ export async function catchUpInChunks(now: number, store: GameStoreApi = gameSto
   if (gap <= CHUNK_MS) return measureTick(() => store.getState().tick(now));
 
   running = true;
-  const known = new Set(store.getState().state.achievements);
+  const before = store.getState().state;
+  const known = new Set(before.achievements);
   try {
     const replayUntil = store.getState().state.lastSeen + Math.min(gap, GAME_CONFIG.offlineCapMs);
     while (!store.getState().paused && store.getState().state.lastSeen < replayUntil) {
@@ -28,14 +30,17 @@ export async function catchUpInChunks(now: number, store: GameStoreApi = gameSto
       await nextFrame();
     }
     if (!store.getState().paused && gap > GAME_CONFIG.offlineCapMs) store.getState().forfeitOffline(now);
-    announceCaughtUpAchievements(store, known);
+    const after = store.getState().state;
+    const earned = (after.achievements ?? []).filter((id) => !known.has(id));
+    if (canSummarizeReturn(after)) return summarizeReturn({ before, after, awayMs: gap, forfeitedMs: Math.max(0, gap - GAME_CONFIG.offlineCapMs), achievements: earned });
+    if (earned.length > 0) toastStore.getState().showText(achievementToast(earned), undefined, 'trophy');
   } finally {
     running = false;
   }
 }
 
-// A long absence earns its Achievements hour by hour: the return summary lists them all at once.
-function announceCaughtUpAchievements(store: GameStoreApi, known: ReadonlySet<string>) {
-  const earned = (store.getState().state.achievements ?? []).filter((id) => !known.has(id));
-  if (earned.length > 0) toastStore.getState().showText(achievementToast(earned), undefined, 'trophy');
+// The Return summary says at once what the hour-by-hour replay announced in passing: its toasts give way to it.
+function summarizeReturn(summary: ReturnSummary) {
+  toastStore.getState().dismiss();
+  returnSummaryStore.getState().open(summary);
 }

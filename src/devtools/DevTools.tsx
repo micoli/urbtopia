@@ -16,6 +16,7 @@ import { DevToolsWindow } from './DevToolsWindow';
 import { FeatureFlagSwitches } from './FeatureFlagSwitches';
 import { ItemButtons } from './ItemButtons';
 import { ReleaseNotesDevButton } from './ReleaseNotesDevButton';
+import { ReturnSummaryDevButton } from './ReturnSummaryDevButton';
 import { giveItem } from './giveItem';
 import { giveAllItems, MAX_DEV_ITEM_QUANTITY } from './giveAllItems';
 import './devtools.css';
@@ -97,6 +98,9 @@ export default function DevTools() {
           </DevToolsSection>
           <DevToolsSection id="releaseNotes" title="Notes de release" icon="info">
             <ReleaseNotesDevButton onDone={() => setOpen(false)} />
+          </DevToolsSection>
+          <DevToolsSection id="returnSummary" title="Résumé de retour" icon="info">
+            <ReturnSummaryDevButton onDone={() => setOpen(false)} />
           </DevToolsSection>
         </DevToolsWindow>
       ) : null}

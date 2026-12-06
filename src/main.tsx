@@ -9,6 +9,8 @@ import { installPersistence } from './persistence/install';
 import { installErrorRecorder } from './bugReports/recentErrors';
 import { cityBucket, installGameMetrics, setGameAttributes } from './monitoring/gameMetrics';
 import { installSentryIdentity } from './monitoring/sentryIdentity';
+import { installBetaMetrics, isBetaMetricsAllowed } from './monitoring/betaMetrics';
+import { readOnlyStore } from './store/readOnlyStore';
 import { cloudStore } from './store/cloudStore';
 import { installDisplaySettingsMetrics } from './monitoring/displaySettingsMetrics';
 import { openCityId } from './persistence/instance';
@@ -39,6 +41,7 @@ if (!isSimulation) {
   installPersistence();
   installDisplaySettingsMetrics(prefsStore);
   installGameMetrics();
+  if (isBetaMetricsAllowed(window.location.search)) installBetaMetrics({ game: gameStore, readOnly: readOnlyStore });
 }
 
 const root = document.getElementById('app');

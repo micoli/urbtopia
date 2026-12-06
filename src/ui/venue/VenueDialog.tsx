@@ -1,3 +1,4 @@
+import { useRegisterDialog } from '../common/useRegisterDialog';
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { fixtureVenueOf, hasFloorEngine, hasServiceInterior, isHomeType } from '../../core';
@@ -16,7 +17,8 @@ import { VenueRotateButtons } from './VenueRotateButtons';
 import { ModernVenueLayout } from './ModernVenueLayout';
 import { DemonstrationPrompt } from '../demonstrations/DemonstrationPrompt';
 
-export function VenueDialog() {
+export function VenueDialog() {  useRegisterDialog();
+
   const venueId = useStore(venueStore, store => store.venueId);
   const venue = useGame(store => (venueId === null ? undefined : store.state.buildings.find(building => building.id === venueId)));
   const mode = useStore(prefsStore, (store) => store.interfaceMode);
