@@ -7,17 +7,20 @@ import { DialogBody } from './DialogBody';
 import { DialogTitle } from './DialogTitle';
 import { dialogVariants, type DialogVariants } from './dialogVariants';
 import { findByType } from './findByType';
+import { useRegisterDialog } from './useRegisterDialog';
 import './tailwind.css';
 
 interface DialogRootProps extends DialogVariants {
     role?: 'dialog' | 'alertdialog';
     className?: string;
+    ambient?: boolean;
     onClose?: () => void;
     children: ReactNode;
 }
 
 // Always open: the parent mounts it while it applies. Outside dismissal is opt-in; Escape stays disabled.
-function DialogRoot({ role = 'dialog', className, size, layout, onClose, children }: DialogRootProps) {
+function DialogRoot({ role = 'dialog', className, size, layout, ambient = false, onClose, children }: DialogRootProps) {
+    useRegisterDialog({ ambient });
     const title = findByType(children, DialogTitle);
     const body = findByType(children, DialogBody);
     const actions = findByType(children, DialogActions);

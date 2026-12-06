@@ -1,3 +1,4 @@
+import { useRegisterDialog } from '../common/useRegisterDialog';
 import { useWindowExpansion } from '../common/useWindowExpansion';
 import { WindowSizeButton } from '../common/WindowSizeButton';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -37,6 +38,7 @@ import { SearchField } from '../common/SearchField';
 const groupTitleOf = ({ section }: Article): string => ARTICLE_GROUPS.find(group => group.id === section)!.title;
 
 export function CodexPanel() {
+  useRegisterDialog();
   const expansion = useWindowExpansion();
   const close = useUi(store => store.closeCodex);
   const backdrop = useBackdropClose(event => {

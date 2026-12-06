@@ -3,8 +3,8 @@ import { useStore } from 'zustand';
 import { pendingSocialCount } from '../../social/pendingCount';
 import { returnSummaryStore } from '../../store/returnSummaryStore';
 import { uiStore } from '../../store/uiStore';
-import { useCloud, useDialogs, useReadOnly, useSocial } from '../common/hooks';
-import { useSignInPromptOpen } from '../system/useSignInPromptOpen';
+import { useAmbientBlocked } from '../common/useAmbientBlocked';
+import { useCloud, useReadOnly, useSocial } from '../common/hooks';
 import { awayHours, returnLines, type ReturnLine } from './returnLines';
 import { ReturnSummaryDialog } from './ReturnSummaryDialog';
 
@@ -18,9 +18,8 @@ function showLine(line: ReturnLine) {
 export function ReturnSummary() {
   const summary = useStore(returnSummaryStore, (store) => store.summary);
   const readOnly = useReadOnly();
-  const signInPromptOpen = useSignInPromptOpen();
   const saveConflictOpen = useCloud((store) => store.status.kind === 'conflict');
-  const recoveryOpen = useDialogs((store) => store.recovery !== null);
+  const dialogOpen = useAmbientBlocked();
   const inboxCount = useSocial((store) => pendingSocialCount(store.profile, store.groups));
   const lines = useMemo(() => (summary ? returnLines(summary) : []), [summary]);
   const empty = summary !== null && lines.length === 0 && inboxCount === 0;
@@ -30,8 +29,8 @@ export function ReturnSummary() {
     if (empty) returnSummaryStore.getState().close();
   }, [empty]);
 
-  // Like the news, it waits for the sign-in prompt, the Save conflict and the recovery screen.
-  if (!summary || readOnly || signInPromptOpen || saveConflictOpen || recoveryOpen) return null;
+  // Like the news, it waits for the Save conflict and any other dialog.
+  if (!summary || readOnly || saveConflictOpen || dialogOpen) return null;
   if (empty) return null;
 
   const close = () => returnSummaryStore.getState().close();

@@ -41,7 +41,7 @@ function lineView(line: ReturnLine, onShow: (line: ReturnLine) => void) {
 
 export function ReturnSummaryDialog({ awayHours, lines, inboxCount, onShow, onShowInbox, onClose }: ReturnSummaryDialogProps) {
   return (
-    <Dialog className="return-summary-dialog" size="md" layout="column" onClose={onClose}>
+    <Dialog ambient className="return-summary-dialog" size="md" layout="column" onClose={onClose}>
       <Dialog.Title>{t('returnSummary.title')}</Dialog.Title>
       <Dialog.Body>
         <p className="mb-2">{t('returnSummary.away').replace('{hours}', String(awayHours))}</p>
