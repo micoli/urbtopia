@@ -6,6 +6,8 @@ import { gameAttributes } from './gameMetrics';
 export const DISPLAY_SETTINGS = [
   'language',
   'layout',
+  'interfaceMode',
+  'interfaceTheme',
   'managementTabs',
   'traffic',
   'trafficDensity',
