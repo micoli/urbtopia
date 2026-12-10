@@ -113,6 +113,6 @@
       }
     ]
   },
-  "extraCopyCitizens": [1000, 2000, 4000, 4000],
+  "extraCopyCitizens": [1000, 2000, 3000, 4000, 5000, 7000],
   "priceFactor": 1.25
 }
