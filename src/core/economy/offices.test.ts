@@ -102,9 +102,9 @@ describe('Collecting an Office', () => {
 });
 
 describe('Office data', () => {
-  it('opens at 500 Citizens and allows five copies, the last two at 4000', () => {
-    expect(copyThresholds('office')).toEqual([500, 1000, 2000, 4000, 4000]);
-    expect(maxCopies('office')).toBe(5);
+  it('opens at 500 Citizens and allows seven copies, the last at 7000', () => {
+    expect(copyThresholds('office')).toEqual([500, 1000, 2000, 3000, 4000, 5000, 7000]);
+    expect(maxCopies('office')).toBe(7);
   });
 
   it('costs 25% more for each copy already built', () => {
