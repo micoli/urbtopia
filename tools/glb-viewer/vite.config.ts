@@ -1,14 +1,12 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, statSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { defineConfig, type Plugin } from 'vite'
+import { glbViewer, type Lighting, type LightingSet } from '@micoli/glb-viewer'
+import { defineConfig } from 'vite'
 import { MANAGED_MODELS_DIR } from '../../scripts/assetPacks.ts'
 import { managedModelFile, managedModelKeys } from '../../scripts/managedModels.ts'
+import { lightingOf } from '../../src/scene/dayLighting.ts'
 
-const viewerDir = dirname(fileURLToPath(import.meta.url))
-const rootDir = resolve(viewerDir, '../..')
-const modelsDir = resolve(rootDir, MANAGED_MODELS_DIR)
-const RELOAD_DELAY_MS = 200
+const modelsDir = resolve(import.meta.dirname, '../..', MANAGED_MODELS_DIR)
 
 const tonesOf = (key: string) => {
   const folder = dirname(managedModelFile(key, '.glb', modelsDir))
@@ -19,39 +17,38 @@ const tonesOf = (key: string) => {
 
 const listModels = () => managedModelKeys(modelsDir).map((key) => ({ key, tones: tonesOf(key), modified: statSync(managedModelFile(key, '.glb', modelsDir)).mtimeMs }))
 
-const contentTypeOf = (file: string) => (file.endsWith('.png') ? 'image/png' : 'model/gltf-binary')
+const resolvePath = (path: string) => {
+  const [, key, suffix] = path.match(/^(.+?)(\.(?:glb|tone-.\.png))$/) ?? []
+  return key && managedModelFile(key, suffix, modelsDir)
+}
 
-// Serves the managed models straight from their folders and tells the page when a GLB or a tone texture is written, so a Blender export shows up at once.
-const managedModels = (): Plugin => ({
-  name: 'managed-models',
-  configureServer(server) {
-    server.middlewares.use('/api/models', (_req, res) => {
-      res.setHeader('Content-Type', 'application/json')
-      res.end(JSON.stringify(listModels()))
-    })
-    server.middlewares.use('/glb', (req, res, next) => {
-      const path = decodeURIComponent((req.url ?? '').split('?')[0]!).replace(/^\//, '')
-      const [, key = '', suffix = ''] = path.match(/^(.+?)(\.(?:glb|tone-.\.png))$/) ?? []
-      const file = managedModelFile(key, suffix, modelsDir)
-      if (!key || !resolve(file).startsWith(modelsDir) || !existsSync(file)) return next()
-      res.setHeader('Content-Type', contentTypeOf(file))
-      res.setHeader('Cache-Control', 'no-store')
-      res.end(readFileSync(file))
-    })
-    server.watcher.add(modelsDir)
-    let timer: ReturnType<typeof setTimeout> | undefined
-    const announce = (file: string) => {
-      if (!file.startsWith(modelsDir) || !/\.(glb|png)$/.test(file)) return
-      clearTimeout(timer)
-      timer = setTimeout(() => server.ws.send({ type: 'custom', event: 'models-changed' }), RELOAD_DELAY_MS)
-    }
-    for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, announce)
+const gameLighting = (daylight: number, shadowed: boolean): Lighting => {
+  const lighting = lightingOf(daylight, shadowed)
+  return {
+    background: lighting.background,
+    sun: { color: lighting.sunColor, intensity: lighting.sunIntensity },
+    hemisphere: { sky: lighting.skyColor, ground: lighting.groundColor, intensity: lighting.hemisphereIntensity },
+    environment: lighting.environmentIntensity,
+  }
+}
+
+const lightingSet = (daylight: number): LightingSet => ({ shadowed: gameLighting(daylight, true), flat: gameLighting(daylight, false) })
+
+export default defineConfig(glbViewer({
+  root: import.meta.dirname,
+  modelsDir,
+  loader: 'tools/glb-viewer/loadModels.ts',
+  listModels,
+  resolvePath,
+  look: {
+    camera: 'isometric',
+    exposure: 0.8,
+    ground: 0x7d9a62,
+    grid: [0x4d5d3c, 0x6a8350],
+    sunPosition: [-20, 40, 10],
+    gap: 1.5,
+    margin: 6,
+    lighting: lightingSet(1),
+    alternate: { label: 'Night', ...lightingSet(0) },
   },
-})
-
-export default defineConfig({
-  root: viewerDir,
-  cacheDir: resolve(rootDir, 'node_modules/.vite-glb-viewer'),
-  plugins: [managedModels()],
-  server: { host: 'localhost', port: 5190, strictPort: true, fs: { allow: [rootDir] } },
-})
+}))
