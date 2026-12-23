@@ -1,4 +1,7 @@
-import { maxTierOf, type Building } from '../../core';
+import { canBeNamed, maxTierOf, type Building } from '../../core';
+import { buildingName } from '../../i18n/buildingName';
+import { placeLabel } from '../../i18n/placeLabel';
+import { useGame } from '../common/hooks';
 import { ProductionChainBuildingIcon } from '../codex/ProductionChainBuildingIcon';
 import { progressColor } from '../common/progressColor';
 import { Icon } from '../common/Icon';
@@ -17,6 +20,8 @@ function levelProgress({ type, tier }: Building): number {
 }
 
 export function BuildingSearchGroup({ type, name, buildings, expanded, onToggle, onChoose }: BuildingSearchGroupProps) {
+  const seed = useGame((store) => store.state.seed);
+  const ownedParcels = useGame((store) => store.state.ownedParcels);
   const upgradable = maxTierOf(type) > 1;
   return (
     <li className="building-search-group">
@@ -31,8 +36,10 @@ export function BuildingSearchGroup({ type, name, buildings, expanded, onToggle,
           {buildings.map((building) => (
             <li key={building.id}>
               <button type="button" className="building-search-result" onClick={() => onChoose(building)}>
-                <code>{building.x}, {building.y}</code>
-                <span className="building-search-name">{building.name}</span>
+                <span className="building-search-name">
+                  {canBeNamed(type) ? buildingName(seed, building) : null}
+                  <small className="building-search-place">{placeLabel(ownedParcels, building)}</small>
+                </span>
                 {upgradable ? (
                   <span className="building-search-level" style={{ background: progressColor(levelProgress(building), 0.85) }}>
                     {building.tier}

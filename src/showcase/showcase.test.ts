@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newGame, totalCitizens, type GameState } from '../core';
+import { createBuilding, newGame, totalCitizens, type GameState } from '../core';
 import { CURRENT_VERSION, parseEnvelope, serializeEnvelope } from '../persistence/envelope';
 import { FakeShowcaseClient } from './fakeShowcaseClient';
 import { loadShowcaseClient } from './loadShowcaseClient';
@@ -56,6 +56,13 @@ describe('showcaseContent', () => {
     const parsed = parseEnvelope(content?.envelope ?? '');
     expect(parsed.ok && parsed.state.tradeLedger).toEqual([]);
     expect(parsed.ok && parsed.state.seed).toBe(city.seed);
+  });
+
+  it('leaves the names typed by the player out, and visitors see the generated ones', () => {
+    const buildings = [{ ...createBuilding(1, 'home', 50, 50, 0), name: 'Secret' }, { ...createBuilding(2, 'busStop', 55, 50, 0), name: 'Central' }];
+    const parsed = parseEnvelope(showcaseContent(serializeEnvelope({ ...city, buildings, nextId: 3 }, NOW))?.envelope ?? '');
+    if (!parsed.ok) throw new Error(parsed.reason);
+    expect(parsed.state.buildings.map((building) => 'name' in building)).toEqual([false, false]);
   });
 
   it('counts the Citizens and states the current format', () => {

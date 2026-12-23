@@ -18,7 +18,7 @@ interface StopRowProps {
 export function StopRow({ position, label, building, isFirst, isLast, onMoveUp, onMoveDown, onRemove }: StopRowProps) {
   return <li className="transit-stop">
     <span className="transit-stop-index">{position}</span>
-    <span className="transit-stop-label">{label}{building && <> <CoordinatesLink x={building.x} y={building.y} /></>}</span>
+    <span className="transit-stop-label">{label}{building && <> · <CoordinatesLink x={building.x} y={building.y} /></>}</span>
     <IconButton label={t('transit.moveUp')} disabled={isFirst} onClick={onMoveUp}><Icon name="arrowUp" /></IconButton>
     <IconButton label={t('transit.moveDown')} disabled={isLast} onClick={onMoveDown}><Icon name="arrowDown" /></IconButton>
     <IconButton label={t('transit.removeStop')} tone="danger" onClick={onRemove}><Icon name="close" /></IconButton>

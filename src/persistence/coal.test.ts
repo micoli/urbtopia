@@ -21,7 +21,7 @@ describe('coal save compatibility', () => {
     expect(loaded).toEqual({ ok: true, state: { ...saveV5.state, seedStock: {}, fields: [], tradeLedger: [], achievements: ['transport.railwayLine'], adaptationUntil: Math.max(saveV5.state.adaptationUntil, saveV5.state.lastSeen + 24 * 3_600_000) }, savedAt: saveV5.savedAt, prefs: {} });
     if (!loaded.ok) return;
     expect(JSON.parse(serializeEnvelope(loaded.state, loaded.savedAt)).version).toBe(CURRENT_VERSION);
-    expect(CURRENT_VERSION).toBe(22);
+    expect(CURRENT_VERSION).toBe(23);
     expect(parseEnvelope(serializeEnvelope(loaded.state, loaded.savedAt))).toEqual(loaded);
   });
 

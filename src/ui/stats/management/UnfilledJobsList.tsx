@@ -1,5 +1,6 @@
 import type { UnfilledWorkplace } from '../../../core';
 import { t } from '../../../i18n/t';
+import { BuildingReference } from '../../common/BuildingReference';
 import { ActionButton } from '../../common/ActionButton';
 import { useUi } from '../../common/hooks';
 
@@ -15,7 +16,7 @@ export function UnfilledJobsList({workplaces}: UnfilledJobsListProps) {
         <p>{t('eco.unfilledJobsHelp')}</p>
         <ul className="eco-unfilled-jobs">
             {workplaces.map(({building, offered, filled}) => <li key={building.id}>
-                <span>{building.name ?? t(`building.${building.type}`)}: {Math.round(filled)} / {offered}</span>
+                <span><BuildingReference building={building} id={building.id}/>: {Math.round(filled)} / {offered}</span>
                 <ActionButton size="xs" onClick={() => showBuilding(building.id)}>{t('eco.showWorkplace')}</ActionButton>
             </li>)}
         </ul>

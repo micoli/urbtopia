@@ -1,10 +1,9 @@
 import type { Building } from '../../../../core';
-import { t } from '../../../../i18n/t.ts';
+import { stopName } from '../../../../i18n/buildingName.ts';
 
 export function stopTitle(stop: Building | undefined, id: number): string {
   if (!stop) return `#${id}`;
-  if (stop.name) return stop.name;
-  return `${t(`building.${stop.type}`)} #${id}`;
+  return stopName(stop);
 }
 
 // A plain string, for the places that cannot hold a link, such as the options of a list.

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { isTypingTarget } from '../dom/isTypingTarget';
-import { keyDirectionForYaw } from './cameraKeys';
+import { DEFAULT_YAW, keyDirectionForYaw } from './cameraKeys';
 import type { CameraView } from './cameraUrl';
 
 const ISO_PITCH = Math.atan(1 / Math.SQRT2);
@@ -28,8 +28,8 @@ export class CameraController {
   readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -500, 500);
   private focus = { x: 64, z: 64 };
   private zoom = 36;
-  private yaw = Math.PI / 4;
-  private yawTarget = Math.PI / 4;
+  private yaw = DEFAULT_YAW;
+  private yawTarget = DEFAULT_YAW;
   private pointers = new Map<number, { x: number; y: number }>();
   private lastPinchDistance = 0;
   private lastPinchAngle = 0;
@@ -75,6 +75,11 @@ export class CameraController {
     return this.yawTarget + Math.PI;
   }
 
+  // The angle north makes with the top of the screen, clockwise, as the view turns.
+  get northAngle(): number {
+    return this.yaw;
+  }
+
   get orientation(): number {
     return this.yawTarget;
   }
@@ -108,6 +113,12 @@ export class CameraController {
 
   rotate(direction: number): void {
     this.yawTarget += direction * this.rotationStep;
+  }
+
+  // Turns back to the default view by the shortest way.
+  resetOrientation(): void {
+    const fullTurn = 2 * Math.PI;
+    this.yawTarget = DEFAULT_YAW + Math.round((this.yawTarget - DEFAULT_YAW) / fullTurn) * fullTurn;
   }
 
   setEnabled(enabled: boolean): void {

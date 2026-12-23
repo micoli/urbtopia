@@ -1,9 +1,8 @@
 import { useStore } from 'zustand';
-import type { MessageKey } from '../../i18n/messages';
 import { t } from '../../i18n/t';
 import { replanSummaryStore } from '../../store/replanSummaryStore';
 import { ActionButton } from '../common/ActionButton';
-import { CoordinatesLink } from '../common/CoordinatesLink';
+import { BuildingReference } from '../common/BuildingReference';
 import { Dialog } from '../common/Dialog';
 import { useGame } from '../common/hooks';
 
@@ -12,9 +11,9 @@ export function FinishSummaryDialog() {
   const dismiss = useStore(replanSummaryStore, (store) => store.dismiss);
   const buildings = useGame((store) => store.state.buildings);
   if (!summary) return null;
-  const stranded = summary.withoutAccess.flatMap(({ id, type }) => {
+  const stranded = summary.withoutAccess.flatMap(({ id }) => {
     const building = buildings.find((candidate) => candidate.id === id);
-    return building ? [{ id, type, x: building.x, y: building.y }] : [];
+    return building ? [building] : [];
   });
 
   return (
@@ -26,7 +25,7 @@ export function FinishSummaryDialog() {
             <p>{t('replan.summary.noAccess')}</p>
             <ul>
               {stranded.map((building) => (
-                <li key={building.id}>{t(`building.${building.type}` as MessageKey)} <CoordinatesLink x={building.x} y={building.y} /></li>
+                <li key={building.id}><BuildingReference building={building} id={building.id} /></li>
               ))}
             </ul>
           </>

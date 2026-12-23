@@ -72,7 +72,7 @@ const texts = {
   'politics.petitions': ['Petitions', 'Pétitions'],
   'politics.petition.none': ['No open Petition.', 'Aucune pétition ouverte.'],
   'politics.petition.escalated': ['Demonstration', 'Manifestation'],
-  'politics.petition.district': ['District {x}, {y}', 'Quartier {x}, {y}'],
+  'politics.petition.district': ['District {direction} ({x}, {y})', 'Quartier {direction} ({x}, {y})'],
   'politics.petition.missing': ['Missing: {cause}', 'Manque : {cause}'],
   'politics.support': ['Support', 'Soutiens'],
   'politics.support.none': ['No Support yet.', 'Aucun soutien pour l’instant.'],

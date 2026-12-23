@@ -4,6 +4,7 @@ import type { MessageKey } from '../../i18n/messages';
 import { t } from '../../i18n/t';
 import { FLOW_COLORS } from '../../scene/analyticsRamps';
 import { useGame, useUi } from '../common/hooks';
+import { useBuildingLabel } from '../common/useBuildingLabel';
 
 interface FlowListProps {
   title: MessageKey;
@@ -13,6 +14,7 @@ interface FlowListProps {
 
 function FlowList({ title, endpoints, color }: FlowListProps) {
   const showBuilding = useUi(store => store.showBuilding);
+  const labelOf = useBuildingLabel();
   if (endpoints.length === 0) return null;
   return (
     <section className="analytics-flow-list">
@@ -20,8 +22,8 @@ function FlowList({ title, endpoints, color }: FlowListProps) {
       <ul>
         {endpoints.map(endpoint => (
           <li key={endpoint.id}>
-            <button type="button" aria-label={`${t(`building.${endpoint.type}` as MessageKey)}: ${t('analytics.flows.show')}`} onClick={() => showBuilding(endpoint.id)}>
-              {t(`building.${endpoint.type}` as MessageKey)} ({endpoint.x}, {endpoint.y})
+            <button type="button" aria-label={`${labelOf(endpoint.id, endpoint.type)}: ${t('analytics.flows.show')}`} onClick={() => showBuilding(endpoint.id)}>
+              {labelOf(endpoint.id, endpoint.type)}
             </button>
             <span>{endpoint.volume}</span>
           </li>

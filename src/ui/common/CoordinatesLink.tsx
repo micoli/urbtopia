@@ -1,4 +1,5 @@
 import { buildingAt, type Coord } from '../../core';
+import { placeLabel } from '../../i18n/placeLabel';
 import { t } from '../../i18n/t';
 import { useGame, useUi } from './hooks';
 
@@ -12,5 +13,5 @@ export function CoordinatesLink({ x, y }: Coord) {
     if (id === undefined) return showTile({ x, y });
     showBuilding(id);
   };
-  return <button type="button" className="coordinates-link" title={t('eco.showOnMap')} onClick={show}>({x}, {y})</button>;
+  return <button type="button" className="coordinates-link" title={t('eco.showOnMap')} onClick={show}>{placeLabel(state.ownedParcels, { x, y })}</button>;
 }

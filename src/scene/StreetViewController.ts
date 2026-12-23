@@ -72,6 +72,10 @@ export class StreetViewController {
     return this.abort !== null;
   }
 
+  get heading(): number {
+    return this.yaw;
+  }
+
   enter(graph: PedestrianGraph, elevation: ElevationAt, stops: ReadonlySet<string>, x: number, z: number, yaw: number): boolean {
     this.setWorld(graph, elevation, stops);
     this.mustRelease = false;

@@ -4,7 +4,7 @@ import {t} from '../../../i18n/t';
 import type {MessageKey} from '../../../i18n/messages';
 import {SectionHeading} from '../../common/SectionHeading';
 import {LabeledList} from '../../common/LabeledList';
-import {BuildingReference} from './BuildingReference';
+import {BuildingReference} from '../../common/BuildingReference';
 import {EnergyForecastChart} from '../../codex/EnergyForecastChart';
 import {MANAGEMENT_SECTIONS} from './managementSections';
 

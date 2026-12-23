@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NATURE_TYPES, type Building } from '../../core';
 import { ActionButton } from '../common/ActionButton';
 import { SearchField } from '../common/SearchField';
+import { buildingName } from '../../i18n/buildingName';
 import { t } from '../../i18n/t';
 import { matchesSearch } from '../../codex/matchesSearch';
 import { CloseButton } from '../common/CloseButton';
@@ -17,11 +18,11 @@ interface Group {
   buildings: Building[];
 }
 
-function groupByType(buildings: Building[], query: string): Group[] {
+function groupByType(seed: string, buildings: Building[], query: string): Group[] {
   const groups = new Map<Building['type'], Group>();
   for (const building of [...buildings].sort((a, b) => a.id - b.id)) {
     const name = t(`building.${building.type}`);
-    if (!matchesSearch(`${name} ${building.name ?? ''}`, query)) continue;
+    if (!matchesSearch(`${name} ${buildingName(seed, building)}`, query)) continue;
     const group = groups.get(building.type) ?? { type: building.type, name, buildings: [] };
     group.buildings.push(building);
     groups.set(building.type, group);
@@ -35,12 +36,13 @@ export function BuildingSearchPanel() {
   const showBuilding = useUi((store) => store.showBuilding);
   const select = useUi((store) => store.select);
   const buildings = useGame((store) => store.state.buildings);
+  const seed = useGame((store) => store.state.seed);
   const { expanded, toggle, replace } = useExpandedBranches();
   const [query, setQuery] = useState('');
   if (!open) return null;
 
   const searching = query.trim() !== '';
-  const groups = groupByType(buildings, query);
+  const groups = groupByType(seed, buildings, query);
   const allExpanded = groups.length > 0 && groups.every((group) => expanded.has(group.type));
   const toggleAll = () => replace(allExpanded ? [] : groups.map((group) => group.type));
   const choose = (building: Building) => {

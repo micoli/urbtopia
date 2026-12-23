@@ -1,4 +1,4 @@
-const DEFAULT_YAW = Math.PI / 4;
+export const DEFAULT_YAW = Math.PI / 4;
 const QUARTER_TURN = Math.PI / 2;
 
 interface Direction {
