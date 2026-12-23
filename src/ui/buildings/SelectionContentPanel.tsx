@@ -8,6 +8,7 @@ import { PanelHeader } from '../common/PanelHeader';
 import { BuildingHelp } from './BuildingHelp';
 import { BuildingIcon } from './BuildingIcon';
 import { BuildingSelectionSections } from './BuildingSelectionSections';
+import { BuildingTitle } from './BuildingTitle';
 import { BuildingUsage } from './BuildingUsage';
 import { BuildingModifications } from './BuildingModifications';
 import { ConstructionSitePanel } from './ConstructionSitePanel';
@@ -28,6 +29,7 @@ export function SelectionContentPanel({ layout = 'legacy', headerActions }: { la
   const header = <PanelHeader
       icon={<BuildingIcon building={building}/>}
       title={title}
+      heading={<BuildingTitle key={building.id} building={building} />}
       subtitle={title === type ? undefined : type}
       onClose={() => select(null)}
       actions={headerActions}

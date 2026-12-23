@@ -8,7 +8,6 @@ import {
     sportRulesOf,
     isFacilityType,
     isProductionType,
-    canBeNamed,
   isTransitStopType,
     isUtilityType,
     kindOf,
@@ -33,7 +32,6 @@ import { ClubPanel } from '../club/ClubPanel';
 import { ShowPanel } from './ShowPanel';
 import { StadiumPanel } from './StadiumPanel';
 import { StopLineButtons } from './StopLineButtons';
-import { BuildingNameField } from './BuildingNameField';
 import { UtilityPanel } from './UtilityPanel';
 import { TradePortPanel } from './TradePortPanel';
 import {isSportType} from "../../core/leisure/sportVenues.ts";
@@ -49,7 +47,6 @@ export function BuildingUsage({ building, modern = false }: { building: Building
   const indicators = <><BuildingAccess building={building} /><BuildingJobs building={building} /></>;
   return (
     <PanelSection id="usage" title={t('panel.section.usage')} presentation={modern ? 'plain' : 'accordion'}>
-      {canBeNamed(building.type) ? <BuildingNameField building={building} /> : null}
       {modern && isProductionType(building.type) && <BuildingProductionOverview building={building} />}
       {modern && indicators}
       {showEcologyWithIndicators && ecology}

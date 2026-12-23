@@ -1961,6 +1961,7 @@ export const CATALOG = {
   'compass.NW': ['north-west', 'nord-ouest'],
   'compass.center': ['centre', 'centre'],
   'panel.buildingName': ['Name', 'Nom'],
+  'panel.renameBuilding': ['Rename', 'Renommer'],
   'camera.rotateRight': ['Rotate right', 'Pivoter à droite'],
   'camera.autoOpenSelection': ['Auto-open details on selection', 'Ouvrir les détails à la sélection'],
   'selection.expand': ['Show details', 'Afficher les détails'],

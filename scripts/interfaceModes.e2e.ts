@@ -54,7 +54,7 @@ async function scrollPanelToBottom(page: Page, body: Locator, touch: CDPSession 
     await page.mouse.wheel(0, 2500);
     return;
   }
-  for (let swipe = 0; swipe < 9; swipe++) {
+  for (let swipe = 0; swipe < 6; swipe++) {
     const remaining = await body.evaluate(element => element.scrollHeight - element.clientHeight - element.scrollTop);
     if (remaining <= 1) return;
     await touch.send('Input.synthesizeScrollGesture', {

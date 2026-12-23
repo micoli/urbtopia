@@ -7,6 +7,8 @@ import { IconButton } from './IconButton';
 interface PanelHeaderProps {
     icon?: ReactNode;
     title: string|ReactNode;
+    // Replaces the plain heading, for a title with its own controls.
+    heading?: ReactNode;
     subtitle?: ReactNode;
     onClose: () => void;
     actions?: ReactNode;
@@ -15,13 +17,13 @@ interface PanelHeaderProps {
     debugNode?: unknown;
 }
 
-export function PanelHeader({ icon, title, subtitle, onClose, debugNode, actions, backLabel }: PanelHeaderProps) {
+export function PanelHeader({ icon, title, heading, subtitle, onClose, debugNode, actions, backLabel }: PanelHeaderProps) {
     return (
         <header className="side-panel-header">
             <div className="side-panel-header__identity">
                 {icon}
-                <div>
-                    <h2>{title}</h2>
+                <div className="side-panel-header__titles">
+                    {heading ?? <h2>{title}</h2>}
                     {subtitle && <p className="side-panel-header__subtitle">{subtitle}</p>}
                 </div>
             </div>
