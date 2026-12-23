@@ -1,8 +1,8 @@
 import {colorChoiceOf} from '../../../buildings/colorChoice';
 import type {HeatItem} from '../../../../core';
 import {t} from '../../../../i18n/t';
-import type {MessageKey} from '../../../../i18n/messages';
 import {useUi} from '../../../common/hooks';
+import {BuildingReference} from '../../../common/BuildingReference';
 import {ActionButton} from '../../../common/ActionButton';
 import {MODE_LABEL} from '../transit/lineModels';
 
@@ -13,7 +13,7 @@ interface HeatItemRowProps {
 function BuildingName({building}: { building: Extract<HeatItem, { kind: 'building' }>['building'] }) {
     const choice = colorChoiceOf(building.type, building.tier, building.colorVariant ?? 'default');
     return <>
-        {t(`building.${building.type}` as MessageKey)}
+        <BuildingReference building={building} id={building.id}/>
         {choice && <> · <i className={choice.swatchClassName} style={choice.swatchColor ? {background: choice.swatchColor} : undefined} aria-hidden="true"/>{t(choice.label)}</>}
         {' '}· {t('panel.level')} {building.tier}
     </>;

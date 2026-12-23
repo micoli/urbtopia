@@ -8,7 +8,7 @@ import {
     sportRulesOf,
     isFacilityType,
     isProductionType,
-    isTransitStopType,
+  isTransitStopType,
     isUtilityType,
     kindOf,
     type Building
@@ -32,7 +32,6 @@ import { ClubPanel } from '../club/ClubPanel';
 import { ShowPanel } from './ShowPanel';
 import { StadiumPanel } from './StadiumPanel';
 import { StopLineButtons } from './StopLineButtons';
-import { StopNameField } from './StopNameField';
 import { UtilityPanel } from './UtilityPanel';
 import { TradePortPanel } from './TradePortPanel';
 import {isSportType} from "../../core/leisure/sportVenues.ts";
@@ -53,7 +52,6 @@ export function BuildingUsage({ building, modern = false }: { building: Building
       {showEcologyWithIndicators && ecology}
       {KindPanel ? <KindPanel building={building} modern={modern} /> : null}
       {!modern && indicators}
-      {isTransitStopType(building.type) ? <StopNameField building={building} /> : null}
       {isTransitStopType(building.type) ? <StopLineButtons building={building} /> : null}
       {!showEcologyWithIndicators && ecology}
       {isSportType(building) && <SportCourtVisitors building={building} />}

@@ -41,7 +41,7 @@ export function maxWalkCost(): number {
 }
 
 const CULTURE: readonly BuildingType[] = ['theater', 'concertHall', 'concertHallProject', 'communityHall', 'masMuseum', 'niteroiMuseum', 'eyeMuseum', 'ordosMuseum', 'bilbaoMuseum', 'orsayMuseum'];
-const SPORT_COURTS: readonly BuildingType[] = ['basketballCourt', 'foot5'];
+const WALKABLE_SPORTS: readonly BuildingType[] = ['basketballCourt', 'foot5', 'swimmingPool', 'padelCourts'];
 const SCHOOLS: readonly BuildingType[] = ['school', 'middleSchool', 'highSchool', 'university'];
 
 export function walkDestinationOf(building: Building): WalkDestination | null {
@@ -53,7 +53,7 @@ export function walkDestinationOf(building: Building): WalkDestination | null {
   if (SCHOOLS.includes(building.type)) return 'school';
   if (CULTURE.includes(building.type)) return 'culture';
   if (isPark(building.type)) return 'park';
-  if (SPORT_COURTS.includes(building.type)) return 'sport';
+  if (WALKABLE_SPORTS.includes(building.type)) return 'sport';
   return null;
 }
 

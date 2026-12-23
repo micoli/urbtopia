@@ -75,7 +75,7 @@ describe('Politics window', () => {
     context.state = { ...city, politics: { ...city.politics!, petitions: [{ id: 1, cause: 'policeStation', parcel: { x: 3, y: 3 }, since: 0, escalated: true }], nextPetitionId: 2 } };
     const html = renderToStaticMarkup(<PoliticsWindow />);
     expect(html).toContain('Missing: Police station');
-    expect(html).toContain('District 3, 3');
+    expect(html).toContain('District north-west (3, 3)');
     expect(html).toContain('Demonstration');
   });
 

@@ -32,7 +32,7 @@ export function TransitReachRules({ state }: TransitReachRulesProps) {
       {figures.facilities.length > 0 && (
         <>
           <h4>{t('codex.transitReach.perFacility')}</h4>
-          <TransitReachFacilityTable facilities={figures.facilities} />
+          <TransitReachFacilityTable state={state} facilities={figures.facilities} />
         </>
       )}
     </>

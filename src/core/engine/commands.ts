@@ -78,7 +78,7 @@ import type { BlackjackAction } from '../leisure/blackjack';
 import type { FixtureId, InteriorRole, StaffRole, BoatFamily, Building, BuildingType, BusLine, GameState, ColorVariant, NetworkMode, QueueEntry, ShopStack, Rotation, TransitLine, TransitTile, TransitVehicleKind } from './state';
 import { isHomeType } from '../buildings/buildingDefinitions';
 import { colorVariantsOf, isRepaintableType } from '../buildings/paint';
-import { STOP_NAME_MAX_LENGTH, isTransitStopType } from '../transit/stopNames';
+import { BUILDING_NAME_MAX_LENGTH, canBeNamed } from '../buildings/buildingNames';
 import type { Difficulty } from './difficulty';
 import { proposeOrdinance, repealOrdinance } from '../politics/ordinanceCommands';
 import { claimGrants } from '../politics/objectiveCommands';
@@ -127,7 +127,7 @@ export type Command =
   | { readonly type: 'EquipSolarPanels'; readonly buildingId: number }
   | { readonly type: 'SetInteriorBreaker'; readonly buildingId: number; readonly off: boolean }
   | { readonly type: 'SetCoalEnabled'; readonly buildingId: number; readonly enabled: boolean }
-  | { readonly type: 'RenameStop'; readonly buildingId: number; readonly name: string }
+  | { readonly type: 'RenameBuilding'; readonly buildingId: number; readonly name: string }
   | { readonly type: 'SetBusLine'; readonly id?: number; readonly stops: number[]; readonly loop?: boolean }
   | { readonly type: 'DeleteBusLine'; readonly id: number }
   | { readonly type: 'DismissEcology' }
@@ -350,7 +350,7 @@ export type ErrorKey =
   | 'error.maxRoadTier'
   | 'error.networkIntact'
   | 'error.cannotProduce'
-  | 'error.notTransitStop'
+  | 'error.cannotBeNamed'
   | 'error.queueFull'
   | 'error.nothingToRush'
   | 'error.nothingToCollect'
@@ -486,8 +486,8 @@ export function handleCommand(state: GameState, command: Command, now: number): 
       return equipSolarPanels(state, command.buildingId);
     case 'SetCoalEnabled':
       return setCoalEnabled(state, command.buildingId, command.enabled);
-    case 'RenameStop':
-      return renameStop(state, command.buildingId, command.name);
+    case 'RenameBuilding':
+      return renameBuilding(state, command.buildingId, command.name);
     case 'SetBusLine':
       return setBusLine(state, command.id, command.stops, command.loop);
     case 'DeleteBusLine':
@@ -982,11 +982,11 @@ function setCoalEnabled(state: GameState, id: number, enabled: boolean): Command
   return { state: { ...state, buildings: state.buildings.map(b => b === building ? { ...b, coalEnabled: enabled } : b) }, events: [] };
 }
 
-function renameStop(state: GameState, id: number, rawName: string): CommandOutcome {
+function renameBuilding(state: GameState, id: number, rawName: string): CommandOutcome {
   const building = state.buildings.find(b => b.id === id);
   if (!building) return fail('error.unknownBuilding');
-  if (!isTransitStopType(building.type)) return fail('error.notTransitStop');
-  const name = rawName.trim().slice(0, STOP_NAME_MAX_LENGTH);
+  if (!canBeNamed(building.type)) return fail('error.cannotBeNamed');
+  const name = rawName.trim().slice(0, BUILDING_NAME_MAX_LENGTH).trimEnd();
   const renamed = { ...building };
   if (name) renamed.name = name;
   else delete renamed.name;

@@ -251,6 +251,11 @@ export class GameScene {
     return this.streetView.active;
   }
 
+  // The angle north makes with the top of the screen, clockwise.
+  get northAngle(): number {
+    return this.streetView.active ? this.streetView.heading - Math.PI : this.controller.northAngle;
+  }
+
   streetViewWalker(): ReturnType<StreetViewController['walker']> | null {
     return this.streetView.active ? this.streetView.walker() : null;
   }

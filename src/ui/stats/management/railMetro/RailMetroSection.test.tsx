@@ -7,7 +7,7 @@ import { modeUsage } from './modeUsage.ts';
 import { RailMetroSection } from './RailMetroSection.tsx';
 
 vi.mock('../../../common/hooks', () => ({
-  useGame: (selector: (store: { state: object }) => unknown) => selector({ state: { buildings: [] } }),
+  useGame: (selector: (store: { state: object }) => unknown) => selector({ state: { seed: 'rail', buildings: [], ownedParcels: [] } }),
   useUi: (selector: (store: Record<string, () => void>) => unknown) => selector({ showBuilding: () => {}, showTile: () => {} }),
 }));
 

@@ -58,7 +58,7 @@ describe('the save of a Tax office', () => {
 });
 
 describe('a save written before the Tax office', () => {
-  const latest = readFileSync(new URL('./fixtures/save-v22.json', import.meta.url), 'utf8');
+  const latest = readFileSync(new URL('./fixtures/save-v23.json', import.meta.url), 'utf8');
 
   it('loads, has no Tax office and takes no pass while time goes by', () => {
     const loaded = parseEnvelope(latest);

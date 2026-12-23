@@ -8,4 +8,4 @@ const meta = { title: 'Codex/SanctionedHomesTable', parameters: { game: 'powerSh
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { render: () => <WithGameState>{(state) => <SanctionedHomesTable homes={sanctionedHomes(state)} />}</WithGameState> };
+export const Default: Story = { render: () => <WithGameState>{(state) => <SanctionedHomesTable state={state} homes={sanctionedHomes(state)} />}</WithGameState> };

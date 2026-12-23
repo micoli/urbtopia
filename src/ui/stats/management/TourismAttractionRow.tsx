@@ -1,5 +1,7 @@
 import {TICKETS, ticketOf, type AttractionRow} from '../../../core';
+import {buildingLabel} from '../../../i18n/placeLabel';
 import {t} from '../../../i18n/t';
+import {useGame} from '../../common/hooks';
 import {gameStore} from '../../../store/gameStore';
 import {ActionButton} from '../../common/ActionButton';
 import {ProgressBar} from '../../common/ProgressBar';
@@ -8,11 +10,12 @@ import {useShowAttraction} from './useShowAttraction';
 
 export function TourismAttractionRow({row}: { row: AttractionRow }) {
     const show = useShowAttraction();
+    const state = useGame(store => store.state);
     const due = Math.floor(row.takings);
     const {building} = row;
     return <li className="tourism-row">
         <button type="button" className="tourism-row-name" onClick={() => show(building.id)}>
-            {t(`building.${building.type}`)}
+            {buildingLabel(state, building)}
             <small>{t('attraction.ticket')} <UrbsAmount value={TICKETS[ticketOf(building)]?.price ?? 0}/></small>
         </button>
         <span className="tourism-row-stat">{t('attraction.ticketTourists').replace('{count}', `${Math.round(row.tourists)}`)}</span>

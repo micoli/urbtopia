@@ -42,6 +42,18 @@
 
 :root[data-layout='modern'] .side-panel-header__subtitle { line-height: 1.3; }
 
+/* A building name is longer than a type: on a phone it must not eat the height of the panel. */
+@media (max-width: 655px) {
+  :root[data-layout='modern'] .modern-selection > .side-panel-header h2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--font-size-md);
+    letter-spacing: normal;
+  }
+}
+
 :root[data-layout='modern'] :is(.eco-dashboard, .codex-list, .tool-catalog__results, .activity-card__title, .modern-market) h3 {
   font-size: var(--modern-section-title-size);
   font-weight: var(--font-weight-bold);

@@ -31,7 +31,7 @@ export function SanctionsRules({ state }: SanctionsRulesProps) {
       {homes.length > 0 && (
         <>
           <h4>{t('codex.sanctions.homes')}</h4>
-          <SanctionedHomesTable homes={homes} />
+          <SanctionedHomesTable state={state} homes={homes} />
         </>
       )}
     </>

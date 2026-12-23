@@ -6,6 +6,7 @@ import { sceneHandle } from '../../store/sceneHandle';
 import { IconButton } from '../common/IconButton';
 import { Icon } from '../common/Icon';
 import { AutoOpenSelectionToggle } from './AutoOpenSelectionToggle';
+import { CompassButton } from './CompassButton';
 import { LevelSelector } from './LevelSelector';
 
 export function StaticButtons() {
@@ -15,6 +16,7 @@ export function StaticButtons() {
   return (
     <div className="camera-buttons">
       <LevelSelector />
+      <CompassButton />
       <IconButton size="md" tone="light" label={t('camera.rotateLeft')} onClick={() => sceneHandle.current?.camera.rotate(-1)}>
         <Icon name="rotateLeft" />
       </IconButton>

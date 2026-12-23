@@ -1,5 +1,5 @@
 import { buildingDistance, footprintOf, type Building, type GameState, type TransitMode, type transportStats } from '../../../../core';
-import { t } from '../../../../i18n/t.ts';
+import { stopName } from '../../../../i18n/buildingName.ts';
 import { compactComponents } from './compactComponents.ts';
 import { layerBounds, pedestrianJunctions, pedestrianSegments, roadSegments, stopConnections, type MapConnection, type MapJunction, type MapSegment } from './networkLayers.ts';
 
@@ -91,7 +91,7 @@ export function buildTransportMap(state: GameState, transport: Pick<ReturnType<t
   const lines = transport.lines.map(mapLine);
   const modesOf = (id: number) => [...new Set(lines.filter(line => line.stops.includes(id)).map(line => line.mode))];
   const nodes = [...buildings.values()].map((building): MapNode => {
-    const name = building.name ?? `${t(`building.${building.type}`)} #${building.id}`;
+    const name = stopName(building);
     const coordinates = `(${building.x}, ${building.y})`;
     return {
       id: building.id, ...centerOf(building), realX: centerOf(building).x, realY: centerOf(building).y, label: `${name} ${coordinates}`, name, coordinates, hub: building.type === 'transitHub',

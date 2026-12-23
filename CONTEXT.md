@@ -998,6 +998,18 @@ _Avoid_: Rent, income
 A 16x16 tile square of land; the player owns some and can buy adjacent ones with Urbs. Buildings must fit entirely inside owned Parcels.
 _Avoid_: Plot, lot, zone, sector
 
+**Building name**:
+The name that designates one Building wherever it is shown. Every Building has one except nature and decorations. The player can type it, at most 40 characters; otherwise it is generated from the family of the Building ("Linden Residence"), except for a Bus stop, BRT station, Railway station or Transit hub, which keeps its type and number. It is not unique, stays through Tiers, moves and a Replan, and goes away with the Building. A typed name is never part of the Showcase.
+_Avoid_: Stop name, Label, Title, Address
+
+**Compass direction**:
+Where a Building or a Parcel lies in the City, as one of eight directions or the centre, measured from the centre of the Parcels the player owns. It goes with the coordinates and never replaces them, and can change when a Parcel is bought.
+_Avoid_: Orientation, sector, zone
+
+**Compass**:
+The dial on the screen that shows where north is on the map as the view turns. North is fixed. It is absent from the interiors.
+_Avoid_: Minimap, orientation
+
 **Wild land**:
 The land of the map outside the Parcels the player owns, and the scenery around the map. Nothing can be built on it; it becomes buildable only when the Parcel covering it is bought.
 _Avoid_: Unclaimed land (claim is a Trade offer word), unowned parcel, wasteland
@@ -1104,10 +1116,6 @@ _Avoid_: Carbon offset, universal pollution compensation
 **Bus stop**:
 A visible roadside sign marking a public-transport stop that covers nearby Homes and activity locations.
 _Avoid_: Road STOP sign, station
-
-**Stop name**:
-A name the player gives to a Bus stop, BRT station, Railway station or Transit hub. It replaces the default designation of the stop wherever the stop is shown, and goes away with the stop. Without one, the stop keeps its default designation.
-_Avoid_: Label, Title
 
 **Bus line**:
 An ordered set of road-connected Bus stops, with operating costs and usage driven by useful residential and activity coverage. An active Bus line drives on the ordinary roads like any other Vehicle: it loads them and is slowed by their Congestion, which lowers its Effective speed and capacity.

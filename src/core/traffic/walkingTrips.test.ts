@@ -128,10 +128,10 @@ describe('walking trips to services', () => {
   });
 });
 
-describe('walking trips to sport courts', () => {
+describe('walking trips to sport buildings', () => {
   const city = (type: BuildingType) => withBuildings(base, [{ type, x: 57, y: type === 'foot5' ? 54 : 55 }, { type: 'home', x: 56, y: 59 }]);
 
-  it.each(['basketballCourt', 'foot5'] as const)('sends Citizens to a %s and counts its visitors', (type) => {
+  it.each(['basketballCourt', 'foot5', 'swimmingPool', 'padelCourts'] as const)('sends Citizens to a %s and counts its visitors', (type) => {
     const state = city(type);
     const stats = congestionStats(state);
     const court = state.buildings.find((building) => building.type === type)!;
